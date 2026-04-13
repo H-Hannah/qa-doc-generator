@@ -1,0 +1,25 @@
+{
+  "version": "v2.6.3",
+  "requirement_id": "alpha-home-redesign",
+  "requirement_name": "Alpha首页重构",
+  "sources": [
+    {
+      "type": "product",
+      "label": "V2.6.3 Alpha 首页重构 PRD",
+      "path": "product/V2.6.3-Alpha首页重构.md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "Alpha Eds Picks 技术方案",
+      "path": "tech/Alpha-Eds-Picks-技术方案.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互设计链接",
+      "path": "design/figma-links.md",
+      "required": true
+    }
+  ]
+}

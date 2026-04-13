@@ -1,0 +1,31 @@
+{
+  "version": "v2.6.3",
+  "requirement_id": "ai-rating-detail",
+  "requirement_name": "AI Rating Detail",
+  "sources": [
+    {
+      "type": "product",
+      "label": "AI Rating Detail PRD",
+      "path": "/Users/nancy/Downloads/V2.6.3-AI-Rating-detail.md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "Rating Pillar Theme Ranking 技术规格",
+      "path": "/Users/nancy/Downloads/design (13).md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 链接",
+      "path": "design/figma-links.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互摘要",
+      "path": "design/interaction-summary.md",
+      "required": false
+    }
+  ]
+}
