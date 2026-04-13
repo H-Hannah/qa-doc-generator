@@ -160,7 +160,7 @@
 
 1. 直接读取 `requirements/` 下所有 `.md` 文件，按文件名排序拼接
 2. 读取 `requirements/` 下所有图片文件（`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`、`.bmp`、`.svg`），与文本一起作为多模态输入
-3. 按照「需求ID提取规则」识别需求（详见 [PARSING-RULES.md](PARSING-RULES.md)）
+3. 按照本文「需求ID提取规则」识别需求
 4. 提取每个需求的 ID、名称、验收条件、所属模块
 
 ### Phase 2: 生成用例并关联

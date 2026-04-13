@@ -1,8 +1,12 @@
+# Generated artifacts
 tmp/
 test-docs/
-reqyurenebts/
 .memory/
+
+# Local tool state
 .claude/
+
+# Python cache
 scripts/__pycache__/
 **/__pycache__/
 *.pyc

@@ -96,7 +96,7 @@
 
 | 用户指令 | 对应脚本操作 | 说明 |
 |---------|------------|------|
-| `更新术语表` | `memory_manager.py update --project $SKILL_ROOT` | 重新扫描 terminology.json |
-| `清除记忆` | `memory_manager.py clear --project $SKILL_ROOT` | 重置所有学习数据 |
-| `显示学习记录` | `memory_manager.py read --project $SKILL_ROOT` | 查看历史生成与偏好 |
-| `查找歧义` | `memory_manager.py find-ambiguity --project $SKILL_ROOT --keyword <词>` | 查询已记录的歧义处理 |
+| `更新术语表` | `memory_manager.py --action update --project $SKILL_ROOT --type terminology --data '{...}'` | 更新或补充术语数据 |
+| `清除记忆` | `memory_manager.py --action clear --project $SKILL_ROOT` | 重置所有学习数据 |
+| `显示学习记录` | `memory_manager.py --action read --project $SKILL_ROOT --type <memory_type>` | 查看指定记忆文件内容 |
+| `查找歧义` | `memory_manager.py --action find-ambiguity --project $SKILL_ROOT --type <歧义类型> --context <上下文>` | 查询已记录的歧义处理 |
