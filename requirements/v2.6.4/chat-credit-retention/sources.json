@@ -1,0 +1,31 @@
+{
+  "version": "v2.6.4",
+  "requirement_id": "chat-credit-retention",
+  "requirement_name": "商业化-Chat内付费转化+到期挽留",
+  "sources": [
+    {
+      "type": "product",
+      "label": "PRD",
+      "path": "/Users/nancy/Downloads/V2.6.4-商业化-Chat内付费转化+到期挽留.md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "会员到期挽留技术方案",
+      "path": "/Users/nancy/Downloads/design (14).md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 链接",
+      "path": "design/figma-links.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互摘要",
+      "path": "design/interaction-summary.md",
+      "required": false
+    }
+  ]
+}
