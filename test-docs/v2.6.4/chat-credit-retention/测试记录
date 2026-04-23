@@ -1,0 +1,22 @@
+2.6.4测试-会员弹窗
+1. 更改credit值，mixture_app_quota表需要修改
+ -- redis缓存也需要修改 key
+ quota:100:APP_QUOTA_USER_CREDIT_pro_year_20260214_202603_01_2025052603243608703005
+ quota:100:APP_QUOTA_USER_CREDIT_pro_year_20260214_202604_01_2026012010460118414523
+
+ （APP_QUOTA_USER_CREDIT_pro_year_20260214_202603_01_2025052603243608703005  是mixture_app_quota表中id）
+
+2.会员过期：
+ curl -X POST "http://localhost:8080/member/user/expired/2026012010460118414523"
+
+3.记录用户已购买过会员：database=4
+ MEMBER:HAS_PURCHASED_ORDER:2026042103292578317505
+
+4.修改会员到期时间（48小时，24小时）：
+
+修改durations 中，"non_continuous":0 和"reset_time":1774483200 ，同时需要修改expire_time 时间
+如果要让还剩48小时， non_continuous=2 ,reset_time =当天UTC时间0点 ，意思就是今天后2天结束
+
+修改完以上时间后，清理用户缓存 member::user:2026012010460118414523:0
+
+[{"continuous":1,"created":1753186500000,"non_continuous":0,"product_id":"expert_year","reset_time":1776816000,"sort":80}]
