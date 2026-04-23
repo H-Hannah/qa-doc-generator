@@ -1,0 +1,43 @@
+{
+  "version": "v2.6.5",
+  "requirement_id": "package-change-upgrade",
+  "requirement_name": "商业化-套餐变更+引导升级",
+  "sources": [
+    {
+      "type": "product",
+      "label": "V2.6.5 商业化-套餐变更+引导升级 PRD",
+      "path": "/Users/sarah/Downloads/V2.6.5-商业化-套餐变更+引导升级.md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "Equity Grant 与 Lifetime 支付适配设计",
+      "path": "/Users/sarah/Downloads/design (1).md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "Mixture Google Play 一次性商品购买设计",
+      "path": "/Users/sarah/Downloads/design (2).md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "kmember 周产品与终身产品支持设计",
+      "path": "/Users/sarah/Downloads/design (3).md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互设计链接",
+      "path": "design/figma-links.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互摘要",
+      "path": "design/interaction-summary.md",
+      "required": false
+    }
+  ]
+}
