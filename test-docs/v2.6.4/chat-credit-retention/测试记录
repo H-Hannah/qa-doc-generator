@@ -1,4 +1,5 @@
-2.6.4测试-会员弹窗
+2.6.4测试-会员弹窗-相关数据修改记录
+
 1. 更改credit值，mixture_app_quota表需要修改
  -- redis缓存也需要修改 key
  quota:100:APP_QUOTA_USER_CREDIT_pro_year_20260214_202603_01_2025052603243608703005
