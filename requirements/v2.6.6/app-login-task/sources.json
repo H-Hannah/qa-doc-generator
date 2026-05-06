@@ -1,0 +1,15 @@
+{
+  "requirement_id": "app-login-task",
+  "requirement_name": "网页任务中心App登录引导任务",
+  "version": "v2.6.6",
+  "sources": [
+    {
+      "file": "V2.6.6-网页任务中心App登录引导任务.md",
+      "type": "prd"
+    },
+    {
+      "file": "后端设计文档.md",
+      "type": "technical_design"
+    }
+  ]
+}
