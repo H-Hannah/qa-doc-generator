@@ -26,5 +26,5 @@
 - `scripts/` - 工具脚本（publish_test_artifacts.py / generate_markdown_cases.py / generate_xmind.py / archive_cases.py / memory_manager.py）
 - `references/` - 项目共享文档目录（仅保留可被多个 skill 复用的资料）
 - `.memory/` - 持久化记忆（自动生成，勿手动修改）
-- `requirements/` - 放置需求文档（Markdown）
+- `requirements/` - 按「版本 / 需求包」组织需求资料；默认骨架见 `references/REQUIREMENTS-STRUCTURE.md`，可复制 `references/templates/requirement-package/`
 - `test-docs/` - 输出目录（生成的测试用例 XMind 等）
