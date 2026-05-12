@@ -4,6 +4,10 @@ tmp/
 
 # Local tool state
 .claude/
+.playwright-mcp/
+
+# macOS
+.DS_Store
 
 # Python cache
 scripts/__pycache__/

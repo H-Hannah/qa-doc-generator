@@ -134,6 +134,8 @@ Skill 在项目中创建 `.memory/` 文件夹，存储跨会话学习数据：
    - 用户明确指定需求包 → 读取指定需求包
    - 仅存在一个需求包 → 自动读取该需求包
    - 存在多个需求包且用户未指定 → 在解析前询问用户选择需求包
+   - **需求包默认骨架（落盘）**：当用户在对话中通过 `@` 附件、粘贴路径或提供 PRD/设计说明，且仓库中尚无对应的 `requirements/<版本>/<requirement-id>/` 时，应先按 [REQUIREMENTS-STRUCTURE.md](../../../references/REQUIREMENTS-STRUCTURE.md) 中「默认需求包骨架」创建 `README.md`、`meta.json`、`sources.json`、`design/`（按需 `product/`、`tech/`），将材料写入合适路径并在 `sources.json` 中登记（建议将需求包根目录 `README.md` 作为 `sources` 中一条，以便清单模式下仍加载索引）；可复制 `references/templates/requirement-package/` 下模板再改字段。
+   - **无 `sources.json` 时**：若用户自行在需求包（或版本）目录下添加文件但未维护清单，则适用下述第 5 步的回退扫描策略。
 4. 若当前读取单元（版本目录或需求包目录）下存在 `sources.json`，则优先按清单读取资料：
    - 相对路径相对于当前读取单元解析
    - 绝对路径允许指向其他工程中的资料文件

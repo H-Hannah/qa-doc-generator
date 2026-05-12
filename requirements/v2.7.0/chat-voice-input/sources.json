@@ -1,0 +1,31 @@
+{
+  "version": "v2.7.0",
+  "requirement_id": "chat-voice-input",
+  "requirement_name": "Chat支持语音输入",
+  "sources": [
+    {
+      "type": "product",
+      "label": "需求包索引",
+      "path": "README.md",
+      "required": true
+    },
+    {
+      "type": "product",
+      "label": "V2.7.0 Chat 支持语音输入 PRD",
+      "path": "product/V2.7.0-chat支持语音输入.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互设计链接",
+      "path": "design/figma-links.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互摘要",
+      "path": "design/interaction-summary.md",
+      "required": false
+    }
+  ]
+}
