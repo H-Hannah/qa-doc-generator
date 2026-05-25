@@ -1,0 +1,31 @@
+{
+  "version": "vX.Y.Z",
+  "requirement_id": "your-requirement-id",
+  "requirement_name": "需求名称",
+  "sources": [
+    {
+      "type": "product",
+      "label": "需求包索引",
+      "path": "README.md",
+      "required": true
+    },
+    {
+      "type": "product",
+      "label": "主 PRD",
+      "path": "product/prd.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互设计链接",
+      "path": "design/figma-links.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma 交互摘要",
+      "path": "design/interaction-summary.md",
+      "required": false
+    }
+  ]
+}

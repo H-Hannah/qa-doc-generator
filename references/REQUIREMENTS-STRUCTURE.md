@@ -58,8 +58,9 @@ requirements/
 ```text
 requirements/
   v2.6.3/
-    index.md
+    README.md
     alpha-home-redesign/
+      README.md
       meta.json
       sources.json
       product/
@@ -70,6 +71,7 @@ requirements/
       tech/
         Alpha-Eds-Picks-技术方案.md
     earnings-module/
+      README.md
       meta.json
       sources.json
       product/
@@ -87,6 +89,55 @@ requirements/
 - 每个需求包只承载一个相对独立的需求主题
 - 一次生成只读取一个需求包，不混读同版本下其他需求包
 - 若版本目录下存在多个需求包且用户未指定，应先询问用户选择需求包
+
+---
+
+## 默认需求包骨架（强烈建议）
+
+与仓库内 **`v2.6.5/package-change-upgrade`** 等包保持一致：每个需求包目录下用少量「基础信息」文件固定入口，便于人类浏览与 Agent 稳定读取。
+
+### 目录示意
+
+```text
+requirements/
+  vX.Y.Z/
+    README.md                         # 版本索引：列出本版本下各需求包及清单路径
+    <requirement-id>/
+      README.md                       # 需求包索引：基本信息、资料结构、对应 test-docs 路径
+      meta.json                       # 元数据（version / requirement_id / requirement_name / status 等）
+      sources.json                    # 资料清单（相对或绝对路径）
+      design/
+        figma-links.md                # Figma 链接与 node-id（暂无链接可写占位说明）
+        interaction-summary.md        # 交互摘要（可选，也可在 sources 中 required: false）
+      product/                        # 可选：PRD、业务说明等 Markdown
+      tech/                           # 可选：技术方案、接口说明等 Markdown
+```
+
+### 各文件职责
+
+| 文件 / 目录 | 职责 |
+|-------------|------|
+| `README.md`（需求包根） | **需求解读入口**：标题用 `requirement_name`；固定小节建议为「基本信息」「资料结构」「对应输出目录」；不写长 PRD 正文时可指向 `product/` 内文件。 |
+| `meta.json` | 与 `sources.json` 同级的稳定标识；建议与 `sources.json` 中的 `requirement_id` / `requirement_name` 一致。 |
+| `sources.json` | 唯一权威资料清单；**建议将 `README.md` 纳入 `sources`**（如 `type: product`，`label: 需求包索引`），保证启用清单模式时也会加载索引说明。 |
+| `design/` | 设计侧链接与交互整理，与 PRD 解耦。 |
+| `product/`、`tech/` | 有则纳入 `sources.json`；无则可省略整个目录。 |
+
+### 用户通过对话输入 / 附件提供需求时的约定
+
+当用户在输入框中 **@ 文件、粘贴路径或上传 PRD/设计说明**，且目标尚未在 `requirements/` 中落盘时，Agent **默认**应：
+
+1. 与用户确认或推断 **版本号** `vX.Y.Z`、**requirement_id**（目录名，建议英文 kebab-case）、**requirement_name**（中文或业务可读名）。
+2. 在 `requirements/vX.Y.Z/<requirement-id>/` 下按上表创建骨架；可复制 `references/templates/requirement-package/` 下模板再改字段。
+3. 将本次用户提供的 Markdown / 图片等文件放入合适子路径（主 PRD 建议 `product/`，技术稿 `tech/`），并在 `sources.json` 中逐条登记，`path` 优先使用**需求包内相对路径**。
+4. 维护需求包根目录 `README.md` 中的「资料结构」列表，使其与真实目录一致。
+
+### 用户自行在文件夹中添加文件时
+
+若需求包目录 **已存在** 且用户**未**维护 `sources.json`（或暂时删除清单）：
+
+- 仍适用既有规则：当前读取单元下 **不存在** `sources.json` 时，回退为读取该目录（及子目录）内全部 **`.md` 与常见图片**，再进入需求分析与用例编写。
+- 一旦用户补写 `sources.json`，则恢复为**仅按清单读取**，不再默认全盘扫描，避免误读无关文件。
 
 ---
 
@@ -243,9 +294,9 @@ tmp/
 
 ---
 
-## `meta.json`（可选）
+## `meta.json`（每个需求包推荐必备）
 
-当一个版本内存在多个需求包时，推荐在每个需求包下增加一个简洁的 `meta.json`，用于稳定管理输出目录与文件命名。
+当一个版本内存在多个需求包时，应在每个需求包下增加简洁的 `meta.json`，并与根目录 `README.md` 一起作为**人类可读入口**，用于稳定管理输出目录与文件命名。
 
 示例：
 
@@ -266,7 +317,7 @@ tmp/
 - 记录历史生成信息
 - 在多个需求包并存时帮助 AI 与用户快速确认目标需求
 
-若已在 `sources.json` 中提供 `requirement_id` 与 `requirement_name`，则 `meta.json` 可省略。
+即使已在 `sources.json` 中提供 `requirement_id` 与 `requirement_name`，仍**推荐**保留 `meta.json` 与 `README.md`，与默认需求包骨架保持一致。
 
 ---
 

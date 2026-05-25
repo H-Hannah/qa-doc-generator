@@ -26,6 +26,9 @@
 - `REQUIREMENTS-STRUCTURE.md`
   - `requirements/`、`test-docs/`、`tmp/` 的项目级结构规范
   - 适合被多个 skill 共用
+- `templates/requirement-package/`
+  - 新建需求包时的默认骨架可复制文件（`README.md`、`meta.json`、`sources.json`、`design/figma-links.md`）
+  - 使用说明见该目录下 `TEMPLATE.md`
 
 ---
 
