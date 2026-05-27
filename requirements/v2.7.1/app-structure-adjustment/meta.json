@@ -1,0 +1,11 @@
+{
+  "version": "v2.7.1",
+  "requirement_id": "app-structure-adjustment",
+  "requirement_name": "APP结构调整",
+  "platform": "APP",
+  "scope": "顶部 Bar、底部 Tab Bar、ed: 按钮、Chat 头部、Chat 入口全局规则、Chat 上传图片和文件",
+  "excluded_scope": [
+    "数据埋点用例"
+  ],
+  "created_at": "2026-05-25T15:07:50"
+}
