@@ -1,0 +1,362 @@
+{
+  "version": "1.0.0",
+  "feature_file": "tracker_tab_bdd_01_fused_2026_05_28.feature",
+  "module": "tracker-tab-desk",
+  "figma_file_key": "5u9TvHh6FzxydDBW6ncDja",
+  "testid_catalog": {
+    "desk-main-eyebrow-title-view": {
+      "node_id": "87715:35623 / 87676:36481",
+      "desc": "主屏 Eyebrow 标题"
+    },
+    "desk-main-summary-stream-view": {
+      "node_id": "87676:36482",
+      "desc": "主屏 Summary 流式文案"
+    },
+    "desk-main-found-title-view": {
+      "node_id": "87715:35629 / 87676:36487",
+      "desc": "What Ed Found 区块标题"
+    },
+    "desk-main-found-item-open-click": {
+      "node_id": "87676:36489",
+      "desc": "What Ed Found 任务卡入口"
+    },
+    "desk-main-quiet-copy-view": {
+      "node_id": "87676:36528",
+      "desc": "Quiet row 文案"
+    },
+    "desk-main-quiet-view-all-click": {
+      "node_id": "87715:35671 / 87676:36529",
+      "desc": "Quiet row View all 按钮"
+    },
+    "desk-main-all-notes-click": {
+      "node_id": "87676:36471 / 87922:37565",
+      "desc": "主屏右上 All Notes"
+    },
+    "desk-main-tell-ed-cta-click": {
+      "node_id": "87715:35674 / 87676:36532",
+      "desc": "主屏底部 Tell Ed CTA"
+    },
+    "desk-empty-no-trackers-view": {
+      "node_id": "87995:38255",
+      "desc": "No Trackers 空态容器"
+    },
+    "desk-empty-no-trackers-eyebrow-view": {
+      "node_id": "87995:38276",
+      "desc": "No Trackers Eyebrow"
+    },
+    "desk-empty-no-trackers-subtitle-view": {
+      "node_id": "87995:38277",
+      "desc": "No Trackers 副文案"
+    },
+    "desk-empty-rec-nvda-click": {
+      "node_id": "87995:38408 / 87995:38409",
+      "desc": "推荐入口 Help me track NVDA"
+    },
+    "desk-empty-rec-ai-sector-click": {
+      "node_id": "87995:38412 / 87995:38413",
+      "desc": "推荐入口 Help me track AI sector"
+    },
+    "desk-empty-tell-ed-click": {
+      "node_id": "87995:38416 / 87995:38417",
+      "desc": "推荐入口 Tell Ed what to watch"
+    },
+    "desk-signin-wall-view": {
+      "node_id": null,
+      "desc": "未登录 Sign-in wall 容器"
+    },
+    "desk-signin-btn-click": {
+      "node_id": null,
+      "desc": "未登录 Sign-in 按钮"
+    },
+    "desk-empty-no-signal-view": {
+      "node_id": "87922:37554",
+      "desc": "No Signal 空态容器"
+    },
+    "desk-empty-no-signal-eyebrow-view": {
+      "node_id": "87987:38249",
+      "desc": "No Signal Eyebrow"
+    },
+    "desk-empty-no-signal-subtitle-view": {
+      "node_id": "87987:38250",
+      "desc": "No Signal 副文案"
+    },
+    "desk-empty-all-notes-click": {
+      "node_id": "87922:37565",
+      "desc": "No Signal 右上 All Notes"
+    },
+    "desk-empty-see-moving-click": {
+      "node_id": "87959:37817",
+      "desc": "No Signal 入口 See what's moving"
+    },
+    "desk-empty-explore-opportunities-click": {
+      "node_id": "88006:38430",
+      "desc": "No Signal 入口 Explore opportunities"
+    },
+    "desk-empty-ask-ed-anything-click": {
+      "node_id": "88006:38439",
+      "desc": "No Signal 入口 Ask Ed anything"
+    },
+    "desk-list-page-view": {
+      "node_id": "87676:36618",
+      "desc": "列表页容器"
+    },
+    "desk-list-title-view": {
+      "node_id": "87676:36625",
+      "desc": "列表页标题"
+    },
+    "desk-list-back-click": {
+      "node_id": "87676:36623",
+      "desc": "列表页返回按钮"
+    },
+    "desk-list-active-chip-view": {
+      "node_id": "88035:37670",
+      "desc": "列表 Active 状态 chip"
+    },
+    "desk-list-paused-chip-view": {
+      "node_id": "87676:36687",
+      "desc": "列表 Paused 状态 chip"
+    },
+    "desk-list-item-open-click": {
+      "node_id": "87676:36633",
+      "desc": "列表任务卡入口"
+    },
+    "desk-detail-title-view": {
+      "node_id": "87676:36706 / 87765:40788",
+      "desc": "详情页任务标题"
+    },
+    "desk-detail-status-line-view": {
+      "node_id": "87676:36708",
+      "desc": "详情页状态行"
+    },
+    "desk-detail-support-goal-view": {
+      "node_id": "87676:36714 / 87676:36715",
+      "desc": "详情页 Support Goal 区域"
+    },
+    "desk-detail-latest-title-view": {
+      "node_id": "87676:36718 / 87765:40800",
+      "desc": "详情页 Latest signals 标题"
+    },
+    "desk-detail-history-title-view": {
+      "node_id": "87676:36854 / 88328:6452",
+      "desc": "详情页 History 标题"
+    },
+    "desk-detail-signal-card-view": {
+      "node_id": "87676:36720",
+      "desc": "Latest signal 卡片"
+    },
+    "desk-detail-signal-ask-ed-click": {
+      "node_id": "88252:37141 / 88252:37152",
+      "desc": "Signal 卡片 Ask Ed 按钮"
+    },
+    "desk-detail-signal-dislike-click": {
+      "node_id": "88006:38494 / 88006:38513",
+      "desc": "Signal 卡片 Dislike 按钮"
+    },
+    "desk-detail-history-item-click": {
+      "node_id": "87676:36856 / 87676:36860",
+      "desc": "History 条目入口"
+    },
+    "desk-detail-history-drawer-view": {
+      "node_id": null,
+      "desc": "History 详情 drawer"
+    },
+    "desk-detail-manage-open-click": {
+      "node_id": "88125:5398 / 87676:36697",
+      "desc": "详情页 Manage Note 按钮"
+    },
+    "desk-manage-drawer-view": {
+      "node_id": "88109:39015 / 87676:38021",
+      "desc": "Manage drawer 容器"
+    },
+    "desk-manage-task-desc-view": {
+      "node_id": "88109:39030",
+      "desc": "Manage drawer 任务描述"
+    },
+    "desk-manage-drawer-close-click": {
+      "node_id": "88109:39024",
+      "desc": "Manage drawer 关闭按钮"
+    },
+    "desk-manage-pause-click": {
+      "node_id": "88109:39045",
+      "desc": "Pause this desk 按钮"
+    },
+    "desk-manage-restart-click": {
+      "node_id": "88125:5347",
+      "desc": "Restart this desk 按钮"
+    },
+    "desk-manage-delete-click": {
+      "node_id": "88109:39044 / 88125:5348",
+      "desc": "Delete 按钮"
+    },
+    "desk-delete-confirm-dialog-view": {
+      "node_id": "87676:38564",
+      "desc": "Delete 确认弹窗"
+    },
+    "desk-delete-confirm-cancel-click": {
+      "node_id": "I87676:38564;125:7269",
+      "desc": "Delete 弹窗 Cancel 按钮"
+    },
+    "desk-delete-confirm-confirm-click": {
+      "node_id": "I87676:38564;125:7278",
+      "desc": "Delete 弹窗 Confirm 按钮"
+    },
+    "desk-detail-back-click": {
+      "node_id": "87676:36695 / 87765:40773",
+      "desc": "详情页返回按钮"
+    },
+    "desk-detail-latest-signals-view": {
+      "node_id": null,
+      "desc": "Latest signals 区块容器"
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "DESK-001",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E1-1 AC1"],
+      "selectors": ["desk-main-eyebrow-title-view", "desk-main-summary-stream-view"]
+    },
+    {
+      "scene_id": "DESK-002",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E1-2 AC1-AC3"],
+      "selectors": ["desk-main-found-title-view", "desk-main-found-item-open-click", "desk-main-quiet-copy-view", "desk-main-quiet-view-all-click"],
+      "route_transitions": ["/desk -> /desk/:id", "/desk -> /desk/list"]
+    },
+    {
+      "scene_id": "DESK-003",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E1-3 AC-TBD"],
+      "selectors": ["desk-main-all-notes-click"],
+      "notes": ["Figma 文案 All Notes，PRD 目标文案 My Trackers"]
+    },
+    {
+      "scene_id": "DESK-004",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E1-4 AC2"],
+      "selectors": ["desk-main-tell-ed-cta-click"]
+    },
+    {
+      "scene_id": "DESK-005",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E1-4 AC3-AC4"],
+      "selectors": ["desk-empty-no-trackers-view", "desk-empty-no-trackers-eyebrow-view", "desk-empty-no-trackers-subtitle-view", "desk-empty-rec-nvda-click", "desk-empty-rec-ai-sector-click", "desk-empty-tell-ed-click", "desk-main-quiet-copy-view", "desk-main-tell-ed-cta-click"]
+    },
+    {
+      "scene_id": "DESK-006",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E1-4 AC1"],
+      "selectors": ["desk-signin-wall-view", "desk-signin-btn-click"],
+      "open_issues": ["sign-in wall figma node 待补"]
+    },
+    {
+      "scene_id": "DESK-007",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E1-3 AC-TBD"],
+      "selectors": ["desk-empty-no-signal-view", "desk-empty-no-signal-eyebrow-view", "desk-empty-no-signal-subtitle-view", "desk-empty-all-notes-click", "desk-main-quiet-copy-view", "desk-main-tell-ed-cta-click"]
+    },
+    {
+      "scene_id": "DESK-008",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E1-3 AC-TBD"],
+      "selectors": ["desk-empty-see-moving-click"]
+    },
+    {
+      "scene_id": "DESK-009",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E1-3 AC-TBD"],
+      "selectors": ["desk-empty-explore-opportunities-click"]
+    },
+    {
+      "scene_id": "DESK-010",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E1-3 AC-TBD"],
+      "selectors": ["desk-empty-ask-ed-anything-click"]
+    },
+    {
+      "scene_id": "DESK-011",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E2-1 AC1-AC3"],
+      "selectors": ["desk-list-page-view", "desk-list-title-view", "desk-list-active-chip-view", "desk-list-paused-chip-view"],
+      "notes": ["本期不含 Search/Sort"]
+    },
+    {
+      "scene_id": "DESK-012",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E3-1 AC1"],
+      "selectors": ["desk-list-item-open-click", "desk-detail-title-view", "desk-detail-status-line-view"],
+      "route_transitions": ["/desk/list -> /desk/:id"]
+    },
+    {
+      "scene_id": "DESK-013",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E3-1 AC1-AC3"],
+      "selectors": ["desk-detail-support-goal-view", "desk-detail-latest-title-view", "desk-detail-history-title-view"]
+    },
+    {
+      "scene_id": "DESK-014",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E3-2 AC1-AC4"],
+      "selectors": ["desk-detail-latest-signals-view", "desk-detail-signal-card-view", "desk-detail-signal-ask-ed-click", "desk-detail-signal-dislike-click"]
+    },
+    {
+      "scene_id": "DESK-015",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E3-3 AC1-AC2"],
+      "selectors": ["desk-detail-history-item-click", "desk-detail-history-drawer-view"],
+      "open_issues": ["history drawer node 待补"]
+    },
+    {
+      "scene_id": "DESK-016",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E4-1 AC-TBD"],
+      "selectors": ["desk-detail-manage-open-click", "desk-manage-drawer-view", "desk-manage-task-desc-view", "desk-manage-drawer-close-click"],
+      "notes": ["Figma 文案 Manage Note，PRD 文案 Manage Trackers"]
+    },
+    {
+      "scene_id": "DESK-017",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E4-1 AC1-AC2"],
+      "selectors": ["desk-manage-drawer-view", "desk-manage-pause-click", "desk-detail-status-line-view", "desk-main-found-item-open-click"]
+    },
+    {
+      "scene_id": "DESK-018",
+      "tags": ["ui", "function", "smoke"],
+      "story_refs": ["E4-2 AC1-AC2"],
+      "selectors": ["desk-manage-drawer-view", "desk-manage-restart-click", "desk-detail-status-line-view"]
+    },
+    {
+      "scene_id": "DESK-019",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E4-3 AC1-AC4"],
+      "selectors": ["desk-manage-drawer-view", "desk-manage-delete-click", "desk-delete-confirm-dialog-view", "desk-delete-confirm-cancel-click", "desk-delete-confirm-confirm-click", "desk-detail-status-line-view", "desk-detail-manage-open-click"],
+      "notes": ["删除弹窗文案以实现稿为准"]
+    },
+    {
+      "scene_id": "DESK-020",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E4-3 AC1-AC2"],
+      "selectors": ["desk-delete-confirm-dialog-view", "desk-delete-confirm-cancel-click", "desk-detail-status-line-view"]
+    },
+    {
+      "scene_id": "DESK-021",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E4-3 AC5-AC7"],
+      "selectors": ["desk-detail-status-line-view", "desk-detail-latest-signals-view", "desk-detail-history-title-view", "desk-detail-manage-open-click"]
+    },
+    {
+      "scene_id": "DESK-022",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E3-5 AC1-AC3"],
+      "selectors": ["desk-detail-back-click"],
+      "route_transitions": ["/desk/:id -> /desk", "/desk/:id -> /desk/list", "fallback -> /desk"]
+    },
+    {
+      "scene_id": "DESK-023",
+      "tags": ["ui", "function", "edge-case"],
+      "story_refs": ["E3-5 AC4"],
+      "selectors": [],
+      "route_transitions": ["/desk/:id(not_found) -> /desk"]
+    }
+  ]
+}
