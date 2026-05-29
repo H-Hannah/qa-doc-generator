@@ -1,7 +1,7 @@
 # Step 4：BDD 生成核心流程
 
-**版本**: 2.3  
-**最后更新**: 2026-05-27  
+**版本**: 2.4  
+**最后更新**: 2026-05-29  
 **规则入口**: [`./README.md`](./README.md)  
 **断言细则**: [`./rules.md`](./rules.md)
 
@@ -32,12 +32,12 @@
 |--------|------|
 | 文案可执行 | Figma/PRD 静态文案写入步骤，**英文双引号**；**优先** `01` §3.7.1 / `03` 预期**整句**，与 Figma `get_design_context` 一致；禁止把 `03` 里的 `WR-xxx`/`NR-xxx`/`FM-xx`/`TC-xxx` 原样贴进步骤；禁止用「包含半句」代替 `01` 已规定的全文 |
 | 规则号解析 | `03` 预期写 `WR-002` 时，BDD 必须展开为 `02` 文案列或 PRD §4.6 全文（如 WR-002 长句） |
-| 拆分断言 | 多文案/多控件 → 多个 `那么`/`而且`，每条 UI 断言后紧跟 `# Figma 设计参考 LINK` |
+| 拆分断言 | 多文案/多控件 → 多个 `那么`/`而且`，场景末统一汇总 `# 元素定位:`（node_id + data-testid + 必要说明） |
 | 前置条件 | 来自 `03` 前置条件，写成可执行中文（禁止 `Step1`、禁止 `USDC<10 点 Withdraw` 缩写句） |
-| 注释 | 仅 `# Figma 设计参考 LINK`（或 `# Figma 设计参考: missing (原因)`）+ 场景末 `# PRD 来源: {Story} AC-xxx` |
+| 注释 | 场景末使用 `# 元素定位:` 注释块（可含 node_id/data-testid/路由/文案说明）；可保留 `# PRD 来源: {Story} AC-xxx` |
 | **英文标点** | `.feature` 全文(步骤/场景名/注释/Gherkin 关键字后冒号)仅用半角 `, . : ; ? ! ( ) "`；禁止 `，。：；？！（）「」` | 见下方「标点符号规则」 |
 | 上游缺口 | `02` 无叶子 Node 时：先补 Step 2，或 LINK 标缺失；**禁止**在步骤里写「02 待补」 |
-| 部分有稿 | 仅后半段无 Figma（如集成跳转）时：**有 UI 的操作/断言仍须 LINK**；仅对无稿的 `那么` 标 `# Figma 设计参考: missing (原因)` |
+| 部分有稿 | 仅后半段无 Figma（如集成跳转）时：已知 UI 元素仍写入 `# 元素定位:`；缺稿项标注 `node_id=TBD` + 原因 |
 
 **错误示例（禁止作为 Step 4 交付物）**：
 
@@ -109,9 +109,9 @@
 
 ### 标签使用规则（与 SKILL.md Step 4 对齐）
 
-- 所有场景统一：**`@ui @function` 写在同一行**（紧挨 `场景:` 之前）；禁止拆成两行
-- 不再强制 `@smoke` / `@edge-case`（旧项目 feature 若仍带 `@smoke` 可保留，新用例不新增）
-- 边界/异常场景同样使用 `@ui @function`，在场景名称中体现「边界/异常」即可
+- 所有场景至少包含：**`@ui @function`**（写在同一行，紧挨 `场景:` 之前）
+- 按业务风险可附加 `@smoke` / `@edge-case`，与目标项目既有风格保持一致
+- 边界/异常场景可同时用标签与场景名称体现
 
 ---
 
@@ -120,14 +120,14 @@
 ### BDD 场景标准格式
 
 ```gherkin
-@ui
-@function
+@ui @function @smoke
 场景: AC-{序号} - {场景名称}
-  假如 用户已登录并查看需要验证的任务
+  假如 用户已登录并进入 "/desk"
   当 用户查看任务列表中的任务项
-  那么 应该显示 "VERIFY" 按钮
-  而且 按钮文字应该全大写显示
-  # 设计参考 LINK: https://figma.com/...?node-id=2366:7062
+  那么 应显示 "VERIFY" 按钮
+  而且 按钮文字应全大写显示
+  # 元素定位:
+  # - verify button: node_id=2366:7062, data-testid=desk-list-verify-click
   # PRD 来源: E1-2 AC-003
 ```
 
@@ -137,32 +137,33 @@
 |------|------|
 | `"VERIFY"` | 关键字/Figma 文本内容必须加双引号 |
 | `全大写显示` | className 有 uppercase 则转换 |
-| `设计参考 LINK` | **必须**有完整 URL（叶子 Node，来自 `03`→`02`）；可断言步骤后附 LINK |
+| `元素定位注释` | **必须**有 `# 元素定位:` 注释块；至少覆盖关键元素的 `node_id` 与 `data-testid` |
 | `PRD 来源` | **必须**：场景末一行 `# PRD 来源: {Story ID} AC-xxx`（来自 `01` §零-B） |
 | **禁止注释** | **禁止** `# UI 元素：`、`# 03 用例：`、`# 追溯：`（追溯留在 `03`，不在 BDD 重复） |
-| **注释位置** | LINK 在**对应断言步骤之后**；`# PRD 来源` 紧接本场景最后一步（LINK 之后）；**场景与场景之间空一行** |
+| **注释位置** | `# 元素定位:` 注释块放在场景末尾；`# PRD 来源` 紧接其后；**场景与场景之间空一行** |
 
 ---
 
-### 🔗 设计参考 LINK 规则（核心！）
+### 🔗 元素定位规则（核心！）
 
 | 规则 | 说明 | 示例 |
 |------|------|------|
-| **多元素多 LINK** | 场景中有几个关键元素，就有几个 LINK | OB-007 有按钮 + 弹窗 = 2 个 LINK |
-| **LINK 顺序** | 按场景中出现的元素顺序排列 | 先操作元素，后结果元素 |
-| **URL 完整** | 必须是完整的 Figma URL | `https://www.figma.com/design/...?node-id=XX:XX` |
+| **场景末集中列出** | 关键元素统一在 `# 元素定位:` 下列出 | 一个场景列 2~6 个关键元素 |
+| **顺序对应步骤** | 按场景中出现顺序排列 | 先操作元素，后结果元素 |
+| **定位信息完整** | 每条至少含 `node_id` 与 `data-testid` | `node_id=87959:37817, data-testid=desk-empty-see-moving-click` |
 
 **正确示例 ✅**：
 ```gherkin
 @ui @function @edge-case
-场景：OB-007 - 项目类型匹配失败异常提示
+场景: OB-007 - 项目类型匹配失败异常提示
   假如 用户输入了无法识别的 X handle
   当 用户点击"Match My Project"按钮
   那么 应该显示异常提示弹窗
   而且 应该显示错误文案"We couldn't recognize this project..."
-  # 设计参考 LINK: https://www.figma.com/design/...?node-id=30335:906
-  # 设计参考 LINK: https://www.figma.com/design/...?node-id=29755:10542
-  # PRD 来源：模块 3 - 项目类型匹配失败
+  # 元素定位:
+  # - match button: node_id=30335:906, data-testid=project-match-click
+  # - error dialog: node_id=29755:10542, data-testid=project-match-error-dialog-view
+  # PRD 来源: 模块 3 - 项目类型匹配失败
 ```
 
 ---
@@ -219,13 +220,14 @@
 **BDD 场景生成示例**：
 ```gherkin
 @ui @function @smoke
-场景：DEP-TC01 - 订单确认页面顶部区 PRISM Analysis 标题显示
+场景: DEP-TC01 - 订单确认页面顶部区 PRISM Analysis 标题显示
   假如 用户已完成套餐选择、Persona 选择和设置
   而且 用户进入订单确认页面
   当 用户查看页面顶部区
-  那么 应该显示「PRISM Analysis」标题
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=31215:27512
-  # PRD 来源：订单确认模块 - 页面顶部显示
+  那么 应显示 "PRISM Analysis" 标题
+  # 元素定位:
+  # - prism title: node_id=31215:27512, data-testid=deposit-page-prism-label-view
+  # PRD 来源: 订单确认模块 - 页面顶部显示
 ```
 
 ### 📝 前置条件编写规则（重要！）
@@ -449,6 +451,100 @@
 
 ---
 
+## 场景完整性门禁（PM + 老用户视角，Step 3 强制自检）
+
+> **来源**：V2.7.1 Desk TAB 试跑缺口复盘（Story 有映射 ≠ AC/全局规则已覆盖）。  
+> **适用**：Step 3 生成 `.feature` **之后**、标记完成 **之前**；其他需求按同样四类扫描，条目可随 PRD §全局规则 增删。
+
+### 四类必查（缺一不可）
+
+| 类别 | 要回答的问题 | 典型遗漏 | 处理 |
+|------|----------------|----------|------|
+| **A. 全局规则** | PRD「跨 Story 规则表」每条是否有场景或负向？ | Ed 主动内容不进模块、主屏曝光不算已读、配额/静默 | 每条至少 1 场景；写 `# PRD 来源: §4 全局规则` 或具体 Story |
+| **B. 负向与边界** | 「不显示 / 不推送 / 不满足则不触发」是否单独成景？ | Quiet row 隐藏、未读&lt;3 不弹 catch-up、Pause 不推 Push | **禁止**只写在正向场景的 `而且` 里一笔带过 |
+| **C. 跨 Epic 编排** | 两个大弹窗/模块谁先谁后、能否同屏？ | catch-up vs Push 教育、Invest 默认落地 vs 进 Desk | 独立场景写清 **互斥** 与 **先后顺序** |
+| **D. 异常与降级** | 5xx / 流式中断 / 重试 / 兜底跳转？ | Summary、Catch-up LLM 流式 | 固定文案 + Retry + N 次后进 chat/主屏 |
+
+### P0 / P1 模式清单（命中 PRD 时必写场景）
+
+**P0（信任与承诺，缺一则不上线 BDD Gate）**
+
+| 模式 ID | 触发条件（PRD 常见表述） | BDD 写法要点 |
+|---------|-------------------------|--------------|
+| P0-READ-NEG | 「列表/卡片曝光 **不** 触发已读」 | 单独 `@edge-case`；Given 仅浏览未进详情 → Then 仍未读 |
+| P0-STATE-SIDE | Pause/Delete 的后端副作用 | Then 含 **不产信号、不推 Push、列表仍可见** 等，不止 UI 隐藏 |
+| P0-ORCH | 「不会同时弹」「先 A 后 B」 | 两条 When 分步；Then 明确 **同一时刻不出现 B** |
+| P0-EXCLUDE | 「本期排除 / 不进 XX」 | 负向：Given 存在该类数据 → Then 不在目标 UI/渠道 |
+| P0-ERR-5XX | 5xx + Retry + 3 次失败兜底 | 引号内固定错误文案；元素 `summary-error` / `retry-click` |
+
+**P1（体验与规则完整性）**
+
+| 模式 ID | 触发条件 | BDD 写法要点 |
+|---------|----------|--------------|
+| P1-SORT | 排序规则（等级→时间） | Given 造 A/B 两任务数据 → Then 顺序可断言 |
+| P1-HIDE-NEG | 「无 X 则不显示 Y」 | 单独场景，不全靠正向场景隐含 |
+| P1-CTA-ALT | 空态推荐行/次要入口 | 每条推荐 CTA 至少 1 次点击路径 |
+| P1-FREQ | 24h 一次 / 配额 N/24h | 时间窗用 Given 说明；Then **不再弹出/不再推送** |
+| P1-QUOTA | P0 不占配额 vs P1 占配额 | 分 Given 造 6 条 P1 后再来 P0 → Then 仍 Push |
+
+**P2（体验完整性与结构债，建议在 P0/P1 通过后补）**
+
+| 模式 ID | 触发条件 | BDD 写法要点 |
+|---------|----------|--------------|
+| P2-PERSONA | Simple/Pro 等用户画像 | 分场景 Given 画像；Then 用「含/不含数字」等可观测规则，不断言 LLM 逐字 |
+| P2-STREAM-DEGRADE | 流式中断、进屏刷新 | Then 用「保留已输出 / 降级态 / 重新拉取」三态 |
+| P2-TONE-OUTLINE | summary_tone 多档口吻 | 优先 `场景大纲` + `例子` 表 |
+| P2-DRAWER-RULES | History drawer 与 Latest 操作差异 | History 仅 Ask Ed、已读不重复触发 |
+| P2-NAV-SPLIT | 一场景多返回路径 | **拆成单路径场景**，禁止合并 DESK-022 式胖场景 |
+| P2-LIST-EDGE | 列表返回、Deleted 过滤、无 Signal fallback | 各 1 条 `@edge-case` |
+| P2-BADGE-DERIVE | Tab 红点 / App 角标 | Then 写派生同步；node 可 TBD |
+| P2-PUSH-COPY | Title/Body 长度与结构 | `场景大纲` + title_max/body_max 列 |
+
+### 结构规则（与四类配合）
+
+| 规则 | 要求 |
+|------|------|
+| **单场景单路径** | 1 个 `场景:` 只验证 1 条用户路径或 1 组互斥分支；**禁止** DESK-022 式 4 路径塞 1 场景（应拆 4 条或 `场景大纲`） |
+| **Background 与真实动线** | Background 不得与 PRD「默认落地页」矛盾；未登录/开 App 首屏等用 **场景级** `假如` 覆盖 Background |
+| **LLM / 流式** | 禁止断言逐字；Then 用「应出现流式内容 / 流式完成 / 按规范降级」三态之一，并在注释标 `note=LLM` |
+| **PRD vs Figma 文案** | 步骤以 **Figma/02 实现稿** 为准；PRD 目标不同则 `# 文案说明:`，**禁止**静默混用两套文案 |
+| **AC 覆盖自检** | Step 1 报告列出的每个 Story：AC 清单逐条勾选；未覆盖须写入报告 **GAP** 或补场景 |
+
+### Step 3 出口附加 Gate（在原有 8 轮之外）
+
+| 检查项 | 通过标准 |
+|--------|----------|
+| 全局规则表 | PRD §跨 Story 规则 ≥90% 有对应场景或明确 `TBD+原因` |
+| P0 模式 | 命中上表 P0 模式的 AC，**100%** 有独立场景 |
+| 负向场景占比 | 含「不/禁止/仅当」的 AC，≥50% 有独立 `@edge-case` 场景 |
+| 编排场景 | 存在 2+ 弹窗/模块时，至少有 1 条互斥/顺序场景 |
+| `# PRD 来源` | 每个场景必有；可写 `E5-1 AC5` 或 `§4 全局规则` |
+
+### 示例（负向已读 + 编排，摘自 Desk 试跑）
+
+```gherkin
+@ui @function @edge-case
+场景: DESK-032 - 主屏任务卡曝光不标记 Signal 已读
+  假如 用户已登录且主屏 What Ed Found 存在未读 Signal 的任务卡
+  当 用户仅在 "/desk" 浏览任务卡摘要且未进入 "/desk/:id"
+  那么 该任务下 Signal 仍应保持未读状态
+  # 元素定位:
+  # - found item: node_id=87676:36489, data-testid=desk-main-found-item-open-click
+  # PRD 来源: E7-1 AC2
+
+@ui @function @smoke
+场景: DESK-034 - 全屏汇报与 Push 前置教育互斥编排
+  假如 用户满足全屏汇报触发条件且 Push 未授权
+  当 用户启动 App
+  那么 应先弹出全屏汇报 Catch-up
+  而且 同一时刻不应弹出 Push 前置教育弹窗
+  当 用户完成全屏汇报并首次主动进入 Desk Tab
+  那么 才应展示 Push 前置教育弹窗(若仍未授权)
+  # PRD 来源: E5-1 AC5, E6-1 AC5
+```
+
+---
+
 ## 📒 步骤 4：质量验证
 
 | 轮次 | 验证项 | 检查内容 |
@@ -456,7 +552,7 @@
 | **第 1 轮** | 功能场景对齐 | BDD 场景/场景大纲数 = `03` 中 `### AC-xxx` 用例条数（或附录 A 已 ✅ 行数；含 1 AC → 多场景大纲） |
 | **第 2 轮** | AC 需求覆盖 | `.feature` 中 `# PRD 来源: {Story} AC-xxx` **去重 AC 数** = `03` 附录 A 状态 ✅ 行数 = `01` §3.7.1 AC 总数 |
 | **第 3 轮** | 交互行为验证 | text-transform 正确应用 |
-| **第 4 轮** | 元素定位验证 | 所有关键元素都有对应的 设计参考 LINK |
+| **第 4 轮** | 元素定位验证 | 所有关键元素在场景末 `# 元素定位:` 中可定位（node_id + data-testid） |
 | **第 5 轮** | 命名规范验证 | 按钮/文案使用具体名称，非泛化描述 |
 | **第 6 轮** | 数据来源验证 | 所有元素/文案来自功能测试用例，无偏离 |
 | **第 7 轮** | 前置条件清晰性 | 前置条件无模糊引用（Step1/Step2 等），任何测试人员可直接理解 |
@@ -464,6 +560,7 @@
 | **第 7c 轮** | **数值展示参数化** | `03` 有 §6.5 参数表的 AC → BDD 必有**场景大纲**且 `例子` 行数≥`03` 表；禁止仅「整数/小数格式」一句（见上文 §数值展示档位参数化） |
 | **第 7d 轮** | **业务计算型参数化** | `03` 有 §6.6 计算型参数表的 AC → BDD 必有**场景大纲**；禁止 `min(...)`/`floor(...)` 公式句（见上文 §业务计算型参数化） |
 | **第 8 轮** | **PRD 来源有效性验证**（新增） | 功能测试用例中标注的 PRD 来源是否真实存在/有效（如：PRD 是否描述了该场景） |
+| **第 9 轮** | **场景完整性门禁** | 已执行上文 §场景完整性门禁：全局规则/负向/编排/异常四类 + P0/P1 模式清单 |
 
 ### 禁止偏离规则（重要！）
 
@@ -482,7 +579,7 @@
 | 反模式 | 处理 |
 |--------|------|
 | 无 `03` 却产出 `.feature` | 失败；先 Step 3 |
-| 场景主键为 `TRACKER-001` / 仅 `TC-xxx`，而非 `AC-xxx_-_…` | 按 `01` Story/AC 重命名 |
+| 场景主键混乱（仅 `TC-xxx` 或无业务编号） | 按项目规范统一（如 `AC-xxx_-_...` 或 `DESK-001 - ...`） |
 | 仅 `@smoke` / `@edge-case`，缺 `@ui @function` | 改标签 |
 | 1 Story 1 胖场景吞多 AC，且与附录 A / `03` `### AC-xxx` 条数无法对应 | 拆场景或场景大纲 |
 | Background 含 **T-REX** / **Claim Center** 等，而 `03`/PRD 为其他产品（如 Edgen） | 从 `03` 模块 Background 重写 |
@@ -512,16 +609,18 @@ Background:
 
 ```gherkin
 @ui @function @smoke
-场景：OB-001 - 输入 X handle 触发分析
+场景: OB-001 - 输入 X handle 触发分析
   假如 用户查看项目分析页面
   当 用户在输入框中输入项目 X handle
   而且 用户点击"Match My Project"按钮
   那么 系统应该自动执行项目分析流程
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=30335:906
-  # PRD 来源：模块 3 - 输入 X handle 触发分析
+  # 元素定位:
+  # - input: node_id=30335:900, data-testid=project-handle-input
+  # - match button: node_id=30335:906, data-testid=project-match-click
+  # PRD 来源: 模块 3 - 输入 X handle 触发分析
 
 @ui @function @smoke
-场景：OB-003 - 分析成功推荐 Persona 展示
+场景: OB-003 - 分析成功推荐 Persona 展示
   假如 项目分析已完成
   当 用户查看分析结果页面
   那么 应该显示项目类型
@@ -529,21 +628,23 @@ Background:
   而且 应该显示推荐说明文案"We've matched the 4 ideal user segments..."
   而且 应该显示"Looks Good, continue to set growth plan."按钮
   而且 应该显示"Customize"按钮
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=29755:22874
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=30476:1803
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=30335:980
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=30335:979
-  # PRD 来源：模块 3 - 分析成功推荐 Persona
+  # 元素定位:
+  # - persona cards: node_id=29755:22874, data-testid=persona-card-view
+  # - recommendation copy: node_id=30476:1803, data-testid=persona-recommendation-copy-view
+  # - continue button: node_id=30335:980, data-testid=persona-continue-click
+  # - customize button: node_id=30335:979, data-testid=persona-customize-click
+  # PRD 来源: 模块 3 - 分析成功推荐 Persona
 
 @ui @function @edge-case
-场景：OB-008 - 空输入校验
+场景: OB-008 - 空输入校验
   假如 用户未输入任何 X handle
   当 用户点击"Match My Project"按钮
   那么 应该显示输入校验错误提示"Please enter your project X handle"
   而且 应该阻止提交分析请求
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=30335:906
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=29755:10539
-  # PRD 来源：模块 3 - 空输入校验
+  # 元素定位:
+  # - match button: node_id=30335:906, data-testid=project-match-click
+  # - error message: node_id=29755:10539, data-testid=project-handle-error-view
+  # PRD 来源: 模块 3 - 空输入校验
 ```
 
 ---

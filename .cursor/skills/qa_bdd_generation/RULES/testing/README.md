@@ -1,7 +1,7 @@
-# 功能测试用例规则（Step 3）— 唯一入口
+# 功能测试用例规则（历史兼容）
 
-> **治理约定**：功能测试用例的**工作流、产出目录、用例格式、质量标准、Gate** 以本目录为准。  
-> 若 Step 3 的流程或规则需调整，**只改这里**（及本目录下文件），再在 `SKILL.md` 中保留简短索引即可。  
+> **治理约定**：本目录保留旧 Step 3（功能测试用例）规则作为历史兼容。  
+> 当前默认主流程为 3 步（Step1 需求质量检测报告 → Step2 Figma 元素清单 → Step3 BDD）。
 > Figma 侧（`01_1` / `01_2` / `02`、Node/Frame 引用）见 [`../figma/README.md`](../figma/README.md)。
 
 ---
@@ -23,12 +23,13 @@ Step 3 生成 = TESTING.md（怎么做） + rules.md（合不合格）
 ## 在总流水线中的位置
 
 ```text
-Step 1   PRD 规范分析          → 01.*_PRD 规范分析.md     [RULES/prd/README.md](../prd/README.md)
-Step 1.1 Figma 顶层 Frame       → 01_1.Figma_list.md       [RULES/figma/]
-Step 1.2 Frame ↔ Story/FM       → 01_2.*_关联映射.md        [RULES/figma/]
-Step 2   UI 元素清单（逐 Frame） → 02.*_UI元素清单.md        [RULES/figma/]  ← 不在 testing 重复写 02
-Step 3   功能测试用例            → 03.*_功能测试用例.md      [本目录] ★
-Step 4   BDD .feature           → BDD/*.feature             [RULES/bdd/](../bdd/README.md)
+当前主流程：
+Step 1 需求分析          → 01.*_需求质量检测报告.md
+Step 2 Figma 元素清单    → 02.*_UI元素清单.md（含 data-testid）
+Step 3 BDD .feature      → BDD/*.feature
+
+本目录内容用于旧流程兼容：
+Step 3（历史）功能测试用例 → 03.*_功能测试用例.md
 ```
 
 **边界**：
@@ -37,26 +38,24 @@ Step 4   BDD .feature           → BDD/*.feature             [RULES/bdd/](../bd
 |------|--------|
 | 怎么从 Figma 抽元素、INVENTORY 表结构、禁止跨 Frame 借 Node | `RULES/figma/` |
 | 怎么写功能用例、场景命名、PRD 规则覆盖、用例 Gate | **`RULES/testing/`（本目录）** |
-| 怎么从 03 转 Gherkin、设计参考 LINK | `RULES/bdd/BDD_CREATE.md` |
+| 怎么从 Step1+Step2 转 Gherkin、元素定位注释 | `RULES/bdd/BDD_CREATE.md` |
 
 ---
 
 ## 产出目录约定
 
-与 `SKILL.md` 会话目录一致；**功能用例文件固定为 Step 3 产出**：
+与 `SKILL.md` 会话目录一致；下述目录为**旧流程兼容产出**（新流程默认不强制产出 `03`）：
 
 ```text
 {需求工作目录}/                    # 例：project/dipbit_test/trex/领奖中心/
-├── 01.{模块}_PRD 规范分析.md      # Step 1（输入）
-├── 01_1.Figma_list.md             # Step 1.1（输入，有 Figma 时）
-├── 01_2.Figma_Frame_*_关联映射.md  # Step 1.2（输入，有 Figma 时）
+├── 01.{模块}_需求质量检测报告.md    # Step 1（输入）
 ├── 02.{模块}_UI元素清单.md         # Step 2（输入；禁止在 03 里另造一份元素清单）
-├── 03.{模块}_功能测试用例.md       # Step 3 ★ 本目录规则产出
+├── 03.{模块}_功能测试用例.md       # Step 3（历史）★ 本目录规则产出
 └── BDD/
-    └── {模块}_{功能}_YYYY_MM_DD.feature   # Step 4
+    └── {模块}_{功能}_YYYY_MM_DD.feature   # Step 3（当前主流程）
 ```
 
-**命名**：`03.` + 模块中文名/英文名 + `_功能测试用例.md`。
+**命名**（历史兼容）：`03.` + 模块中文名/英文名 + `_功能测试用例.md`。
 
 **不要**在 Step 3 再输出独立的 `03.UI_ELEMENT_INVENTORY.md`（Frame-First 流程下元素清单仅 `02` 一份）。
 
@@ -72,7 +71,7 @@ Step 4   BDD .feature           → BDD/*.feature             [RULES/bdd/](../bd
 4. **测试场景清单**（每行 **Story ID + AC**；含关联 Frame）
 5. **详细用例**（`## {Story ID}` + `### AC-xxx`；步骤表含 `INVENTORY_ID` + Node + **Frame Node**）
 6. **附录 A：AC 追溯总表** + Story 覆盖统计（**Gate 以附录 A 全 ✅ 为准**）
-7. **Step 3 出口 Gate**（见 [TESTING.md](./TESTING.md) §5.2）→ 人工确认 → 通过后进入 Step 4
+7. **Step 3（历史）出口 Gate**（见 [TESTING.md](./TESTING.md) §5.2）→ 人工确认 → 通过后可进入 BDD 生成
 
 ---
 

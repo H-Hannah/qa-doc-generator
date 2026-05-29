@@ -1,86 +1,73 @@
 ---
 name: bdd-test-generator
-description: 根据 PRD 和 Figma 生成 BDD 测试用例。全链路以 01 规范分析中的 User Story/AC 为核心（Type C 见 §零-B），经 01_2 关联 Figma，产出 03 测试化用例与 BDD。触发词：BDD、feature、Gherkin、功能测试用例。
+description: 根据 PRD 和 Figma 生成 BDD 测试用例。三步流程：Step1 需求质量检测报告 → Step2 UI 元素清单（含 data-testid）→ Step3 Gherkin BDD（场景末 # 元素定位）。触发词：BDD、feature、Gherkin、功能测试用例。
 ---
 
 # BDD 测试用例生成技能
 
 本技能根据传入的 PRD 需求文档和 Figma 设计稿，通过 AI 分析生成标准化的 BDD 测试用例。
 
-## 工作流程总览
+## 工作流程总览（精简版，3 步）
+
+> **执行优先级声明（强制）**：本文件以本节定义的 3 步流程为唯一执行标准。文档中后续出现的 1.1/1.2/4 等旧编号仅作历史兼容参考，不作为默认执行路径。
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│  输入：PRD 文档 + Figma URL                                      │
+│  输入：PRD 文档 + Figma URL                                       │
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Step 0: 执行前计划 → 输出书面计划，创建任务追踪（强制！）           │
+│  Step 0: 执行前计划 → 输出书面计划，创建任务追踪（强制！）              │
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Step 1: PRD 需求分析 → 验证 PRD 质量，输出《PRD 规范分析文档》        │
+│  Step 1: 需求分析 → PRD 质量检查，仅输出《需求质量检测报告》            │
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Step 1.1: Figma 覆盖分析 → 分析 Figma Frame 与 PRD 需求的覆盖关系   │
+│  Step 2: Figma 元素提取 → 输出《UI 元素清单》并完成 data-testid 关联  │
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Step 1.2: Figma Frame 与 User Story 关联映射 → 建立 Frame 与 Story  │
-│             的关联关系，输出覆盖分析报告                          │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  Step 2: Figma 元素提取 → 调用 Figma MCP 获取元素，生成 UI 元素清单   │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  Step 3: 功能测试用例生成 → 对 01§零-B Story/AC 测试化（关联 01_2+02）   │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  Step 4: BDD 场景生成 → 转换功能测试用例为 Gherkin 格式的 BDD 用例    │
+│  Step 3: BDD 场景生成 → 直接生成 Gherkin `.feature`（目标交付）      │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ### 设计追溯链（全步骤统一，强制！）
 
-无论源 PRD 为 Type A/B/C，**测试链路唯一需求锚点**为 `01.{模块}_PRD 规范分析.md` 中的 **User Story + AC + §3.7.1 验收原文**（Type C 见 **§零-B**）。`FM-xxx`、raw PRD `§2.x` 仅作追溯列。
+无论源 PRD 为 Type A/B/C，**测试链路唯一需求锚点**为 Step 1《需求质量检测报告》中的 **Story/AC 质量结论**（Type C 须在报告中规范化 Story + AC）。`FM-xxx`、raw PRD `§2.x` 仅作追溯列。
 
-**缺陷修复优先级**：规则或上游交付物不全 → **先改 `RULES/` 与重跑对应 Step**；禁止仅用改 `.feature` 代替补 §3.7.1 / `02` 文案 / Step 4 Gate（见 `./RULES/bdd/README.md`）。
+**缺陷修复优先级**：规则或上游交付物不全 → **先改 `RULES/` 与重跑对应 Step**；禁止仅用改 `.feature` 代替补 §3.7.1 / `02` 文案 / Step 3 Gate（见 `./RULES/bdd/README.md`）。
 
-**Step 3 / Step 4 硬门禁（强制）**：
+**Step 2 / Step 3 硬门禁（强制）**：
 
-- 无 `03.{模块}_功能测试用例.md`，或 `03` **附录 A：AC 追溯总表** 未全 ✅ → **禁止** Step 4。
-- **禁止** PRD/raw 直出 `.feature`；BDD 只能来自 `03`。
-- Background、产品名、入口页须来自当前项目 `03`；**禁止**照抄他项目示例（如 **T-REX**、**Claim Center**，除非 `03` 明确写出）。
+- 无 Step 1《需求质量检测报告》 → **禁止** Step 2/3。
+- 无 Step 2《UI 元素清单》或 data-testid 映射不完整 → **禁止** Step 3。
+- **禁止** PRD/raw 直出 `.feature`；BDD 必须来自 Step 1 需求结论 + Step 2 元素清单。
+- Background、产品名、入口页须来自当前项目需求与元素清单；**禁止**照抄他项目示例（如 **T-REX**、**Claim Center**，除非当前需求明确写出）。
 
 ```text
-01 §零-B  User Story（如 CC-01）+ AC-xxx
-    ↓ 01_2 表 C
-Figma Frame（01_1）←→ Story
-    ↓ Step 2 逐 Frame
-02  INVENTORY_ID + 叶子 Node
-    ↓ Step 3（对 Story/AC 的测试化；1 Story → 1..n 条用例）
-03  规范来源 = Story+AC；步骤引用 02
-    ↓ Step 4
-BDD  文件名/场景 = Story；# PRD 来源 = Story AC
+PRD 需求
+    ↓ Step 1
+需求质量检测报告（Story/AC 质量结论 + 风险/缺失）
+    ↓ Step 2
+UI 元素清单（node_id + 文案 + data-testid）
+    ↓ Step 3
+BDD `.feature`（场景步骤 + 场景末 `# 元素定位:`）
 ```
 
-| 步骤 | Story 角色 | 禁止 |
-|------|------------|------|
-| Step 1 | 产出/校验 §零-B（Type C 强制） | 仅用 FM 贯穿 03/BDD |
-| Step 1.2 | **表 C**：Story → Frame | 仅用 FM 表代替 Story 主锚 |
-| Step 3 | `## CC-xx` + `### AC-xxx` 分章 | `## FM-0x` 作主章 |
-| Step 4 | 与 `01` §零-B BDD 文件名列一致 | 仅用 TC-xxx 作主键 |
+| 步骤 | 主产出 | 禁止 |
+|------|--------|------|
+| Step 1 | 需求质量检测报告 | 直接产出 BDD |
+| Step 2 | UI 元素清单 + data-testid | 无需求依据编造元素 |
+| Step 3 | BDD `.feature` | 跳过 Step 1/2 直出 |
 
 ### 任务追踪规则（强制！）
 
-1. **会话开始时**：使用 `TaskCreate` 为每个待执行步骤创建任务卡片
-2. **Step 开始前**：使用 `TaskUpdate` 标记为 `in_progress`
-3. **Step 完成后**：使用 `TaskUpdate` 标记为 `completed`，并输出文件路径
-4. **人工确认后**：读取下一个任务状态，确认是否可执行（检查 `blockedBy`）
+1. **会话开始时**：为交付步骤创建任务卡片（Step 1/2/3；执行前计划不计入交付步骤数）
+2. **Step 开始前**：标记 `in_progress`
+3. **Step 完成后**：标记 `completed` 并输出文件路径
+4. **人工确认后**：再进入下一步（检查 `blockedBy`）
 
 ## 前置条件
 
@@ -94,9 +81,9 @@ BDD  文件名/场景 = Story；# PRD 来源 = Story AC
 
 ---
 
-## Step 0: 执行前计划（强制！）
+## 执行前计划（强制，非流程步骤）
 
-**在开始任何步骤之前，必须输出书面执行计划。**
+**在 Step 1 开始前，必须输出书面执行计划。**
 
 ### 计划格式
 
@@ -110,8 +97,8 @@ BDD  文件名/场景 = Story；# PRD 来源 = Story AC
 - [ ] Figma URL: [URL]
 - [ ] 已完成步骤及输出文件:
   - Step 1: [文件路径] (已完成/待执行)
-  - Step 1.1: [文件路径] (已完成/待执行)
   - Step 2: [文件路径] (已完成/待执行)
+  - Step 3: [文件路径] (已完成/待执行)
 
 **当前执行**：Step X - [步骤名称]
 **输出文件**：[文件路径]
@@ -128,26 +115,26 @@ BDD  文件名/场景 = Story；# PRD 来源 = Story AC
 
 ---
 
-## Step 1: PRD 需求分析
+## Step 1: 需求分析（产出《需求质量检测报告》）
 
-> **规则唯一入口**：`./RULES/prd/README.md`  
-> **执行流程**：`./RULES/prd/PRD.md` · **质量标准与 01 文档结构**：`./RULES/prd/rules.md`（**第三章**）  
-> Step 1 变更 → **只改 `RULES/prd/`**。
+> **规则参考**：`./RULES/prd/README.md`、`./RULES/prd/PRD.md`、`./RULES/prd/rules.md`  
+> **默认交付物**：`{需求名称}/01.{模块名称}_需求质量检测报告.md`（非完整《PRD 规范分析》长文）  
+> 下文「User Story 格式验证 / §零-B」等章节为**质量检查方法参考**，执行时抽取结论写入报告即可。
 
-**目标**：验证 PRD 本身的质量，确保功能流程定义完整、无阻塞、可验证。
+**目标**：验证 PRD 本身质量，并产出可执行的《需求质量检测报告》。
 
 **核心原则**：
 1. **User Story 格式优先** - 首先验证**源 PRD**是否符合 User Story 格式（§零）
 2. **Type A/B** - 格式通过后，以源 Story/AC 为主，在 `01` 中校验与映射
-3. **Type C** - §零 可记为未通过；用户确认继续后，**必须在 `01` §零-B 产出测试规范 Story + AC**，作为 Step 1.2 / 3 / 4 **唯一 Story 源**（见 `./RULES/prd/README.md`）
+3. **Type C** - §零 可记为未通过；用户确认继续后，**必须在 Step 1 输出中产出测试规范 Story + AC**，作为 Step 2 / Step 3 的唯一需求源（见 `./RULES/prd/README.md`）
 4. **§零-B 禁止压摘要** - 除 Story 表外，**必须**有 **§3.7.1 AC 验收明细**（每条 AC 的 PRD **整句**可执行预期）；仅有流程图短语或「类文案」→ **不得**进入 Step 3（见 `./RULES/prd/rules.md` §3.7.1）
 5. **符合后按规则衡量** - 完成 `01` 全文（含 §零-B + §3.7.1 若 Type C）后，按 User Story 质量标准衡量
 
 **输入**：PRD 文档（钉钉文档 URL 或文件路径）
 
-**输出**：`{需求名称}/01.{模块名称}_PRD 规范分析.md`
+**输出**：`{需求名称}/01.{模块名称}_需求质量检测报告.md`
 
-**输出结构与风格（强制！）**：按 `./RULES/prd/rules.md` **第三章**《PRD 规范分析》文档标准撰写（章节零~十 + 附录；禁止把 Step 0 执行计划写入分析正文）。风格参考：`edgen/UserStory_PRD/01.V2.7.1_PRD 规范分析.md`。
+**输出结构与风格（强制！）**：精简为质量检测报告，不再要求完整 PRD 规范分析长文。至少包含：范围说明、Story/AC 完整性检查、可测性检查、歧义/缺失清单、风险等级、进入 Step 2 结论。
 
 ### 执行规则
 
@@ -347,7 +334,7 @@ curl -s 'https://mcp-gw.dingtalk.com/server/xxx' \
 
 **询问话术**：
 ```
-✅ PRD 规范分析已完成！
+✅ 需求质量检测报告已完成！
 
 输出文件：[文件路径]
 
@@ -389,7 +376,9 @@ curl -s 'https://mcp-gw.dingtalk.com/server/xxx' \
 
 ---
 
-## Step 1.1: Figma 覆盖分析
+## Step 1.1: Figma 覆盖分析（已并入 Step 2，不再单独执行）
+
+> 兼容说明：本节保留为历史参考。新流程请直接执行 Step 2，在同一轮完成覆盖检查与元素提取。
 
 **目标**：分析 Figma Frame 与 PRD 需求的覆盖关系，识别缺失或多余的 Frame。
 
@@ -452,7 +441,9 @@ curl -s 'https://mcp-gw.dingtalk.com/server/xxx' \
 
 ---
 
-## Step 1.2: Figma Frame 与 User Story 关联映射
+## Step 1.2: Figma Frame 与 User Story 关联映射（已并入 Step 2，不再单独执行）
+
+> 兼容说明：本节保留为历史参考。新流程请在 Step 2 输出中直接体现 Story/Frame 映射与 data-testid 关联结果。
 
 **目标**: 建立 Figma Frame 与 User Story 的关联关系，明确每个 Frame 对应哪个 User Story 的哪些 AC，输出覆盖分析报告。
 
@@ -578,18 +569,18 @@ curl -s 'https://mcp-gw.dingtalk.com/server/xxx' \
 
 ---
 
-## Step 2: Figma 元素提取与映射
+## Step 2: Figma 元素提取与 data-testid 关联
 
-**目标**: 详细解析 Figma 设计稿，生成 UI 元素清单。**所有元素必须严格基于 `01` §零-B Story/AC 与 `01_2` 关联，禁止 AI 臆想（YY）内容**。
+**目标**: 详细解析 Figma 设计稿，生成 UI 元素清单并完成 data-testid 关联。**禁止 AI 臆想（YY）内容**。
 
 **输入**:
-- `{需求名称}/01_1.Figma_list.md` (Step 1.1 输出)
-- `{需求名称}/01_2.Figma_Frame_UserStory_关联映射.md` (Step 1.2 输出，含 **表 C**)
-- `{需求名称}/01.{模块名称}_PRD 规范分析.md` — **§零-B** Story/AC（业务上下文，禁止 YY）
+- `{需求名称}/01.{模块名称}_需求质量检测报告.md`（Step 1 输出）
+- Figma URL / node-id（用户输入）
+- PRD 原文（用于术语与业务边界对齐）
 
-**输出**：`{需求名称}/02.{模块名称}_UI 元素清单.md`
+**输出**：`{需求名称}/02.{模块名称}_UI 元素清单.md`（含 data-testid 映射）
 
-> **流程与文档结构（强制）**：必须先读 `./RULES/figma/README.md`，再按 `./RULES/figma/FIGMA_PIPELINE.md` §三 执行——**对 `01_1` 中每个顶层 Frame 各建一节子元素表**，禁止仅用 PRD 模块抽样、禁止跨 Frame 复用 Node ID。MCP 提取细节见 `./RULES/figma/FIGMA_EXTRACT.md` Part 2。  
+> **流程与文档结构（强制）**：必须先读 `./RULES/figma/README.md`，再按 `./RULES/figma/FIGMA_PIPELINE.md` §三 执行——按本次需求涉及的顶层 Frame 建立元素表，禁止仅按 PRD 模块抽样、禁止跨 Frame 复用 Node ID。MCP 提取细节见 `./RULES/figma/FIGMA_EXTRACT.md` Part 2。  
 > **防遗漏（强制）**：Hover/解释类画板须按 **EXTRACT §0.6** 扫描 **Frame 根下所有一级子 Frame**（主内容 + 并列 Tooltip 浮层），`get_metadata` **禁止只读前 100 行**。
 
 ### 核心原则（强制！）
@@ -933,7 +924,11 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 
 ---
 
-## Step 3: 功能测试用例生成
+## Step 3（历史）: 功能测试用例生成（`03`，默认不执行）
+
+> **兼容说明**：旧流程先产出 `03.{模块}_功能测试用例.md` 再转 BDD。当前默认路径为 Step 1 报告 + Step 2 清单 → 直接 Step 3 BDD；仅当项目仍维护 `03` 时可作 Step 3 可选输入。
+
+> 兼容说明：为适配旧项目，本节保留为历史流程。新流程默认直接执行「Step 3: BDD 场景生成」。
 
 > **规则唯一入口**：`./RULES/testing/README.md`  
 > **执行流程**：`./RULES/testing/TESTING.md` · **质量标准**：`./RULES/testing/rules.md`（含 **§6.5 数值展示档位参数化** → Step 4 场景大纲）  
@@ -1087,7 +1082,7 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 - [ ] 每行 **状态** = ✅（⚠️/❌ 须补用例或记待确认）？
 - [ ] 每个 AC 的 Given/When/Then 已落入 `### AC-xxx` 步骤表？
 
-**覆盖状态**：✅ 完全覆盖 | ⚠️ 部分覆盖 | ❌ 未覆盖 — **全部 AC 须 ✅ 方可进入 Step 4**。
+**覆盖状态**：✅ 完全覆盖 | ⚠️ 部分覆盖 | ❌ 未覆盖 — **全部 AC 须 ✅ 方可进入 Step 3(BDD)**。
 
 ---
 
@@ -1271,17 +1266,18 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 
 ---
 
-## Step 4: BDD 场景生成
+## Step 3: BDD 场景生成
 
 > **规则唯一入口**：`./RULES/bdd/README.md`  
 > **执行流程**：`./RULES/bdd/BDD_CREATE.md` · **断言标准**：`./RULES/bdd/rules.md`  
-> Step 4 工作流、产出目录、Gherkin/断言变更 → **只改 `RULES/bdd/`**。Step 0 执行计划仍用 `./RULES/EXECUTION_PLAN_TEMPLATE.md`。
+> Step 3(BDD) 工作流、产出目录、Gherkin/断言变更 → **只改 `RULES/bdd/`**。执行前计划仍用 `./RULES/EXECUTION_PLAN_TEMPLATE.md`。
 
-**目标**：将功能测试用例转换为 Gherkin 格式的 BDD 测试场景。
+**目标**：基于 Step 1 需求结论与 Step 2 元素清单，直接生成 Gherkin 格式的 BDD 测试场景。
 
 **输入**：
-- `{需求名称}/01.{模块名称}_PRD 规范分析.md` — **§零-B 测试规范 Story/AC 清单**（User Story 核心；Type C 源 PRD 亦在此规范化）
-- `{需求名称}/03.{模块名称}_功能测试用例.md`（步骤、预期、Node ID；`TC-xxx` 追溯用）
+- `{需求名称}/01.{模块名称}_需求质量检测报告.md`（Step 1 输出）
+- `{需求名称}/02.{模块名称}_UI 元素清单.md`（Step 2 输出，含 data-testid 映射）
+- （可选，兼容旧流程）`{需求名称}/03.{模块名称}_功能测试用例.md`
 
 **输出**：
 - `{需求名称}/BDD/{模块名称}_{功能名称}_YYYY_MM_DD.feature`（按 User Story 功能命名）
@@ -1289,7 +1285,7 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 
 **文件命名规则**（强制！）：
 - **格式**：`{模块名称}_{Story 功能名称}_YYYY_MM_DD.feature`
-- **示例**：`个人奖励中心_查看_Claim_Center_首页与资产_2026_05_26.feature`（名称与 `01` §零-B「BDD 文件」列一致）
+- **示例**：`个人奖励中心_查看_Claim_Center_首页与资产_2026_05_26.feature`（名称与 Step 1 报告中 Story/功能命名一致）
 - **空格规则**：文件名中**禁止使用空格**，所有空格必须用 `_` 替代
   - ✅ 正确：`个人奖励中心_查看_USDC_Balance_2026_05_26.feature`
   - ❌ 错误：`个人奖励中心_查看 USDC Balance_2026_05_26.feature`
@@ -1309,14 +1305,14 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 
 | 编号 | 原则 | 说明 |
 |------|------|------|
-| **R1** | **双角度理解** | 必须先理解 `01` §零-B（测试规范 Story/AC）+ `03` 功能用例（步骤/断言），两者融合后再生成 |
-| **R2** | **不偏离原则** | BDD 场景必须严格基于功能测试用例，不偏离、不添加、不删减 |
+| **R1** | **双源一致** | 必须先理解 Step 1 需求质量结论 + Step 2 元素清单，再生成 BDD |
+| **R2** | **不偏离原则** | BDD 场景必须严格基于需求与元素清单，不偏离、不添加、不删减 |
 | **R3** | **按功能组织** | 按 User Story/业务功能组织 Feature 文件，每个 Story 对应一个功能文件 |
 
 #### 工作流程
 
 ```
-功能测试用例
+需求质量检测报告 + UI 元素清单
     ↓
 第 0 步：空格替换规则（文件名/Feature 名/Scenario 名）
     ↓
@@ -1328,9 +1324,9 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
     ↓
 第 4 步：分配标签（@ui @function）
     ↓
-第 5 步：生成 BDD 场景（双引号规则 + Link 准确性）
+第 5 步：生成 BDD 场景（双引号规则 + 场景末 `# 元素定位:`）
     ↓
-第 6 步：Figma Link 验证（指向具体元素，非 Frame root）
+第 6 步：元素定位验证（node_id + data-testid，非 Frame root）
     ↓
 第 7 步：8 轮质量验证
     ↓
@@ -1347,9 +1343,9 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 - 后端行为场景标记为"Figma 缺失"
 
 **第 6 步新增验证**：
-- 验证 Link 是否指向具体元素（非 Frame root ID）
+- 验证 `# 元素定位:` 中 node_id 是否指向具体元素（非 Frame root ID）
 - 验证是否存在重复滥用同一 Node ID
-- 验证 Figma 缺失场景是否明确标注
+- 验证 Figma 缺失场景是否在定位块标 `node_id=TBD` + 原因
 
 ---
 
@@ -1380,21 +1376,21 @@ https://www.figma.com/design/{fileKey}?node-id={NodeID}
 | 条件 | 使用格式 | 示例 |
 |------|----------|------|
 | 同一 AC 有多个场景（如 AC-002-03/04/05/06） | **场景大纲 + 例子** | 提现金额边界 / 校验文案 |
-| **`03` 含展示格式参数表**（[`testing/rules.md`](./RULES/testing/rules.md) §6.5） | **场景大纲 + 例子** | REX 个位→`5`、千位→`1,200`；USDC 小数+千分位 |
-| **`03` 含计算型参数表**（§6.6，如 MAX=min(余额,REX÷100)） | **场景大纲 + 例子** | USDC 紧→30；REX 紧→5；均足→100 |
+| **需求报告/AC 含展示格式多档**（见 [`testing/rules.md`](./RULES/testing/rules.md) §6.5，兼容 `03`） | **场景大纲 + 例子** | REX 个位→`5`、千位→`1,200`；USDC 小数+千分位 |
+| **需求报告/AC 含计算型多档**（§6.6，兼容 `03`） | **场景大纲 + 例子** | USDC 紧→30；REX 紧→5；均足→100 |
 | 静态文案；单次验算仅 1 组数据 | **场景** | 规则弹窗标题；一组 BASE×Yield |
 | 单一场景、无多档数据 | **场景** | 独立验证点 |
 
-**数值展示参数化（与 Step 3 一致）**：
+**数值展示参数化**：
 
-- `03` 先写：**后台值** + **页面展示文案** 参数表（设计方法 **EP**，§6.5）
-- BDD：`假如 测试账号 … 为 <后台值>` → `那么 … 应显示为 "<展示文案>"`（引号内与 Figma 一致）
-- **禁止**：`03` 有千分位要求却只写「整数格式」；BDD 不建场景大纲
+- 在 Step 1 报告或（兼容旧流程）`03` 中先写：**后台值** + **页面展示文案** 参数表（设计方法 **EP**，§6.5）
+- BDD：`假如 测试账号 … 为 <后台值>` → `那么 … 应显示为 "<展示文案>"`（引号内与 Figma/02 清单一致）
+- **禁止**：有千分位要求却只写「整数格式」；BDD 不建场景大纲
 - 详见 [`BDD_CREATE.md`](./RULES/bdd/BDD_CREATE.md) §数值展示档位参数化
 
-**业务计算型参数化（§6.6，与 Step 3 一致）**：
+**业务计算型参数化（§6.6）**：
 
-- `03` 先写：**业务规则一句** + **计算型参数表**（每行算好的填入/展示值，≥3 档、覆盖不同制约分支）
+- Step 1 报告或（兼容 `03`）先写：**业务规则一句** + **计算型参数表**（每行算好的填入/展示值，≥3 档、覆盖不同制约分支）
 - BDD：`假如 USDC/REX 为 <列>` → `那么 … 应显示为 "<具体数值>"`；**禁止** `min(USDC Balance, …)` 公式句
 - 详见 [`BDD_CREATE.md`](./RULES/bdd/BDD_CREATE.md) §业务计算型参数化
 
@@ -1409,8 +1405,9 @@ Scenario Outline: {AC 编号} - {AC 名称}
   而且 用户在金额输入框输入 "<输入金额>" USDC
   那么 输入框状态应该是 "<输入框状态>"
   而且 显示 "<错误提示>"
-  # 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=<Node ID>
-  # PRD 来源：Story {XXX} AC-{XXX}
+  # 元素定位:
+  # - amount input: node_id=<Node ID>, data-testid=withdraw-amount-input
+  # PRD 来源: Story {XXX} AC-{XXX}
 
   Examples:
     | 测试场景 | USDC Balance | REX Points | 输入金额 | 输入框状态 | 错误提示 | Node ID |
@@ -1422,10 +1419,10 @@ Scenario Outline: {AC 编号} - {AC 名称}
 
 **检查清单**：
 - [ ] 同一 AC 的多个场景已合并为场景大纲（含输入边界 **或** 展示格式档位）
-- [ ] `例子` / Examples 表与 `03` 参数表行数、展示文案一致
+- [ ] `例子` / Examples 表与需求报告（或兼容 `03`）参数表行数、展示文案一致
 - [ ] 含千分位的字段已覆盖 `<1000` 与 `≥1000` 档（如 999 vs 1,200）
 - [ ] MAX/公式类 AC 已用 §6.6 表，BDD 无 `min(...)` 公式句
-- [ ] 参数化数据与功能测试用例一致
+- [ ] 参数化数据与 Step 1 报告 AC/规则（或兼容 `03`）一致
 
 ---
 
@@ -1471,46 +1468,47 @@ Scenario Outline: {AC 编号} - {AC 名称}
 
 #### 5.1 标准格式（Scenario）
 
-**多断言场景格式**（强制！）：
+**推荐场景格式**（与已调试案例风格对齐）：
 
-当场景有多个 Then/而且断言时，**每个断言后面必须紧跟对应的 Figma Link**：
+当场景有多个 Then/而且断言时，步骤保持业务可读，**元素信息统一写在场景末 `# 元素定位:` 注释块**：
 
 ```gherkin
-@ui @function
-Scenario: {场景编号} - {场景名称}
+@ui @function @smoke
+场景: AC-{序号} - {场景名称}
   假如 {前置条件 1}
   而且 {前置条件 2}
   当 {用户操作}
   那么 {预期结果 1}
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=XXX-YYY
   而且 {预期结果 2}
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=XXX-YYY
   而且 {预期结果 3}
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=XXX-YYY
-  # PRD 来源：Story {XXX} AC-{XXX}
+  # 元素定位:
+  # - {元素A}: node_id=XXX:YYY, data-testid=xxx-yyy-view
+  # - {元素B}: node_id=AAA:BBB, data-testid=aaa-bbb-click
+  # PRD 来源: Story {XXX} AC-{XXX}
 ```
 
 **单断言场景格式**：
 
 ```gherkin
 @ui @function
-Scenario: {场景编号} - {场景名称}
+场景: AC-{序号} - {场景名称}
   假如 {前置条件 1}
   当 {用户操作}
   那么 {预期结果}
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=XXX-YYY
-  # PRD 来源：Story {XXX} AC-{XXX}
+  # 元素定位:
+  # - {元素}: node_id=XXX:YYY, data-testid=xxx-yyy-view
+  # PRD 来源: Story {XXX} AC-{XXX}
 ```
 
 **核心规则**（强制！）：
 
 | 规则项 | 要求 | 示例 |
 |--------|------|------|
-| **关键字匹配** | Link 必须与断言中的关键字匹配，能通过 Figma 映射到具体元素 | ✅ "横幅提示" → Banner Text Node ID<br>✅ "Tab 红点" → Badge Node ID |
-| **具体 UI 元素** | 只有涉及具体可操作/可查看的 UI 元素时才需要 Link | ✅ 按钮、横幅、Tab、图标、输入框、文案显示 |
-| **视觉状态不需要** | 纯视觉状态/效果描述不需要 Link | ❌ 上浮显示、下沉显示、自动刷新、状态更新 |
-| **Link 紧跟断言** | Link 必须放在对应断言的下一行，不能放在场景末尾 | ✅ 断言后紧跟 Link<br>❌ 所有 Link 放在场景末尾 |
-| **PRD 来源在最后** | 所有断言的 PRD 来源统一放在场景末尾 | ✅ `# PRD 来源：CC-08 AC-002` |
+| **关键字匹配** | `# 元素定位:` 中元素必须能映射到本场景关键断言 | ✅ "横幅提示" → Banner node_id |
+| **具体 UI 元素** | 仅列出可操作/可见的关键 UI 元素 | ✅ 按钮、横幅、Tab、图标、输入框、文案区 |
+| **视觉状态不强绑节点** | 纯视觉效果可不单列节点 | 上浮/下沉/自动刷新 |
+| **场景末集中定位** | 元素定位统一放场景末尾，避免步骤中断 | ✅ 统一在 `# 元素定位:` 中 |
+| **PRD 来源在最后** | `# PRD 来源` 放在定位块之后 | ✅ `# PRD 来源: CC-08 AC-002` |
 | **禁止追溯注释** | BDD 不写 `# UI 元素：`、`# 03 用例：`、`# 追溯：` | `INVENTORY_ID`/`TC`/`FM` 仅在 `03` 表格 |
 
 **需要 Link 的断言类型**：
@@ -1526,28 +1524,27 @@ Scenario: {场景编号} - {场景名称}
 **正确示例 vs 错误示例**：
 
 ```gherkin
-✅ 正确：只给具体 UI 元素添加 Link，视觉状态不需要
-Scenario: AC-002_-_验证未领取奖励提示_(横幅 + 红点 + 上浮)
+✅ 正确：关键元素统一放在场景末 `# 元素定位:`，视觉状态不强绑节点
+场景: AC-002_-_验证未领取奖励提示_(横幅 + 红点 + 上浮)
   假如 用户有未领取的奖励
   那么 页面上方应该显示横幅提示："X Rewards Awaiting Claim"
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-18345
   而且 "Reward Records" Tab 应该显示红点提示
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-17915
   而且 未领取奖励应该上浮显示
   而且 已领取/过期/自动领取奖励应该下沉显示
-  # PRD 来源：Story_006_AC-002 + Story_008_AC-001/002/003
+  # 元素定位:
+  # - banner text: node_id=32401:18345, data-testid=rewards-awaiting-banner-view
+  # - reward records badge: node_id=32401:17915, data-testid=reward-records-red-dot-view
+  # PRD 来源: Story_006_AC-002 + Story_008_AC-001/002/003
 
-❌ 错误：给视觉状态硬凑 Link
-Scenario: AC-002_-_验证未领取奖励提示
+❌ 错误：给视觉状态硬凑节点，且把定位注释放到步骤中
+场景: AC-002_-_验证未领取奖励提示
   假如 用户有未领取的奖励
   那么 页面上方应该显示横幅提示："X Rewards Awaiting Claim"
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-18345
   而且 "Reward Records" Tab 应该显示红点提示
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-17915
   而且 未领取奖励应该上浮显示
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-17917  ← 错误：上浮是视觉效果，无对应元素
   而且 已领取/过期/自动领取奖励应该下沉显示
-  # Figma 设计参考 LINK: https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-17918  ← 错误：下沉是视觉效果，无对应元素
+  # 元素定位:
+  # - up-float: node_id=32401:17917, data-testid=reward-up-float-view  ← 错误：纯视觉效果，不应强绑节点
 ```
 
 #### 5.2 双引号规则（强制！）
@@ -1576,74 +1573,74 @@ Scenario: AC-002_-_验证未领取奖励提示
 | `，` `。` `：` `；` `？` `！` `（` `）` `「` `」` | `,` `.` `:` `;` `?` `!` `(` `)` `"` |
 
 - Gherkin 结构行用半角冒号：`场景: AC-001`（非 `场景：AC-001`）
-- 追溯注释：`# PRD 来源: CC-03 AC-001`；缺失 Figma：`# Figma 设计参考: missing (原因)`
+- 追溯注释：`# PRD 来源: CC-03 AC-001`；缺失 Figma：在 `# 元素定位:` 标 `node_id=TBD, note=...`
 - **引号内 UI 原文**按 Figma 实际字符（可含 `. , ?` 等），不受本条限制
 - 步骤叙述仍为中文，仅标点英文化
 
 #### 5.3 Background 规则
 
-**每个 Feature 文件必须有 Background**（文案来自 **`03` 模块级 Background 前置**，细则见 `./RULES/bdd/BDD_CREATE.md` §Background）：
+**每个 Feature 文件必须有 Background**（文案来自 **Step 1 报告 + Step 2 清单中的模块级前置**，细则见 `./RULES/bdd/BDD_CREATE.md` §Background）：
 
 ```gherkin
-Feature: {01 §零-B 中该 Story 的功能名称}
+Feature: {Step 1 报告中该 Story 的功能名称}
 
 Background:
-  假如 用户已登录 "{产品名, 来自 03, 如 Edgen}"
-  而且 用户已进入 "{默认入口, 来自 03, 如 Tracker Tab /trackers}"
+  假如 用户已登录 "{产品名, 来自需求}"
+  而且 用户已进入 "{默认入口, 来自需求/02, 如 Desk Tab /desk}"
 ```
 
 > **禁止**将下方 trex 示例当作所有项目的标准答案：`T-REX` + `Claim Center` 仅适用于 `trex/领奖中心` golden sample。
 
 **强制规则**：
-- [ ] Background 与 `03` 一致，无跨项目照抄（T-REX / Claim Center 等）
+- [ ] Background 与 Step 1/2 一致，无跨项目照抄（T-REX / Claim Center 等）
 - [ ] 场景中的 Given 不能与 Background 矛盾
 - [ ] Background 已声明的状态，场景中不能重复声明相反状态
 
 #### 5.4 注释规则
 
-**设计参考 LINK 规则**（强制！）：
+**元素定位注释规则**（强制！）：
 
 | 规则项 | 要求 | 示例 |
 |--------|------|------|
-| **指向具体元素** | Link 必须指向具体操作的 UI 元素 Node ID，**禁止使用顶层 Frame ID 或容器 Frame ID** | ✅ `32401-18326` (Banner 内部 Text 元素)<br>❌ `32401-17914` (Alert Frame 容器)<br>❌ `32401-18348` (Frame root) |
-| **按场景区分** | 不同场景的 Link 应指向对应操作的元素 | AC-001 指向 Tab 元素，AC-004 指向 Claim 按钮 |
-| **容器子元素要求** | 对 Alert/Card/Modal 等容器，Link 必须指向内部 Text/Button 子元素 | ✅ Alert → 内部 Text 元素 ID<br>✅ Card → 内部 Label/Value 元素 ID<br>✅ Modal → 内部 Heading/Button 元素 ID |
-| **后端行为处理** | 纯后端行为（轮询、风控、并发控制）无 Figma 设计时，明确标注"缺失" | `# Figma 设计参考：缺失 (轮询是后端行为，Figma 无对应设计)` |
-| **URL 格式** | 不含文件名，Node ID 用横线格式 | `https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32401-18326` |
+| **指向具体元素** | `# 元素定位:` 中 node_id 应指向具体可操作/可见元素，**禁止顶层 Frame** | ✅ `32401:18326` (Banner Text)<br>❌ `32401:18348` (Frame root) |
+| **按场景区分** | 不同场景定位项应对应当前场景操作/断言 | AC-001 指向 Tab，AC-004 指向 Claim 按钮 |
+| **容器子元素要求** | Alert/Card/Modal 优先列内部 Text/Button 子元素 node_id | ✅ Alert 内部 Text |
+| **后端行为处理** | 无设计稿时在定位块标 `node_id=TBD` + 原因 | `# - polling status: node_id=TBD, data-testid=..., note=后端行为` |
+| **test id 命名** | 建议 `页面-模块-元素-动作`（kebab-case） | `desk-empty-see-moving-click` |
 
 **Figma 缺失场景清单**（常见）：
 
 | 缺失内容 | 原因 | 标注方式 |
 |----------|------|----------|
-| Processing 状态轮询 | 15 秒轮询是后端行为 | `Figma 设计参考：缺失` |
-| 风控冻结拦截 | 风控逻辑不暴露给用户 | `Figma 设计参考：缺失` |
-| 并发限制验证 | 后端并发控制逻辑 | `Figma 设计参考：缺失` |
-| 未绑定地址流程 | 钱包绑定流程设计缺失 | `Figma 设计参考：缺失` |
-| 状态机流转 | 状态流转是后端定义 | `Figma 设计参考：缺失` |
+| Processing 状态轮询 | 15 秒轮询是后端行为 | `# 元素定位:` 中 `node_id=TBD, note=后端行为` |
+| 风控冻结拦截 | 风控逻辑不暴露给用户 | 同上 |
+| 并发限制验证 | 后端并发控制逻辑 | 同上 |
+| 未绑定地址流程 | 钱包绑定流程设计缺失 | 同上 |
+| 状态机流转 | 状态流转是后端定义 | 同上 |
 
-**Link 准确性验证步骤**（新增！生成后必须执行）：
+**定位准确性验证步骤**（新增！生成后必须执行）：
 ```markdown
-1. 随机抽取 5 个场景的 Figma Link
-2. 在浏览器中打开每个 Link
-3. 验证：打开后是否直接高亮具体元素（Text/Button/Icon），而不是整个 Frame 容器？
-4. 如发现指向容器 Frame，追溯功能测试用例确认正确 Node ID
+1. 随机抽取 5 个场景的 `# 元素定位` 项
+2. 用 Figma / get_design_context 验证 node_id 是否为具体元素（Text/Button/Icon）
+3. 验证 data-testid 命名是否符合 `页面-模块-元素-动作`
+4. 如发现指向容器 Frame，回溯并替换为子元素 node_id
 5. 修正后重新验证
 ```
 
 **检查清单**：
-- [ ] 每个场景的 Link 指向具体操作元素（**非 Frame root，非容器 Frame**）
-- [ ] 不同场景的 Link 不重复（除非确实操作同一元素）
-- [ ] Alert/Card/Modal 等容器的 Link 指向内部子元素（新增！）
-- [ ] 后端行为测试标注"Figma 设计参考：缺失"
+- [ ] 每个场景的定位项指向具体操作元素（**非 Frame root，非容器 Frame**）
+- [ ] 不同场景的关键定位项不混用（除非确实同一元素）
+- [ ] Alert/Card/Modal 等容器定位到内部子元素
+- [ ] 后端行为测试标注 `node_id=TBD` + 原因
 - [ ] 无编造 Node ID 或滥用无关 Node ID
-- [ ] **Figma Link 验证通过**：随机抽取 5 个 Link 打开验证，均高亮具体元素（新增！）
+- [ ] **定位验证通过**：随机抽取 5 条定位核验，均可追踪到具体元素
 
-**PRD 来源**：`# PRD 来源：Story {XXX} AC-{XXX}` | 来自 User Story 规范化 PRD |
+**PRD 来源**：`# PRD 来源: Story {XXX} AC-{XXX}` | 来自 User Story 规范化 PRD |
 
 **强制规则**：
 - [ ] 注释必须在所有 Given/When/Then 步骤**之后**
-- [ ] 每个场景都必须有设计参考 LINK 和 PRD 来源（或标注缺失）
-- [ ] Figma URL 格式正确（不含文件名，Node ID 用横线格式）
+- [ ] 每个场景都必须有 `# 元素定位:` 与 `# PRD 来源`（缺失项明确 `TBD`）
+- [ ] node_id / data-testid 格式正确，可追溯
 
 ---
 
@@ -1666,12 +1663,12 @@ Background:
 
 | 轮次 | 验证项 | 检查内容 | 通过标准 |
 |------|--------|----------|----------|
-| **第 1 轮** | 功能场景对齐 | BDD 场景/场景大纲数与 `03` 用例条数一致 | 数量一致 |
-| **第 2 轮** | AC 需求覆盖 | `# PRD 来源` 去重 AC 数 = `03` 附录 A ✅ 行数 | 无缺失 AC |
+| **第 1 轮** | 功能场景对齐 | BDD 场景数覆盖 Step 1 报告中的关键 AC（兼容 `03` 时与用例条数一致） | 无遗漏关键 AC |
+| **第 2 轮** | AC 需求覆盖 | `# PRD 来源` 去重 AC 数 ≥ Step 1 报告列出的必测 AC | 无缺失必测 AC |
 | **第 3 轮** | 交互行为验证 | text-transform 正确应用 | 大写转换正确 |
-| **第 4 轮** | 元素定位验证 | 所有关键元素都有设计参考 LINK，且指向具体元素 Node ID | 100% 有 LINK，无 Frame root ID，无重复滥用 |
+| **第 4 轮** | 元素定位验证 | 所有关键元素在场景末 `# 元素定位:` 中可定位，且指向具体元素 Node ID | 100% 有定位项，无 Frame root ID |
 | **第 5 轮** | 命名规范验证 | 按钮/文案使用具体名称 + 双引号，标签为@ui @function，文件名无空格 | 100% 加引号，标签正确，无空格 |
-| **第 6 轮** | 数据来源验证 | 所有元素/文案来自功能测试用例 | 无 AI 臆造 |
+| **第 6 轮** | 数据来源验证 | 元素/文案来自 Step 2 清单 + Step 1 报告（兼容 `03`） | 无 AI 臆造 |
 | **第 7 轮** | 前置条件清晰性 | 前置条件无模糊引用 | 无 Step1/Step2 等引用 |
 | **第 8 轮** | PRD 来源有效性验证 | PRD 来源真实存在 | 100% 可追溯 |
 
@@ -1685,7 +1682,7 @@ Background:
 | 第 1 轮 | 功能场景对齐 | ✅ 通过 | - |
 | 第 2 轮 | 100% 需求覆盖 | ✅ 通过 | - |
 | 第 3 轮 | 交互行为验证 | ✅ 通过 | - |
-| 第 4 轮 | 元素定位验证 | ⚠️ 发现 2 个问题 | 场景 X、Y 缺少设计参考 LINK |
+| 第 4 轮 | 元素定位验证 | ⚠️ 发现 2 个问题 | 场景 X、Y 缺少 `# 元素定位` 或 data-testid 不规范 |
 | ... | ... | ... | ... |
 
 **修复状态**：所有问题已修复 ✅
@@ -1693,33 +1690,35 @@ Background:
 
 ---
 
-### 使用规则文件（Step 4 以 bdd 目录为准）
+### 使用规则文件（Step 3 以 bdd 目录为准）
 
-- `./RULES/bdd/README.md` - **Step 4 导航、BDD/ 产出目录**
+- `./RULES/bdd/README.md` - **Step 3 导航、BDD/ 产出目录**
 - `./RULES/bdd/BDD_CREATE.md` - BDD 生成核心流程和质量标准
+- `./RULES/bdd/BDD_CREATE.md` **§场景完整性门禁** - PM/老用户四类自检 + P0/P1 模式（Step 3 出口强制）
 - `./RULES/bdd/rules.md` - Then 断言（固定文案 / 动态正则）
 
 ---
 
 ### 检查清单（生成完成后必须逐项勾选）
 
-- [ ] **R1 双角度理解**：是否已理解 `01` §零-B Story/AC 与 `03` 功能用例？
-- [ ] **R2 不偏离原则**：是否有添加/删减/偏离功能测试用例？
+- [ ] **R1 双源理解**：是否已理解 Step 1 报告 Story/AC 与 Step 2 元素清单？
+- [ ] **R2 不偏离原则**：是否有添加/删减/偏离 Step 1/2 交付物？
 - [ ] **参数化识别**：同一 AC 的多个场景是否使用 Scenario Outline？
 - [ ] **场景顺序**：是否按用户操作流程排序？
 - [ ] **标签分配**：所有场景使用 `@ui @function`？
 - [ ] **双引号规则**：所有关键字是否加双引号？
 - [ ] **文件名空格**：文件名中是否无空格（空格已用 `_` 替代）？
 - [ ] **Feature/Scenario 名称空格**：标题中的空格是否已用 `_` 替代？
-- [ ] **设计参考 LINK**：
-  - [ ] 是否都有完整 Figma URL？
-  - [ ] Link 是否指向具体元素 Node ID（非 Frame root）？
+- [ ] **元素定位**：
+  - [ ] 每个场景末是否有 `# 元素定位:`（含 node_id + data-testid）？
+  - [ ] node_id 是否指向具体元素（非 Frame root）？
   - [ ] 是否无重复滥用同一 Node ID？
-  - [ ] 后端行为是否标注"Figma 设计参考：缺失"？
+  - [ ] 后端行为是否标 `node_id=TBD` + 原因？
 - [ ] **PRD 来源**：是否都指向 Story XXX AC-XXX？
 - [ ] **注释位置**：是否在所有步骤之后？
 - [ ] **文件命名**：是否使用 `{模块}_{功能名称}_YYYY_MM_DD.feature` 格式？
 - [ ] **文件切片**：是否超过 15 个场景？（超过时才添加_01/_02 后缀）
+- [ ] **场景完整性门禁**：是否完成 `BDD_CREATE.md` §场景完整性门禁（四类 + P0/P1 模式）？
 - [ ] **8 轮验证**：是否全部通过？
 
 ---
@@ -1747,14 +1746,10 @@ Background:
 
 ```
 {需求名称}_{日期}/
-├── 01.{模块名称}_PRD 规范分析.md          # Step 1 输出
-│   └── 附录：PRD 章节结构（强制！包含实际章节编号映射表）
-├── 01_1.Figma_list.md                     # Step 1.1 输出
-├── 01_2.Figma_Frame_UserStory_关联映射.md   # Step 1.2 输出（新增）
-├── 02.{模块名称}_UI 元素清单.md             # Step 2 输出
-├── 03.{模块名称}_功能测试用例.md            # Step 3 输出（规则见 RULES/testing/）
+├── 01.{模块名称}_需求质量检测报告.md         # Step 1 输出
+├── 02.{模块名称}_UI 元素清单.md             # Step 2 输出（含 data-testid）
 └── BDD/
-    └── {模块名称}_{功能名称}_YYYY_MM_DD.feature  # Step 4 输出
+    └── {模块名称}_{功能名称}_YYYY_MM_DD.feature  # Step 3 输出
 ```
 
 **PRD 章节映射表格式**（必须放在分析文档的附录中）：
@@ -1788,8 +1783,8 @@ Background:
 
 1. **PRD 源内容** - 原始 PRD 描述
 2. **PRD 规范的内容** - Step1 分析结果
-3. **功能用例** - Step3 生成的测试用例
-4. **BDD 用例** - 当前有问题的 BDD 场景
+3. **UI 元素清单** - Step2 输出（含 node_id/data-testid）
+4. **BDD 用例** - Step3 生成的 BDD 场景
 5. **修复建议** - 具体问题描述和修改建议
 
 然后通过**人工**方式进行确认和修正。
@@ -1805,14 +1800,11 @@ Background:
 | **PRD 规则（先看）** | `./RULES/prd/README.md` | **Step 1 唯一入口** |
 | PRD 分析流程 | `./RULES/prd/PRD.md` | PRD 验证流程 |
 | PRD 标准 | `./RULES/prd/rules.md` | User Story 质量标准 + **Step 1 输出结构（第三章）** |
-| **Figma 规则索引（先看）** | `./RULES/figma/README.md` | **Step 1.1–2 唯一导航** |
-| **Figma 流水线与产出** | `./RULES/figma/FIGMA_PIPELINE.md` | **Step 1.2–2、03 的 Node 引用；不含 Step 3 全文** |
-| **Figma 提取技术** | `./RULES/figma/FIGMA_EXTRACT.md` | **Step 1.1 Part 1 + Step 2 Part 2（MCP/Sub Agent）** |
-| **功能测试用例（先看）** | `./RULES/testing/README.md` | **Step 3 唯一入口：目录、流程、边界** |
-| 测试分析 | `./RULES/testing/TESTING.md` | Step 3 执行流程 |
-| 测试标准 | `./RULES/testing/rules.md` | Step 3 质量标准与检查表 |
+| **Figma 规则索引（先看）** | `./RULES/figma/README.md` | **Step 2 唯一导航** |
+| **Figma 流水线与产出** | `./RULES/figma/FIGMA_PIPELINE.md` | **Step 2 元素提取与映射** |
+| **Figma 提取技术** | `./RULES/figma/FIGMA_EXTRACT.md` | **Step 2 MCP/Sub Agent 提取深度** |
 | **执行计划模板** | `./RULES/EXECUTION_PLAN_TEMPLATE.md` | **Step 0 全流水线计划（非 bdd 目录）** |
-| **BDD 规则（先看）** | `./RULES/bdd/README.md` | **Step 4 唯一入口** |
+| **BDD 规则（先看）** | `./RULES/bdd/README.md` | **Step 3 唯一入口** |
 | BDD 生成流程 | `./RULES/bdd/BDD_CREATE.md` | Gherkin 转换与 8 轮验证 |
 | BDD 断言 | `./RULES/bdd/rules.md` | 动态数值正则与固定文案 |
 
@@ -1826,19 +1818,16 @@ Background:
 
 | 用户意图 | 触发短语示例 | 执行步骤 |
 |----------|-------------|---------|
-| **完整流程** | "生成 BDD 测试用例"、"完整测试流程"、"从 PRD 到 BDD" | Step 1 → Step 4 |
+| **完整流程** | "生成 BDD 测试用例"、"完整测试流程"、"从 PRD 到 BDD" | Step 1 → Step 2 → Step 3 |
 | **仅 PRD 分析** | "分析 PRD"、"PRD 质量"、"检查 PRD 有没有缺失"、"PRD 有没有问题" | Step 1 |
-| **仅 Figma Frame 提取** | "提取 Frame"、"Figma 有哪些页面"、"Figma 清单"、"提取顶层 Frame" | Step 1.1 |
-| **仅 Figma 关联映射** | "关联 Frame 和 Story"、"Figma 覆盖分析"、"Frame 与 Story 关联" | Step 1.2 |
 | **仅 UI 元素提取** | "提取 UI 元素"、"生成元素清单"、"UI 清单"、"Figma 元素提取" | Step 2 |
-| **仅功能测试用例** | "生成测试用例"、"写功能测试"、"功能测试用例" | Step 3 |
-| **仅 BDD 转换** | "转为 BDD"、"生成 feature 文件"、"BDD 格式"、"Gherkin 测试" | Step 4（**前置**：目录已有 `03` 且附录 A 全 ✅；否则 **仅 Step 3**） |
+| **仅 BDD 生成** | "转为 BDD"、"生成 feature 文件"、"BDD 格式"、"Gherkin 测试" | Step 3（前置：Step 1 + Step 2 已完成） |
 
 **识别规则**：
 1. 匹配上述短语 → 执行对应步骤
 2. 未明确指定 → 默认执行完整流程
 3. 用户提到"只"、"仅"、"单独"等词 → 只执行指定步骤，不继续
-4. **仅 BDD / 生成 feature** 且工作目录**无** `03` → **禁止** PRD 直出 BDD；先执行 Step 3，完成后询问是否 Step 4
+4. **仅 BDD / 生成 feature** 且无 Step 1/2 输出 → **禁止** PRD 直出 BDD；先补 Step 1 与 Step 2
 
 ---
 
@@ -1851,11 +1840,8 @@ Background:
 | 步骤 | 前置条件检查 |
 |------|-------------|
 | Step 1 | 需要 PRD 文档路径/URL |
-| Step 1.1 | 需要 Figma URL |
-| Step 1.2 | 需要 Step 1.1 + `01` **§零-B** 已产出并确认 |
-| Step 2 | 需要 `01_2`（含表 C）+ `01_1` Frame 列表 |
-| Step 3 | 需要 `01` §零-B + `01_2` 表 C + `02` |
-| Step 4 | 需要 `01` §零-B + **`03`（含附录 A 全 ✅）**；无 `03` → blocked |
+| Step 2 | 需要 Figma URL + Step 1《需求质量检测报告》 |
+| Step 3 | 需要 Step 1《需求质量检测报告》 + Step 2《UI 元素清单》(含 data-testid) |
 
 **Step 2: 执行步骤**
 
@@ -1881,7 +1867,7 @@ Background:
 **完整流程执行规则**：
 
 1. 首先确认用户是否有 PRD 文档和 Figma 链接
-2. 按照 Step 1 → Step 4 的流程执行
+2. 按照 Step 1 → Step 2 → Step 3 的流程执行
 3. **每个步骤完成后必须等待用户确认再继续**（强制！）
 4. 最终输出标准化的 `.feature` 文件
 
@@ -1892,7 +1878,7 @@ Background:
 **示例 1：完整流程**
 ```
 用户："请帮我生成 BDD 测试用例。PRD：xxx，Figma：xxx"
-→ 执行：Step 1 → Step 1.1 → Step 1.2 → Step 2 → Step 3 → Step 4
+→ 执行：Step 1 → Step 2 → Step 3
 → 每步完成后询问是否继续
 ```
 
@@ -1900,22 +1886,14 @@ Background:
 ```
 用户："帮我分析这个 PRD 的质量"
 → 执行：Step 1
-→ 完成后询问："是否继续提取 Figma Frame？"
+→ 完成后询问："是否继续执行 Step 2 提取 UI 元素？"
 ```
 
-**示例 3：仅 Figma 关联映射**
-```
-用户："帮我关联 Figma Frame 和 User Story"
-→ 执行：Step 1.2
-→ 前置条件检查：是否有 Step 1.1 输出和 `01` §零-B？
-→ 完成后询问："是否继续提取 UI 元素？"
-```
-
-**示例 4：仅 UI 元素提取**
+**示例 3：仅 UI 元素提取**
 ```
 用户："从这个 Figma 中提取 UI 元素清单"
 → 执行：Step 2
-→ 完成后询问："是否继续生成 功能测试用例？"
+→ 完成后询问："是否继续执行 Step 3 生成 BDD？"
 ```
 
 ---
@@ -1929,8 +1907,8 @@ Background:
 | 回归配置 | `./evals/evals.json` |
 | Golden sample（试跑样本） | `../trex/领奖中心/`（Type C + 完整 Figma） |
 
-**eval 覆盖**：① 全流程 ② Step 1 ③ Step 1.1+1.2 ④ Step 2 ⑤ Step 3 ⑥ Step 4。
+**eval 覆盖**：① 全流程 ② Step 1 ③ Step 2 ④ Step 3。
 
-**通过标准（摘要）**：产出目录与命名符合上文追溯链；`01` 含 §零-B + §3.7.1；`03` 按 CC+AC、**附录 A 全 ✅**、含 §6.5/§6.6 参数表（禁止 `min(...)` 公式预期）；BDD 场景自包含、`@ui @function`、`# PRD 来源`、Background 来自 `03`（**禁止**未声明的 T-REX/Claim Center）；§6.5/§6.6→场景大纲。详见 `evals/evals.json` 各条 `assertions`。
+**通过标准（摘要）**：产出目录与命名符合上文追溯链；Step 1 提供明确质量结论；Step 2 完成关键元素 + data-testid 映射；BDD 场景自包含、`@ui @function`、`# 元素定位:`、`# PRD 来源`。详见 `evals/evals.json` 各条 `assertions`。
 
 **同步要求**：调整 Step 编号、产出物或 Gate 时，**必须同步更新** `evals/evals.json` 与 `.claude/commands/test_bdd_generation.md`。

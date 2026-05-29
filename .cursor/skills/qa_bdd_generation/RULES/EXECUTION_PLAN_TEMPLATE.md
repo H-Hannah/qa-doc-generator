@@ -1,14 +1,14 @@
 # 执行计划模板
 
-**版本**: 1.1
-**最后更新**: 2026-05-26
+**版本**: 2.0
+**最后更新**: 2026-05-28
 
-**用途**：在开始任何步骤之前，输出书面执行计划（**Step 0，全流水线**）。
+**用途**：在开始任何步骤之前，输出书面执行计划（执行前计划，全流水线）。
 
 > **原则**：无计划 = 无执行，必须先输出计划，方可开始执行。  
-> **位置**：本文件留在 `RULES/` 根目录，**不**放入 `RULES/bdd/`（bdd 目录仅 Step 4 Gherkin 规则）。
+> **位置**：本文件留在 `RULES/` 根目录，**不**放入 `RULES/bdd/`（bdd 目录仅 Step 3 Gherkin 规则）。
 
-**追溯链（计划须写明）**：`01` §零-B Story/AC → `01_2` 表 C → `02` → `03`（规范来源=Story+AC）→ BDD。Type C 须在 Step 1 完成 §零-B 后方可列 Step 3/4。
+**追溯链（计划须写明）**：Step 1 需求质量检测报告 → Step 2 UI 元素清单（含 data-testid）→ Step 3 BDD。
 
 ---
 
@@ -24,8 +24,8 @@
 - [ ] Figma URL: [URL]
 - [ ] 已完成步骤及输出文件:
   - Step 1: [文件路径] (已完成/待执行)
-  - Step 1.1: [文件路径] (已完成/待执行)
   - Step 2: [文件路径] (已完成/待执行)
+  - Step 3: [文件路径] (已完成/待执行)
 
 **当前执行**：Step X - [步骤名称]
 **输出文件**：[文件路径]
@@ -46,9 +46,9 @@
 | PRD 文档路径/URL | PRD 文档的完整路径或 URL | `/Users/visionhsu/Documents/.../prd.md` |
 | Figma URL | Figma 设计稿的完整 URL | `https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8...` |
 | 已完成步骤及输出文件 | 列出之前会话已完成的步骤和输出文件 | Step 1: `01.PRD 规范分析.md` (已完成) |
-| 当前执行 | 明确当前要执行的 Step 编号及名称 | Step 3 - 功能测试用例生成 |
-| 输出文件 | 当前 Step 的输出文件路径 | `03.{模块名称}_功能测试用例.md` 或 `BDD/*.feature` |
-| 后续步骤 | 列出剩余的步骤 | Step 4: BDD → `{需求目录}/BDD/`（规则见 `RULES/bdd/`） |
+| 当前执行 | 明确当前要执行的 Step 编号及名称 | Step 2 - Figma 元素提取与 data-testid 关联 |
+| 输出文件 | 当前 Step 的输出文件路径 | `01.*_需求质量检测报告.md` / `02.*_UI元素清单.md` / `BDD/*.feature` |
+| 后续步骤 | 列出剩余的步骤 | Step 3: BDD → `{需求目录}/BDD/`（规则见 `RULES/bdd/`） |
 
 ---
 
@@ -65,19 +65,17 @@
 - [x] PRD 文档路径：`/Users/visionhsu/Documents/ai_agent_demo/project/dipbit_test/trex/远征/prd.md`
 - [x] Figma URL: `https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8/T-Rex-开发文档`
 - [ ] 已完成步骤及输出文件:
-  - Step 1: `01.PRD 规范分析.md` (待执行)
-  - Step 1.1: `01_1.Figma_list.md` (待执行)
+  - Step 1: `01.需求质量检测报告.md` (待执行)
   - Step 2: `02.UI 元素清单.md` (待执行)
+  - Step 3: `BDD/*.feature` (待执行)
 
-**当前执行**：Step 1 - PRD 需求分析
-**输出文件**：`01.PRD 规范分析.md`
+**当前执行**：Step 1 - 需求分析
+**输出文件**：`01.需求质量检测报告.md`
 
 **后续步骤**：
 1. Step 1 完成后 → 等待用户确认
-2. Step 1.1: Figma 覆盖分析
-3. Step 2: Figma 元素提取
-4. Step 3: 功能测试用例生成
-5. Step 4: BDD 场景生成
+2. Step 2: Figma 元素提取与 data-testid 关联
+3. Step 3: BDD 场景生成
 ```
 
 ### 示例 2：中途继续（Step 3）
@@ -91,16 +89,16 @@
 - [x] PRD 文档路径：`/Users/visionhsu/Documents/ai_agent_demo/project/dipbit_test/trex/远征/prd.md`
 - [x] Figma URL: `https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8/T-Rex-开发文档`
 - [x] 已完成步骤及输出文件:
-  - Step 1: `01.PRD 规范分析.md` (已完成)
-  - Step 1.1: `01_1.Figma_list.md` (已完成)
+  - Step 1: `01.需求质量检测报告.md` (已完成)
   - Step 2: `02.UI 元素清单.md` (已完成)
+  - Step 3: `BDD/*.feature` (待执行)
 
-**当前执行**：Step 3 - 功能测试用例生成
-**输出文件**：`03.{模块名称}_功能测试用例.md`
+**当前执行**：Step 3 - BDD 场景生成
+**输出文件**：`BDD/{模块名称}_{功能名称}_YYYY_MM_DD.feature`
 
 **后续步骤**：
 1. Step 3 完成后 → 等待用户确认
-2. Step 4: BDD 场景生成
+2. 全流程结束
 ```
 
 ---
@@ -140,27 +138,17 @@
 
 ```
 TaskCreate:
-- subject: "Step 1: PRD 需求分析"
-- description: "验证 PRD 质量，输出《PRD 规范分析文档》"
-- activeForm: "分析 PRD 需求"
+- subject: "Step 1: 需求分析"
+- description: "验证 PRD 质量，输出《需求质量检测报告》"
+- activeForm: "输出需求质量检测报告"
 
 TaskCreate:
-- subject: "Step 1.1: Figma 覆盖分析"
-- description: "分析 Figma Frame 与 PRD 需求的覆盖关系"
-- activeForm: "分析 Figma 覆盖"
+- subject: "Step 2: Figma 元素提取与 data-testid 关联"
+- description: "调用 Figma MCP 获取元素，生成 UI 元素清单并关联 data-testid"
+- activeForm: "提取 Figma 元素并关联 data-testid"
 
 TaskCreate:
-- subject: "Step 2: Figma 元素提取"
-- description: "调用 Figma MCP 获取元素，生成 UI 元素清单"
-- activeForm: "提取 Figma 元素"
-
-TaskCreate:
-- subject: "Step 3: 功能测试用例生成"
-- description: "基于 PRD 和 UI 元素，生成详细测试用例"
-- activeForm: "生成测试用例"
-
-TaskCreate:
-- subject: "Step 4: BDD 场景生成"
+- subject: "Step 3: BDD 场景生成"
 - description: "转换为 Gherkin 格式的 BDD 用例"
 - activeForm: "生成 BDD 场景"
 ```
