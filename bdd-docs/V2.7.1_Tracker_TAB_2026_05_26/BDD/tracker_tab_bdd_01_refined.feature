@@ -271,3 +271,112 @@
   那么 应跳转 "/desk" 并 Toast "找不到这个任务"
   # 元素定位:
   # - back: node_id=87676:36695(mobile)/87765:40773(desktop), data-testid=desk-detail-back-click
+
+@ui @function @smoke
+场景: DESK-023 - 累积未读触发全屏汇报(Catch-up)
+  假如 用户上次打开 App 后累计未读 Signal 达到 3 条及以上
+  而且 这些未读 Signal 涉及任务数达到 2 个及以上
+  当 用户在 24 小时内首次启动 App
+  那么 应弹出全屏汇报页面 "Onboarding/Welcome"
+  当 用户看完全屏汇报
+  那么 本轮累计未读计数应重置
+  # 元素定位:
+  # - catch-up root: node_id=87676:37864(TBD, 需在 Figma 激活画板后补抓), data-testid=desk-catchup-root-view
+  # PRD E5-1: 全屏汇报 24h 内最多 1 次; 不与 Push 前置教育同弹
+
+@ui @function @smoke
+场景: DESK-024 - 全屏汇报展示 3 层结构与动画
+  假如 已触发全屏汇报
+  当 用户查看 "Onboarding/Welcome"
+  那么 顶部应显示 "ed: by edgen" logo 与 "Hi, {name}" 问候
+  而且 中间应显示 "Ed handled N items in your absence."
+  而且 应显示品牌副段文案(LLM 流式)
+  而且 底部应显示全宽按钮 "Click to view"
+  而且 文案应按层级错峰进场, N 计数器应带滚动与颜色过渡
+  # 元素定位:
+  # - catch-up title: node_id=TBD, data-testid=desk-catchup-title-view
+  # - catch-up cta: node_id=TBD, data-testid=desk-catchup-click-to-view-click
+
+@ui @function @smoke
+场景: DESK-025 - 点击全屏汇报进入 Desk 主屏
+  假如 用户正在查看全屏汇报
+  当 用户点击 "Click to view" 或点击屏幕主体
+  那么 应进入 Desk 主屏 "/desk"
+  当 用户下滑关闭全屏汇报
+  那么 应停留在当前 App 默认入口
+  # 元素定位:
+  # - click to view: node_id=TBD, data-testid=desk-catchup-click-to-view-click
+  # - screen tap area: node_id=TBD, data-testid=desk-catchup-screen-tap-click
+
+@ui @function @smoke
+场景: DESK-026 - 首次进入 Desk 且未授权时展示 Push 前置教育
+  假如 用户首次进入 Desk 且 Push 未授权
+  当 页面加载完成
+  那么 应展示一次 Push 前置教育弹窗
+  而且 弹窗应包含 "开启 Push" 相关教育文案
+  当 用户点击同意
+  那么 应触发系统 Push 授权弹窗
+  当 用户点击 "Don't show again"
+  那么 后续不应再次展示该前置教育
+  # 元素定位:
+  # - push pre-permission dialog: node_id=TBD, data-testid=desk-push-pre-permission-dialog-view
+  # PRD E6-1: 与全屏汇报不同步同弹
+
+@ui @function @smoke
+场景: DESK-027 - P0 紧急信号单条 Push 与锚点定位
+  假如 用户已授权 Push
+  而且 发生 P0 紧急 Signal 事件
+  当 系统发送 Push
+  那么 应以单条 Push 发送, 不参与聚合
+  而且 Push Title 应包含资产名与方向动词, 不包含具体数字
+  而且 Push Body 应包含影响数字与行动召唤
+  当 用户点击该 Push
+  那么 应跳转到 "/desk/:id" 并滚动定位到对应 Signal Card
+  # 元素定位:
+  # - signal anchor card: node_id=87676:36720(sample), data-testid=desk-detail-signal-anchor-view
+
+@ui @function @smoke
+场景: DESK-028 - P1 同任务多条信号聚合为 1 条 Push
+  假如 同一任务在 24 小时内产生多条 P1 Signal
+  当 系统发送 Push
+  那么 应将该任务下多条 P1 信号聚合为 1 条 Push
+  而且 Body 应说明不同类别变化摘要
+  当 用户点击聚合 Push
+  那么 应跳转 "/desk/:id" 且默认不做锚点滚动
+  # 元素定位:
+  # - detail page root: node_id=87676:36690, data-testid=desk-detail-page-view
+
+@ui @function @edge-case
+场景: DESK-029 - 划走 Push 触发弱负反馈与静默时段处理
+  假如 用户收到 Push
+  当 用户划走 Push 且未进入 App
+  那么 后端应记录弱负反馈以降低同类触发权重
+  当 当前时间位于用户时区 22:00-09:00 静默时段
+  那么 不应发送普通 Push
+  而且 P0 可降级写入站内铃铛通知
+  # 元素定位:
+  # - in-app bell entry: node_id=TBD, data-testid=desk-notification-bell-view
+
+@ui @function @smoke
+场景: DESK-030 - 任一渠道读过后三渠道同步已读
+  假如 用户同时使用 App 与 Web
+  当 用户在 Desk 详情页看到 Signal Card 可见即触发已读
+  或 在 Chat 引用卡读过该 Signal
+  或 点击该 Signal 对应 Push
+  那么 该 Signal 应在 Desk/Chat/Push 三渠道同步为已读
+  而且 主屏与详情未读计数应同步刷新
+  # 元素定位:
+  # - desk read trigger card: node_id=87676:36720, data-testid=desk-detail-read-trigger-view
+  # - chat引用卡 / push通知: node_id=TBD, data-testid=desk-cross-channel-read-sync-view
+  # PRD E7-1: 已读触发以可见即标记, 无 dwell time 要求
+
+@ui @function @edge-case
+场景: DESK-031 - 多端并发与离线补传采用服务端最后写入
+  假如 用户在端 A 与端 B 同时对同一 Signal 执行标读
+  当 双端状态同步到服务端
+  那么 应以服务端最后写入状态为准
+  假如 端 A 离线后本地标读并稍后补传
+  当 端 A 恢复网络并提交事件
+  那么 服务端应按事件时间排序合并, 最终状态与服务端准实时态一致
+  # 元素定位:
+  # - read status service sync: node_id=TBD, data-testid=desk-read-status-sync-view

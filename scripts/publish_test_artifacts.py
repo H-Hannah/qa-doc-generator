@@ -48,7 +48,7 @@ def publish_artifacts(
     version: str,
     requirement_id: str,
     requirement_name: str,
-    title: str | None = None,
+    title: str = None,
     archive_draft: bool = False,
 ) -> dict:
     project_path = Path(project).resolve()

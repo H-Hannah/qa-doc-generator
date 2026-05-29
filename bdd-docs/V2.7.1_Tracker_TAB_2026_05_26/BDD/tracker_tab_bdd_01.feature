@@ -9,8 +9,8 @@
   假如 用户已设置过追踪任务
   而且 用户进入 "/trackers" 主屏
   当 页面加载完成
-  那么 应该在顶部 Eyebrow 显示"What Ed Watched for You"
-  而且 应该在 Eyebrow 下显示 Summary 一句话总结
+  那么 应该在顶部 Eyebrow 显示"What Ed Watched for You"(node_id="87765:40778", data-testid="trackers-summary-eyebrow-view")
+  而且 应该在 Eyebrow 下显示 Summary 一句话总结(node_id="87765:40779", data-testid="trackers-summary-summary-view")
   # 设计参考 LINK: https://www.figma.com/design/5u9TvHh6FzxydDBW6ncDja/Edgen---%E9%96%8B%E7%99%BC%E6%96%87%E6%AA%94?node-id=87763:40559
   # PRD 来源: Story E1-1
 
