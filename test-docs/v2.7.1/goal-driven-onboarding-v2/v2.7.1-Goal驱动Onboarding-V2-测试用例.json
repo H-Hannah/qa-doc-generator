@@ -1,0 +1,2597 @@
+[
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "未登录冷启动先完成登录或注册再按v2_onboarding_completed分流",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_001",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 清除登录态后冷启动 App",
+        "预期": "1. 进入登录/注册页（Onboarding/Welcome：Email、Continue、三方登录）"
+      },
+      {
+        "操作": "2. 完成登录或注册",
+        "预期": "2. 登录成功后检查 v2_onboarding_completed：为 false 则进入 Welcome/①，为 true 则进 App 主页"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "新用户v2_onboarding_completed为false时冷启动进入Welcome对话式onboarding",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_002",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用新注册且 v2_onboarding_completed=false 的账号冷启动",
+        "预期": "1. 不进入 App 主页，进入 Welcome（S1 — Welcome：Hey Alex, I'm Ed 等问候 + 底部 AI Chat Input Field）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "账号已登录；后端 v2_onboarding_completed=false"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "完成过老版onboarding的存量用户升级后冷启动强制进入V2流程且无跳过入口",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_003",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用仅完成老版 onboarding、未完成 V2 的账号，模拟版本升级后冷启动",
+        "预期": "1. 强制进入 V2 onboarding，全流程无「跳过 onboarding」入口"
+      },
+      {
+        "操作": "2. 查看埋点或调试字段 onboarding_entry_source",
+        "预期": "2. 值为 legacy_user_forced（或产品约定等价枚举）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "注册过但从未完成任何onboarding的用户冷启动必走本流程",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_004",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用已注册、从未完成任何 onboarding 版本的账号冷启动",
+        "预期": "1. v2_onboarding_completed=false，进入 Welcome/①，不可直达 App 主页"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "v2_onboarding_completed为true时冷启动直接进入App主页",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_005",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用已完成 V2 onboarding（v2_onboarding_completed=true）的账号冷启动",
+        "预期": "1. 不展示 Welcome/onboarding 各步，直接进入 App 主页"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "老用户强制入口上报legacy_user_forced埋点",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S0_006",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 老用户强制进入 V2 onboarding 并完成至少一步",
+        "预期": "1. onboarding_entry_source=legacy_user_forced 被上报"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "登录与人群"
+    ],
+    "用例标题": "onboarding进行中杀进程后重进上报interrupted_resume相关埋点",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S0_007",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 onboarding ③ 步停留时杀进程",
+        "预期": "1. onboarding_killed_step 记录为对应步骤编号（如 dynamic_2 或产品编码表）"
+      },
+      {
+        "操作": "2. 重新冷启动进入 App",
+        "预期": "2. onboarding_entry_source 含 interrupted_resume（或产品约定字段）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "onboarding进行中杀进程后已采集字段持久化到后端",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_010",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完成 ① 意图与 ② 风险偏好后杀进程",
+        "预期": "1. 后端保留 goal_intent、risk_preference 等已采字段"
+      },
+      {
+        "操作": "2. 通过接口或重进后 Chat 建 goal 流程核对",
+        "预期": "2. 字段可被复用，无需从零开始"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "杀进程重进App本次直接进Chat且不弹继续完成onboarding入口",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_011",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. onboarding 未完成时杀进程",
+        "预期": "1. App 退出"
+      },
+      {
+        "操作": "2. 重新打开 App（已登录，v2_onboarding_completed=false）",
+        "预期": "2. 本次直接落地 Chat 对话页（顶栏含 Chat with Ed），不出现「继续完成 onboarding」弹窗或强入口"
+      },
+      {
+        "操作": "3. 再次杀进程后重新冷启动",
+        "预期": "3. 检测到 v2_onboarding_completed=false，触发 onboarding 流程（进入 Welcome/①）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "账号已登录；v2_onboarding_completed=false"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "中断恢复进入Chat阶段v2_onboarding_completed仍为false直至Chat内首个goal创建成功",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_012",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 杀进程重进后进入 Chat，尚未创建 goal 时查询 completed 状态",
+        "预期": "1. v2_onboarding_completed 仍为 false；不强制跳 onboarding"
+      },
+      {
+        "操作": "2. 在 Chat 内完成首个 goal 创建",
+        "预期": "2. v2_onboarding_completed 置 true"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "Chat内创建goal时复用onboarding已采字段如risk_preference不再重问",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S0_013",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 中断前已完成 ② 风险偏好；重进后在 Chat 按 Ed 引导创建首个 goal",
+        "预期": "1. 不再出现 ② 风险偏好五档选择页（Memory/残留字段命中则跳过）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "Chat内首个goal创建成功后v2_onboarding_completed置true且下次冷启动不强制onboarding",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S0_014",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Chat 内完成首个 goal 创建（确认 Goal 卡片）",
+        "预期": "1. 后端 v2_onboarding_completed=true"
+      },
+      {
+        "操作": "2. 杀进程后再次冷启动",
+        "预期": "2. 直接进入 App 主页，不强制 onboarding"
+      },
+      {
+        "操作": "3. 查看 first_goal_created_via",
+        "预期": "3. 值为 chat_after_interrupt（或产品约定等价枚举）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "Chat路径创建goal时跳过⑦诊断页",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S0_015",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 中断恢复后在 Chat 创建 goal（含 portfolio 且可触发诊断的条件）",
+        "预期": "1. 不出现 ⑦ 诊断页（Read it. Three things stand out…），确认后直达结果/Chat 承接逻辑"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "中断进入Chat未完成goal再次冷启动时检测completed为false并强制onboarding",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S0_016",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 杀进程重进后进入 Chat，仅浏览未创建 goal",
+        "预期": "1. 本次 App 会话不强制 onboarding，正常使用 Chat"
+      },
+      {
+        "操作": "2. 退出 App（不创建 goal），再次冷启动",
+        "预期": "2. 检测到 v2_onboarding_completed=false，触发 onboarding 流程（进入 Welcome/①）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "中断恢复"
+    ],
+    "用例标题": "Chat内创建首个goal时上报first_goal_created_via为chat_after_interrupt",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S0_017",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 走中断恢复 + Chat 建 goal 路径完成首个 goal",
+        "预期": "1. first_goal_created_via=chat_after_interrupt（或等价枚举）被上报"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "①意图识别"
+    ],
+    "用例标题": "选择预设意图后进入②风险偏好（无undecided分支）",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S1_020",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Welcome 后进入 ①，选择任一预设意图（如 Just don't lose money）",
+        "预期": "1. goal_intent 写入后端；页面进入 ② 或 Memory 跳过 ② 后进入 ③/④"
+      },
+      {
+        "操作": "2. 继续流程",
+        "预期": "2. 后续经过 ⑤ Goal 确认与 ⑥ Loading，不存在 undecided 快捷旁路"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "①意图识别"
+    ],
+    "用例标题": "①不选预设选项时可自定义输入并提交为用户意图",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S1_021",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ① 不选任何预设选项，直接在输入框填写自定义意图并提交",
+        "预期": "1. 提交成功；goal_intent/custom_intent（或等价字段）写入后端，不报必选错误"
+      },
+      {
+        "操作": "2. 继续流程",
+        "预期": "2. 流程进入 ②/③/④/⑤/⑥ 常规主链，不因“未选预设”而跳过步骤"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "①意图识别"
+    ],
+    "用例标题": "选择明确意图后goal_intent正确写入供③动态追问使用",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S1_022",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ① 选择明确意图 A",
+        "预期": "1. 后端 goal_intent 与 A 一致"
+      },
+      {
+        "操作": "2. 进入 ③",
+        "预期": "2. AI 追问字段集合与 A 对应 goal schema 一致（可通过日志/接口校验）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "①意图识别"
+    ],
+    "用例标题": "各goal_intent与§5goal映射关系待schema冻结后逐条验收",
+    "优先级": "P3",
+    "需求ID": "MOD_OB_S1_023",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. §5 schema 冻结后，遍历每个 goal_intent 枚举",
+        "预期": "1. 每个 intent 命中预期 goal_id 且 required_fields 符合 §5 表"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "§5 Goal 必采字段 schema 已冻结"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "②风险偏好"
+    ],
+    "用例标题": "无Memory命中时展示风险偏好五档并完成选择",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S2_030",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用无 risk Memory 的新用户，完成 ① 后进入 ②",
+        "预期": "1. 展示保守/稳健/平衡/进取/激进五档（或 Figma/产品最终文案）"
+      },
+      {
+        "操作": "2. 选择任一档并继续",
+        "预期": "2. risk_preference 写入后端；进入 ③ 或 ④"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "②风险偏好"
+    ],
+    "用例标题": "Memory命中risk_preference时跳过②整步",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S2_031",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用 Memory 已存在 risk_preference 的账号完成 ①",
+        "预期": "1. 不出现 ② 五档选择页，直接进入 ③"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "②风险偏好"
+    ],
+    "用例标题": "⑤不太对且解析为change_risk时Memory失效并重新进入②",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S2_032",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ Goal 确认页点「不太对」/ Can I adjust 等等价入口，输入「风险偏好错了」类文本并提交",
+        "预期": "1. AI 解析为 change_risk；回退至 ② 重新展示五档"
+      },
+      {
+        "操作": "2. 重新选择风险档后继续",
+        "预期": "2. 新 risk_preference 覆盖；该字段 Memory 标记失效后按新值持久化"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "②风险偏好"
+    ],
+    "用例标题": "五档risk与max_drawdown_pct默认值映射待技术方案验收",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S2_033",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别选择五档 risk_preference 完成 onboarding",
+        "预期": "1. 各档对应 max_drawdown_pct 上限符合 PRD（≤5%/10%/15%/25%/40%）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "后端技术方案已定义映射表"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "待问字段为0时0步追问直接进入④Portfolio",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S3_040",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造 goal_intent 对应 schema 无缺失 required_fields（或均已 Memory 命中）",
+        "预期": "1. ③ 不展示追问步，对话区无新增单选/输入追问"
+      },
+      {
+        "操作": "2. 观察下一步",
+        "预期": "2. 直接进入 ④（Let me know more about your assets / Connect portfolio 等）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "有待问字段时按步展示AI追问并收集goal_required_payload",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S3_041",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 选择会触发必采字段的 goal_intent",
+        "预期": "1. ③ 逐步展示底部 Section 选项或输入（onboarding-AI动态追问）"
+      },
+      {
+        "操作": "2. 逐步回答直至待问字段清空",
+        "预期": "2. goal_required_payload 含对应 field_key/value；asked_steps≥1"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "已问满4步后强制结束未填字段走§5default值",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S3_042",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造需超过 4 个 required_fields 的 intent（或测试环境强制）",
+        "预期": "1. 第 4 步追问后不再出现第 5 步追问"
+      },
+      {
+        "操作": "2. 进入 ④ 后检查 payload",
+        "预期": "2. 未填字段使用 §5 default_values 兜底写入"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "Memory命中字段不在③追问且在⑤Goal卡片底以小字展示",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S3_043",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Memory 命中部分 required_fields，完成 ③④ 至 ⑤",
+        "预期": "1. ③ 未对命中字段重复提问"
+      },
+      {
+        "操作": "2. 查看 Goal Card V3 底部",
+        "预期": "2. 展示 Memory 沿用说明小字（如预算/时间窗口等）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "⑤不太对改参数时回退③重问对应required_fields",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S3_044",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ 点不太对，输入「时间窗口填错了」并提交",
+        "预期": "1. ai_parsed_intent=change_field（或等价）；回退 ③"
+      },
+      {
+        "操作": "2. 在 ③ 修正后再次到 ⑤",
+        "预期": "2. Goal 卡片 metric/参数已更新；goal_confirmed 可再次确认"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "⑤不太对换goal时回退①且保留risk与portfolio",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S3_045",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ 输入「想换一个完全不同的目标」并提交",
+        "预期": "1. 回退 ① 重新选意图"
+      },
+      {
+        "操作": "2. 重选意图后继续",
+        "预期": "2. ② 若 risk 未失效则跳过；④ portfolio_payload 保留，不强制重传"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "③连续空回答时保持追问并提示补充输入（不映射undecided）",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S3_046",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ③ 连续两轮不提供有效信息（空提交/仅无意义字符）",
+        "预期": "1. 系统提示补充有效输入或改选，不自动映射为 undecided"
+      },
+      {
+        "操作": "2. 第三轮补充有效内容后继续",
+        "预期": "2. 按正常追问链路推进到后续步骤，不走快捷旁路"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "动态追问每步上报dynamic_step_asked埋点",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S3_047",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完成含 2 步 ③ 的流程",
+        "预期": "1. 每步 dynamic_step_asked（或等价事件）各上报一次，步数与 asked_steps 一致"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "③动态追问"
+    ],
+    "用例标题": "各required_fields控件类型单选输入滑块待§5冻结后逐字段验收",
+    "优先级": "P3",
+    "需求ID": "MOD_OB_S3_048",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. §5 冻结后按每个 field_key 触发追问",
+        "预期": "1. 控件类型与 schema 定义一致（单选/输入/滑块）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "§5 schema 与 Figma 控件规范已对齐"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "portfolio_required为false时可选Maybe later并进入⑤",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S4_050",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 portfolio_required=false 的 goal，进入 ④",
+        "预期": "1. 展示 Connect portfolio / Upload Image / Maybe later"
+      },
+      {
+        "操作": "2. 点击 Maybe later",
+        "预期": "2. portfolio_payload.source=none；进入 ⑤ Goal 卡片"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "portfolio_required为true时不展示Maybe later且必须上传解析成功才能继续",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S4_051",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 portfolio_required=true 的 goal，进入 ④",
+        "预期": "1. 无 Maybe later / 还没有 选项"
+      },
+      {
+        "操作": "2. 未完成成功上传解析时尝试继续",
+        "预期": "2. 无法进入 ⑤"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "上传或连接解析成功后进入⑤且portfolio_payload含holdings",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S4_052",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ④ 选择 Connect portfolio 或 Upload Image 并完成成功解析",
+        "预期": "1. 展示成功态（如 Congratulation! Your portfolio connect successfully.）"
+      },
+      {
+        "操作": "2. 继续流程",
+        "预期": "2. portfolio_payload 含 parsed_holdings；进入 ⑤"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "上传或解析失败时停留选平台页可重试且不可进入⑤或⑦",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S4_053",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ④ 选平台页触发上传/连接失败或解析失败",
+        "预期": "1. 停留在 ④ 选平台/上传页（Connect portfolio / Upload Image 等），不进入 ⑤ Goal 确认或 ⑦ 诊断"
+      },
+      {
+        "操作": "2. 点击重试或重新选择上传/连接方式",
+        "预期": "2. 可再次发起上传/连接/解析流程"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "portfolio_required为false时取消上传等价于还没有可进⑤",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S4_054",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 portfolio_required=false，在 ④ 直接点 Maybe later",
+        "预期": "1. portfolio_payload.source=none；进入 ⑤"
+      },
+      {
+        "操作": "2. 另测：上传/解析失败后点取消上传（或等价操作）",
+        "预期": "2. 按「还没有」分支处理，portfolio_payload.source=none；可进入 ⑤"
+      },
+      {
+        "操作": "3. 继续至 ⑦",
+        "预期": "3. ⑦ 诊断页跳过"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "portfolio_required为true时上传或解析失败仅可重试不可取消当还没有",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S4_055",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 portfolio_required=true，在 ④ 触发上传/连接或解析失败",
+        "预期": "1. 停留在选平台页；无 Maybe later / 还没有 / 取消上传当跳过的入口"
+      },
+      {
+        "操作": "2. 尝试在不成功解析的情况下继续流程",
+        "预期": "2. 无法进入 ⑤；仅可通过重试完成上传解析成功后再继续"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "未传portfolio时跳过⑦且Tracker池匹配剔除依赖portfolio项",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S4_056",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ④ 选 Maybe later 完成 onboarding 至 ⑧",
+        "预期": "1. ⑦ 不出现；tracker 列表无仅依赖 portfolio 的项（或标记降级）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑤Goal确认"
+    ],
+    "用例标题": "Goal卡片展示2至4个核心metric且符合Goal Card V3形态",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S5_060",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完成 ④ 进入 ⑤",
+        "预期": "1. 展示 Goal Card V3：标题、一句话 goal、Spec chips/core metrics 共 2–4 项"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑤Goal确认"
+    ],
+    "用例标题": "点Sounds right或OK开始后进入⑥且goal_confirmed为true",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S5_061",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ 底部选择 Sounds right（或产品最终「OK，开始」文案）",
+        "预期": "1. goal_confirmed=true；自动进入 ⑥ Loading（Analyzing… 等文案）"
+      },
+      {
+        "操作": "2. 用户不可跳过 ⑥",
+        "预期": "2. 无跳过按钮，⑥ 结束后进入 ⑦ 或 ⑧"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑤Goal确认"
+    ],
+    "用例标题": "不太对自由输入200字上限且不可空提交",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S5_062",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ 展开不太对行内输入，留空点提交",
+        "预期": "1. 不可提交，有必填提示"
+      },
+      {
+        "操作": "2. 输入超过 200 字",
+        "预期": "2. 截断或禁止继续输入至 200 字内"
+      },
+      {
+        "操作": "3. 输入有效文本提交",
+        "预期": "3. goal_adjustment_feedback 写入；触发对应回退"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑤Goal确认"
+    ],
+    "用例标题": "不太对意图unclear时原位澄清一次仍失败则回退①",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S5_063",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 提交模糊文本（如「不对」）",
+        "预期": "1. AI 原位追问澄清（change_goal/改参数/调风险）"
+      },
+      {
+        "操作": "2. 再次提交仍无法解析",
+        "预期": "2. 兜底回退 ① 意图识别"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑤Goal确认"
+    ],
+    "用例标题": "Goal确认操作上报goal_confirm_action埋点",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S5_064",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别在 Sounds right 与不太对 路径完成操作",
+        "预期": "1. goal_confirm_action 含 ok / not_ok（或产品枚举）且带 goal_id"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑤Goal确认"
+    ],
+    "用例标题": "不太对输入为底部选项列表加行内输入非sheet弹窗",
+    "优先级": "P3",
+    "需求ID": "MOD_OB_S5_065",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ 查看 How does this sit with you? 区域",
+        "预期": "1. 为底部 Section 列表（Sounds right / Can I adjust it later? / 行内输入），非全屏 sheet 或居中 modal"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "以 Figma onboarding-确认 为准"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "⑤确认后自动进入⑥Loading且用户不可跳过",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S6_070",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ⑤ 点 Sounds right",
+        "预期": "1. 自动进入 ⑥，展示 Analyzing Market Trends… / Analyzing Portfolio 等 loading 文案"
+      },
+      {
+        "操作": "2. 尝试返回或跳过",
+        "预期": "2. 无跳过入口，须等待完成或超时降级"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "⑥内完成Goal锁定Tracker生成与诊断预生成",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S6_071",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ⑤ 确认后观察 ⑥ 完成前后端状态",
+        "预期": "1. confirmed_goal 锁定；生成 3–5 个 tracker；有 portfolio 时预生成诊断内容"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "AI实时生成Tracker成功时tracker_source为ai_realtime且数量3至5个",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S6_072",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock AI 生成成功",
+        "预期": "1. tracker_source=ai_realtime；tracker 数量 3–5"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "AI生成失败或超时走池兜底tracker_source为pool_fallback",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S6_073",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock AI 超时或不合规输出",
+        "预期": "1. tracker_source=pool_fallback；仍展示 3–5 个 tracker，用户无感知差异文案"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "Loading时长目标2至5秒且超时进入降级文案与兜底结果",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S6_074",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 正常网络下完成 ⑥",
+        "预期": "1. 主路径 2–5s 内进入下一步；展示计时（如 3s）"
+      },
+      {
+        "操作": "2. Mock 超时",
+        "预期": "2. 展示降级文案并进入兜底结果（可直接进入 ⑧ 或按规则进入 ⑦/⑧）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "池匹配不足3个时放宽规则后Top3保底",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S6_075",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造池匹配结果不足 3 的输入",
+        "预期": "1. 结果页仍展示至少 3 个 tracker（放宽后 Top3）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "未传portfolio时跳过⑦直接进入⑧",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S7_080",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ④ 选 Maybe later，完成 ⑤⑥",
+        "预期": "1. 不出现 ⑦（Read it. Three things stand out…）"
+      },
+      {
+        "操作": "2. 观察下一步",
+        "预期": "2. 直接进入 ⑧ 结果页（Goal + Trackers I'll run）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "有portfolio且诊断出至少1问题时展示⑦且卡片不超过6张",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S7_081",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ④ 上传成功且 Mock 诊断返回 ≥1 问题",
+        "预期": "1. 展示 ⑦，Section · New tracker 诊断卡 1–6 张"
+      },
+      {
+        "操作": "2. Mock 返回 >6 问题",
+        "预期": "2. 仅展示 Top6，无第 7 张"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "有portfolio但诊断为空很健康时跳过⑦且无一切正常占位",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S7_082",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ④ 成功且诊断 API 返回空列表",
+        "预期": "1. 跳过 ⑦，不出现「一切正常」占位卡"
+      },
+      {
+        "操作": "2. 下一步",
+        "预期": "2. 进入 ⑧"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "诊断卡覆盖Goal匹配组合健康风险偏好违背三维度内容合理",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S7_083",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造分别命中三维度的问题数据",
+        "预期": "1. 卡片标题/描述与维度一致（如集中度、SPY 占比、回撤违背等）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "点我知道了进入⑧结果页",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S7_084",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑦ 点击底部 Button / General（我知道了）",
+        "预期": "1. 进入 ⑧，展示 Goal + Tracker 列表"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "诊断生成超过3秒时跳过⑦或降级待实现确认",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S7_085",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock 诊断生成 >3s",
+        "预期": "1. 行为符合 PRD/开发实现（跳过 ⑦ 或展示部分结果）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑦诊断页"
+    ],
+    "用例标题": "诊断页展示与确认相关埋点上报",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S7_086",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完整浏览 ⑦ 并点我知道了",
+        "预期": "1. 诊断曝光/确认类埋点（产品字典定义）各上报一次"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑧结果页"
+    ],
+    "用例标题": "⑧展示1个Goal与3至5个Tracker且Tracker Tab同步",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S8_090",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完成 ⑥⑦（或跳过 ⑦）进入 ⑧",
+        "预期": "1. 展示 1 个 Goal Card + Trackers I'll run 列表 3–5 项"
+      },
+      {
+        "操作": "2. 打开 Tracker Tab",
+        "预期": "2. 与 ⑧ 列表一致；goal 的 tracker 暂不支持暂停/删除（本期不测则标 N/A）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑧⑨⑩承接"
+    ],
+    "用例标题": "⑧点确认开始后经Paywall关闭后进入Chat",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S8_091",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑧ 点「确认，开始 →」",
+        "预期": "1. 弹出 Paywall/选中年付（Free Trial、订阅按钮、条款文案）"
+      },
+      {
+        "操作": "2. 选择不升级或关闭 Paywall",
+        "预期": "2. 进入 Chat；顶栏与输入区正常"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑧⑨⑩承接"
+    ],
+    "用例标题": "onboarding主路径走完后v2_onboarding_completed置true",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_S8_095",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 从 Welcome 走通 ⑧ 确认 + Paywall 至 ⑩ Chat 完成承接",
+        "预期": "1. v2_onboarding_completed=true"
+      },
+      {
+        "操作": "2. 再次冷启动",
+        "预期": "2. 不再强制 onboarding；first_goal_created_via=onboarding"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑨Paywall"
+    ],
+    "用例标题": "Paywall支持升级订阅或不升级关闭后均可进入Chat",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S8_092",
+    "设计方法": [
+      "EP",
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Paywall 点击订阅/升级主按钮",
+        "预期": "1. 进入支付或会员流程（沿用既有 Paywall 能力）"
+      },
+      {
+        "操作": "2. 选择不升级/关闭 Paywall",
+        "预期": "2. 进入 Chat；Ed 开场与首份 tracker 报告卡片仍展示（不因未升级而无报告）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑩Chat承接",
+      "报告门控"
+    ],
+    "用例标题": "Paywall不升级且credit不足时Chat报告仅展示前几行其余遮挡",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S8_098",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 使用 credit 不足账号，⑧ 确认后在 Paywall 选择不升级并进入 Chat",
+        "预期": "1. 首份 tracker 报告卡片正常插入对话流（含标题/预览区）"
+      },
+      {
+        "操作": "2. 查看报告正文区域",
+        "预期": "2. 仅展示报告前几行可见内容；后续正文被遮挡处理（蒙层/渐变/截断等，以设计稿为准）"
+      },
+      {
+        "操作": "3. 尝试查看被遮挡的剩余内容",
+        "预期": "3. 无法阅读全文；可有引导升级入口（若设计提供）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "账号 credit 不足；Paywall 未升级"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑩Chat承接",
+      "报告门控"
+    ],
+    "用例标题": "用户完成升级后Chat首份报告自动解锁全部内容",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S8_099",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 credit 不足且报告被遮挡状态下，通过 Paywall 或报告区引导完成会员升级",
+        "预期": "1. 升级/订阅成功，credit 或会员权益生效"
+      },
+      {
+        "操作": "2. 返回或停留当前 Chat 页观察同一张报告卡",
+        "预期": "2. 报告遮挡自动解除，全文内容可见，无需手动刷新页面或重新进入 Chat"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "升级前处于报告节选+遮挡态"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑩Chat承接"
+    ],
+    "用例标题": "Chat展示系统提示Ed开场与折叠首份tracker报告卡",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S8_093",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 进入 ⑩ Chat",
+        "预期": "1. 有系统提示「— 你的 goal 已创建…—」；Ed 开场白含「第一份 tracker 报告」"
+      },
+      {
+        "操作": "2. 查看报告卡",
+        "预期": "2. 默认折叠，样式对齐 V2.6.3 铃铛 Chat 卡片（圆角/padding/层级）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑩Chat承接"
+    ],
+    "用例标题": "credit充足或已升级时报告卡可展开收起且查看更多计划跳转Tracker Tab",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S8_094",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 credit 充足或已完成升级解锁状态下，点击报告卡「展开全部」",
+        "预期": "1. 展示完整报告正文；底部文案变为「收起 ▴」"
+      },
+      {
+        "操作": "2. 点击收起",
+        "预期": "2. 恢复折叠预览态"
+      },
+      {
+        "操作": "3. 点击「查看更多计划」",
+        "预期": "3. 跳转 Tracker Tab 并定位对应 tracker"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "credit 充足或报告已解锁全文"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑧结果页"
+    ],
+    "用例标题": "仅生成1个Tracker时⑧与Tracker Tab展示正常",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S8_096",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock 仅生成 1 个 tracker",
+        "预期": "1. ⑧ 列表展示 1 条，布局无崩溃；Tracker Tab 同步 1 条"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "①意图识别"
+    ],
+    "用例标题": "①不选预设且有持仓时仍走标准流程并在④处理组合信息",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S8_097",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户账号存在持仓，在 ① 不选预设，仅输入自定义意图提交",
+        "预期": "1. 意图提交成功并继续主流程；不出现 undecided 专属分支"
+      },
+      {
+        "操作": "2. 进入 ④ Portfolio 后选择 Connect/Upload",
+        "预期": "2. 组合信息在 ④ 及后续 ⑦/⑧ 中正常参与诊断与结果生成"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "降级"
+    ],
+    "用例标题": "§8各降级场景可触发且前端或日志可观测",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S9_100",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别 Mock：AI 追问失败、Tracker AI 失败、诊断超时、报告生成失败",
+        "预期": "1. 各场景进入约定降级路径，tracker_source/文案/跳过页符合 §8"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "业务指标"
+    ],
+    "用例标题": "意图至结果页转化率埋点可统计且Kill线小于50%告警",
+    "优先级": "P3",
+    "需求ID": "MOD_OB_S9_101",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在测试环境完成 100 次模拟 onboarding 漏斗",
+        "预期": "1. 意图→⑧ 确认转化率可出数；<50% 触发 Kill 告警（数据侧）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "埋点字典已上线"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "portfolio连接成功后可选择继续连接更多资产或结束并进入⑤",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S4_102",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ④ 完成一次 Connect portfolio 成功解析",
+        "预期": "1. 展示成功文案（如 Congratulation...）与「Would you like to connect more portfolio?」选择"
+      },
+      {
+        "操作": "2. 选择继续连接更多资产",
+        "预期": "2. 留在 ④ 的连接流程，允许再次发起 Connect/Upload"
+      },
+      {
+        "操作": "3. 选择结束连接并继续",
+        "预期": "3. 进入 ⑤ Goal 确认，portfolio_payload 保留已连接结果"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "④Portfolio"
+    ],
+    "用例标题": "从Connect弹层返回主流程后保持在④且已选上下文不丢失",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S4_103",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ④ 进入 Connect Your Wallet / Connect Binance Account / Add Portfolio 任一弹层",
+        "预期": "1. 弹层正常打开，可执行搜索、切 tab、选择平台等操作"
+      },
+      {
+        "操作": "2. 点击返回或关闭弹层回到主流程",
+        "预期": "2. 回到 ④ 选平台页，不跳步到 ⑤/⑦"
+      },
+      {
+        "操作": "3. 再次进入弹层",
+        "预期": "3. 之前已选平台/已输入条件按设计约定保留（至少不出现上下文错乱）"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "以 Figma 中 Connect 系列弹层交互为准"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "⑥Loading"
+    ],
+    "用例标题": "⑤确认后出现Locked过渡态并按条件流转到⑦或⑧",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_S6_104",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ⑤ 点 Sounds right，观察 ⑥ 过渡过程",
+        "预期": "1. 出现 Locked 过渡态文案（如 Locked. Give me a moment to take a closer look at your book.）"
+      },
+      {
+        "操作": "2. 等待 Loading 结束",
+        "预期": "2. 有 portfolio 且诊断命中时进入 ⑦；否则进入 ⑧，不出现卡死或空白页"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "多尺寸适配"
+    ],
+    "用例标题": "关键页面在宽版画板下信息层级与主流程一致",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_S8_105",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 对照 Figma 宽版画板（如 1512 宽相关节点）检查 Welcome/确认/问题总结关键页面",
+        "预期": "1. 关键文案、按钮、状态层级与 393 主流程语义一致，不出现步骤缺失或错误跳转"
+      },
+      {
+        "操作": "2. 执行一次端到端关键路径",
+        "预期": "2. 结果与 393 主流程一致（仅布局差异），不会因尺寸变化改变业务分支"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "本期若不覆盖宽版上线，可降为设计一致性检查"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "00入口与路由"
+    ],
+    "用例标题": "登录后从member profile读取v2_onboarding_completed分流而非单独onboarding-status接口",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_001",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户登录后拉取 member profile（或等价用户信息接口）",
+        "预期": "1. 响应含 v2_onboarding_completed 字段"
+      },
+      {
+        "操作": "2. 对比独立 GET /api/user/onboarding-status 文档描述",
+        "预期": "2. 前端路由以 profile 字段为准实现分流；若仅有独立接口则两者需一致"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "00入口与路由"
+    ],
+    "用例标题": "存在onboarding chat时重进打开该chat并通过Hint接续而非强制新建",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_002",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户曾进入 onboarding 且已有 referenceType=onboarding_guide 的 chat",
+        "预期": "1. 记录 onboardingChatId"
+      },
+      {
+        "操作": "2. 杀进程后重进且 completed=false",
+        "预期": "2. 打开已有 onboarding chat，不创建新 Meet Ed chat"
+      },
+      {
+        "操作": "3. 用户发消息",
+        "预期": "3. Agent 通过 buildOnboardingHint 注入 stage/progress 接续，不从头 Welcome 重问"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "00入口与路由"
+    ],
+    "用例标题": "Goal确认保存后localStorage存在page_flow_pending时冷启动直达Loading页",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_003",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户在 save_goal 确认且 POST /goals 成功后杀进程",
+        "预期": "1. localStorage 含 onboarding_page_flow_pending=true"
+      },
+      {
+        "操作": "2. 再次冷启动且 v2_onboarding_completed=false",
+        "预期": "2. 优先跳转 /onboarding/loading，不进入 Welcome 对话重走"
+      },
+      {
+        "操作": "3. Loading 调 POST /api/onboarding/generate 后继续 ⑦/⑧",
+        "预期": "3. complete 后清除 localStorage 标记"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "03交互式工具协议"
+    ],
+    "用例标题": "Agent调用交互式工具后先推送interactive-tool再finish并结束本轮SSE",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_010",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 触发 ask_user_question 或 request_portfolio 或 save_goal",
+        "预期": "1. SSE 先收到 type=interactive-tool，含 toolCallId/toolName/args"
+      },
+      {
+        "操作": "2. 观察本轮流结束",
+        "预期": "2. 随后收到 type=finish，reason=interactive-tool"
+      },
+      {
+        "操作": "3. 前端停止 loading",
+        "预期": "3. 本轮不再追加普通 assistant 文本流；等待用户操作后 POST /stream role=tool"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "03交互式工具协议"
+    ],
+    "用例标题": "提交交互式工具回复使用role为tool且不生成用户可见气泡",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_011",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户完成交互卡片操作后 POST /stream",
+        "预期": "1. messages 含 role=tool、toolCallId、content（JSON 字符串）"
+      },
+      {
+        "操作": "2. 检查消息列表",
+        "预期": "2. 不新增 role=user 的可见气泡；仅更新原 AI message 的 interactiveToolCalls.result"
+      },
+      {
+        "操作": "3. Agent 恢复执行",
+        "预期": "3. 新 SSE 流继续输出"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "03交互式工具协议"
+    ],
+    "用例标题": "同一toolCallId批量提交多个ask_user_question答案数组",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_012",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Agent 一次调用含 2 个 questions 的 ask_user_question",
+        "预期": "1. 前端展示两道题或分步 UI（以实现为准）"
+      },
+      {
+        "操作": "2. 用户答完后 POST /stream 一条 tool message",
+        "预期": "2. content 为 answers 数组，下标与 questions 一一对应"
+      },
+      {
+        "操作": "3. Agent 恢复",
+        "预期": "3. save_onboarding_progress 写入各字段"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "03交互式工具协议"
+    ],
+    "用例标题": "存在多个未决交互工具时仅渲染第一个其余排队",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_013",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 同一 AI message 含 2 个未 resolved 的 interactiveToolCalls",
+        "预期": "1. 仅渲染第一个工具卡片"
+      },
+      {
+        "操作": "2. 用户完成第一个后提交",
+        "预期": "2. 第二个工具卡片再出现并可提交"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "05Goal确认与保存"
+    ],
+    "用例标题": "save_goal确认后前端调POST_goals成功再写localStorage并跳转Loading",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_020",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户在 Chat 内 save_goal 卡片点 Sounds right",
+        "预期": "1. 前端调用 POST /goals（CreateGoalRequest，含 requestId 幂等）"
+      },
+      {
+        "操作": "2. POST 成功",
+        "预期": "2. 提交 tool_message type=confirmed 含 GoalDetailResponse；设置 onboarding_page_flow_pending；路由 /onboarding/loading"
+      },
+      {
+        "操作": "3. Agent 侧",
+        "预期": "3. 收到 confirmed 后可继续编排；⑥ 由前端页面调 generate API"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "05Goal确认与保存"
+    ],
+    "用例标题": "POST_goals返回GOAL_COUNT_LIMIT_EXCEEDED时展示save_failed并由Ed引导",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_021",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock 用户已有 20 个 ACTIVE Goal，save_goal 点确认",
+        "预期": "1. POST /goals 返回 GOAL_COUNT_LIMIT_EXCEEDED"
+      },
+      {
+        "操作": "2. 前端提交 tool_message type=save_failed",
+        "预期": "2. Agent 提示已达上限，引导完成或关闭部分 Goal 后重试"
+      },
+      {
+        "操作": "3. 用户未进入 Loading",
+        "预期": "3. 停留在 Chat，可再次调用 save_goal 重试"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "05Goal确认与保存"
+    ],
+    "用例标题": "save_goal点不太对且反馈为改参时回退③重问对应字段",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_022",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. save_goal 提交 type=rejected，feedback 指明时间窗口/基准填错",
+        "预期": "1. Agent 解析为 change_field"
+      },
+      {
+        "操作": "2. 后续流程",
+        "预期": "2. 回退 ③ 动态追问并重问被指出字段；再展示新 save_goal"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "05Goal确认与保存"
+    ],
+    "用例标题": "save_goal点不太对且反馈为改风险时回退②并重问五档",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_023",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. save_goal rejected，feedback 为「风险偏好选错了」",
+        "预期": "1. Agent 解析 change_risk"
+      },
+      {
+        "操作": "2. 后续",
+        "预期": "2. 重新展示 ② 五档单选；该字段 Memory 失效后按新值保存"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "04Portfolio采集"
+    ],
+    "用例标题": "request_portfolio连接成功tool_message返回type为connected含资产列表",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_030",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户选 Connect portfolio 并完成授权解析",
+        "预期": "1. tool_message JSON 含 type=connected、accountId、assets[]"
+      },
+      {
+        "操作": "2. Agent 恢复",
+        "预期": "2. save_onboarding_progress 写入 portfolio 字段；可继续 ⑤ 或动态追问"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "04Portfolio采集"
+    ],
+    "用例标题": "request_portfolio上传截图成功返回type为uploaded含imageUrl",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_031",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户选 Upload Image 并完成相册选图上传",
+        "预期": "1. tool_message type=uploaded，含 imageUrl"
+      },
+      {
+        "操作": "2. 后端解析截图",
+        "预期": "2. portfolio 写入 source=uploaded；流程继续"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "04Portfolio采集"
+    ],
+    "用例标题": "request_portfolio跳过返回type为skipped",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_032",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户点 skipLabel/Maybe later",
+        "预期": "1. tool_message type=skipped"
+      },
+      {
+        "操作": "2. 后续",
+        "预期": "2. portfolio_payload.source=none；⑦ 诊断跳过（若 PRD 要求）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "06Loading与生成"
+    ],
+    "用例标题": "Loading页调用POST_api_onboarding_generate并行生成Tracker与诊断",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_040",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. save_goal 成功后进入 Loading，前端带 goalId/collectedFields/portfolioPayload 调 generate",
+        "预期": "1. 请求 POST /api/onboarding/generate 成功"
+      },
+      {
+        "操作": "2. 等待响应",
+        "预期": "2. 返回 trackers[]、diagnosticCards[]、trackerSource（ai_realtime 或 pool_fallback）"
+      },
+      {
+        "操作": "3. 路由",
+        "预期": "3. diagnosticCards.length>0 进 ⑦，否则直接 ⑧"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "06Loading与生成"
+    ],
+    "用例标题": "generate接口超时大于5秒展示降级文案并可跳过诊断进结果页",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_041",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock generate 超过 5s 或失败",
+        "预期": "1. 前端展示降级文案（PRD 2-5s 目标；超时走降级）"
+      },
+      {
+        "操作": "2. 用户选择继续",
+        "预期": "2. 允许跳过 ⑦ 进入 ⑧；Tracker 使用池兜底或部分结果（以实现为准）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "08结果确认与完成"
+    ],
+    "用例标题": "结果页确认调用complete仅收尾不再重复POST_goals",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_050",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ⑧ 点「确认，开始」",
+        "预期": "1. 调用 POST /api/onboarding/complete"
+      },
+      {
+        "操作": "2. 检查后端行为",
+        "预期": "2. 置 v2_onboarding_completed=true、写入 Trackers；不再次创建 Goal（Goal 已在 save_goal 时保存）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "09中断恢复与Chat承接"
+    ],
+    "用例标题": "Chat内创建首个Goal成功后置completed且跳过诊断与Paywall",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_060",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 中断后进 Chat，Ed 引导 save_goal 创建首个 Goal",
+        "预期": "1. 不出现 ⑦ 诊断独立页"
+      },
+      {
+        "操作": "2. Goal 保存成功",
+        "预期": "2. v2_onboarding_completed=true；first_goal_created_via=chat_after_interrupt"
+      },
+      {
+        "操作": "3. Paywall",
+        "预期": "3. Chat 路径不弹结果页后 Paywall（与主路径 ⑨ 区分）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "10对话编排与降级"
+    ],
+    "用例标题": "连续两轮推进后下一轮仅回答问题不推进onboarding",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_070",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 连续两轮对话中 Agent 均调用 save_onboarding_progress 推进字段",
+        "预期": "1. 记录推进计数"
+      },
+      {
+        "操作": "2. 第三轮用户继续闲聊",
+        "预期": "2. 本轮仅回答用户问题，不再注入新的 onboarding 推进或交互工具"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "10对话编排与降级"
+    ],
+    "用例标题": "用户拒绝onboarding后至少3个session内不再主动推进",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_071",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户明确表示不想做 onboarding",
+        "预期": "1. save_onboarding_progress action=mark_declined"
+      },
+      {
+        "操作": "2. 后续 3 个 session 内发消息",
+        "预期": "2. OnboardingHint/Skill 不注入或 Ed 不主动推进（以实现为准）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "10对话编排与降级"
+    ],
+    "用例标题": "历史消息含result的交互工具只读无result可补答",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_072",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 打开含 interactiveToolCalls 且 result 已填的历史消息",
+        "预期": "1. 卡片只读展示已选内容，不可再改选"
+      },
+      {
+        "操作": "2. 打开 result 为空的历史消息",
+        "预期": "2. 仍展示可交互 UI，允许用户补交 tool message"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "05Goal确认与保存"
+    ],
+    "用例标题": "Goal确认后按钮变为查看且不可取消符合前端流",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_080",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. save_goal 用户点确认",
+        "预期": "1. 按钮文案进入查看态（以实现为准），无取消/拒绝隐藏分支与 PRD 不一致需产品确认"
+      },
+      {
+        "操作": "2. 从 Loading 页返回",
+        "预期": "2. 仍为查看态，可进入问题页或计划页"
+      }
+    ],
+    "标签": "APP",
+    "前置条件": "以 frontend-flow.md 当前实现为准；若保留「不太对」以 PRD/Figma 为准"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "06Loading与生成"
+    ],
+    "用例标题": "generate返回trackerSource为pool_fallback时结果页仍展示3至5个Tracker",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_081",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock AI Tracker 生成失败触发池兜底",
+        "预期": "1. trackerSource=pool_fallback"
+      },
+      {
+        "操作": "2. 进入 ⑧",
+        "预期": "2. 仍展示不少于 1 个 Tracker（池 Top3 保底）；用户侧无差异文案或轻提示（以实现为准）"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "07诊断页"
+    ],
+    "用例标题": "诊断卡片超过6张时按severity取Top6展示",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_082",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock generate 返回 8 张诊断卡",
+        "预期": "1. ⑦ 页面最多展示 6 张"
+      },
+      {
+        "操作": "2. 检查排序",
+        "预期": "2. 按 severity 从高到低取 Top6"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "10对话编排与降级"
+    ],
+    "用例标题": "ask_user_question调用失败时降级为纯文本追问",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_090",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. Mock 交互式工具 emit 失败",
+        "预期": "1. Ed 以自然语言在对话中追问，不展示选项卡片"
+      },
+      {
+        "操作": "2. 用户仍可文字回答",
+        "预期": "2. save_onboarding_progress 可保存用户回复"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "99埋点与观测"
+    ],
+    "用例标题": "goal_save_action埋点覆盖confirmed与save_failed与rejected",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_100",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别执行 save_goal 确认、超限失败、不太对拒绝",
+        "预期": "1. 均上报 goal_save_action，含 action、goal_id 或 error_code、feedback_intent"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "11Goal建模门槛"
+    ],
+    "用例标题": "不可量化诉求在Discovery阶段降级为tracker_or_plan而非直接建Goal",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_110",
+    "设计方法": [
+      "ST",
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 ① 输入模糊诉求（例如“我想更安心一点”）并继续",
+        "预期": "1. Discovery 输出 not_a_goal 或 tracker_candidate，不创建正式 Goal"
+      },
+      {
+        "操作": "2. 观察后续引导",
+        "预期": "2. 系统进入澄清或 Tracker/Plan 路径，而非跳到 save_goal 的创建确认"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "11Goal建模门槛"
+    ],
+    "用例标题": "创建Goal时必须且仅允许一个Primary Metric",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_111",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完成可量化诉求创建链路",
+        "预期": "1. Goal Metric Instances 中 role=primary 仅出现 1 个"
+      },
+      {
+        "操作": "2. 检查其余指标角色",
+        "预期": "2. 其他指标仅能是 constraint/diagnostic，不得第二个 primary"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "11Goal建模门槛"
+    ],
+    "用例标题": "缺少primary_metric或target时停留candidate_goal并返回missing_fields",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_112",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 提交“跑赢大盘”但不提供 benchmark/target 等关键字段",
+        "预期": "1. 返回 goal_candidate 且 missing_fields 含缺失项"
+      },
+      {
+        "操作": "2. 观察流程状态",
+        "预期": "2. 不创建 Goal，不进入 Tracker/Schedule 创建阶段"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "12Progress计算与展示"
+    ],
+    "用例标题": "主进度仅由Primary Metric计算不受Constraint或Diagnostic直接加权",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_113",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造 complex goal（Primary=alpha，Constraint=drawdown，Diagnostic=sharpe）",
+        "预期": "1. 结果卡主进度数值仅跟 alpha 变化"
+      },
+      {
+        "操作": "2. 仅修改 drawdown/sharpe 而保持 alpha 不变",
+        "预期": "2. 主进度百分比不变，仅状态或建议文案变化"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "12Progress计算与展示"
+    ],
+    "用例标题": "Maintenance Goal展示OnTrack_AtRisk_OffTrack而非线性进度条",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_114",
+    "设计方法": [
+      "ST",
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 创建 maintenance 类型目标（例如保持60/40配置）",
+        "预期": "1. Goal 卡片不显示线性 progress bar"
+      },
+      {
+        "操作": "2. 模拟偏离阈值变化",
+        "预期": "2. 状态在 On Track/At Risk/Off Track 间切换并可解释原因"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "13Progress Loop触发与状态机"
+    ],
+    "用例标题": "每个Goal创建后至少存在一个schedule唤醒机制",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_115",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 完成任一 Goal 创建",
+        "预期": "1. 系统同时创建 schedule 触发器（或等价定时唤醒配置）"
+      },
+      {
+        "操作": "2. 校验触发器集合",
+        "预期": "2. 即便无事件型 tracker，也必须存在 schedule 兜底"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "13Progress Loop触发与状态机"
+    ],
+    "用例标题": "schedule_or_tracker_or_chat触发后必须先经GoalAgent判定再更新",
+    "优先级": "P0",
+    "需求ID": "MOD_OB_TECH_116",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别触发 schedule、tracker 事件、用户对话三类源",
+        "预期": "1. 三类触发都进入统一 Goal Agent 判定链路"
+      },
+      {
+        "操作": "2. 检查更新路径",
+        "预期": "2. 不存在由 tracker 直接写 progress 或直接产出最终建议的路径"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "13Progress Loop触发与状态机"
+    ],
+    "用例标题": "每次重算均记录完整RecomputeContext关键字段",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_117",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 触发一次 Goal 重算",
+        "预期": "1. 可观测到 goal_id、trigger_source、trigger_payload、relevant_metric_keys、available_facts、missing_inputs"
+      },
+      {
+        "操作": "2. 对比三类触发源",
+        "预期": "2. 字段结构一致，仅 trigger_source/payload 随来源变化"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "13Progress Loop触发与状态机"
+    ],
+    "用例标题": "触发后缺少关键数据时标记missing_inputs并转补数提问",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_118",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在未连接组合数据时触发 schedule 重算",
+        "预期": "1. 识别 missing_inputs（如 latest_savings_balance 或持仓数据）"
+      },
+      {
+        "操作": "2. 观察处理",
+        "预期": "2. 本轮不崩溃；转为向用户补数或引导连接 Portfolio，再待下轮重算"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "12Progress计算与展示"
+    ],
+    "用例标题": "复杂Goal必须展示主进度_plus_条件状态而非多指标平均百分比",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_119",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 创建“跑赢SPY且控制回撤”类目标",
+        "预期": "1. UI 展示主进度（alpha）+ 条件状态（drawdown/sharpe）"
+      },
+      {
+        "操作": "2. 检查展示文案与数值关系",
+        "预期": "2. 不出现将 alpha/drawdown/sharpe 混算成单一神秘总分的展示"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "11Goal建模门槛"
+    ],
+    "用例标题": "benchmark不明确时禁止正式创建并继续澄清字段",
+    "优先级": "P1",
+    "需求ID": "MOD_OB_TECH_120",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 用户输入“我要跑赢大盘”但未指定 SPY/QQQ",
+        "预期": "1. 系统返回 missing_fields 含 benchmark"
+      },
+      {
+        "操作": "2. 观察状态流转",
+        "预期": "2. 停留 candidate 阶段，待补齐 benchmark 后才允许创建 Goal"
+      }
+    ],
+    "标签": "APP"
+  },
+  {
+    "模块": [
+      "Onboarding",
+      "技术方案",
+      "13Progress Loop触发与状态机"
+    ],
+    "用例标题": "ProgressLoop可达completed_paused_failed_replaced四类终态并可解释",
+    "优先级": "P2",
+    "需求ID": "MOD_OB_TECH_121",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别模拟完成、用户暂停、失败、被新目标替换",
+        "预期": "1. Goal 状态准确流转到 COMPLETED/PAUSED/FAILED/REPLACED"
+      },
+      {
+        "操作": "2. 查看用户侧反馈",
+        "预期": "2. 状态文案与后续动作（继续推进/恢复/重设）一致且可理解"
+      }
+    ],
+    "标签": "APP"
+  }
+]
