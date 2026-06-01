@@ -1,0 +1,375 @@
+{
+  "version": "1.1.0",
+  "feature_file": "Onboarding_V2_意图风险动态追问_2026_06_01.feature",
+  "module": "goal-driven-onboarding-v2",
+  "figma_file_key": "5u9TvHh6FzxydDBW6ncDja",
+  "entry_node": "87763:40564",
+  "testid_catalog": {
+    "onboarding-step1-intent-question-title": {
+      "node_id": "87676:35108",
+      "desc": "Step1 意图问题标题"
+    },
+    "onboarding-step1-intent-option-item": {
+      "node_id": "87676:35111 / 87676:35114 / 87676:35117 / 87676:35120",
+      "desc": "Step1 意图选项集合（4项）"
+    },
+    "onboarding-step1-intent-option-loss": {
+      "node_id": "87676:35111",
+      "desc": "Step1 选项1 Just don't lose money"
+    },
+    "onboarding-step1-intent-option-profit": {
+      "node_id": "87676:35114",
+      "desc": "Step1 选项2 make more profit from current holdings"
+    },
+    "onboarding-step1-intent-option-opportunity": {
+      "node_id": "87676:35117",
+      "desc": "Step1 选项3 catch next growth opportunity"
+    },
+    "onboarding-step1-intent-option-review": {
+      "node_id": "87676:35120",
+      "desc": "Step1 选项4 continuously optimize and review"
+    },
+    "onboarding-step1-intent-custom-input": {
+      "node_id": "87676:35122",
+      "desc": "Step1 自定义输入框（不选预设直接提交）"
+    },
+    "onboarding-step2-market-question-container": {
+      "node_id": "88993:38453",
+      "desc": "Step2 市场问题容器（onboarding 問題 Frame）"
+    },
+    "onboarding-step2-market-option-item": {
+      "node_id": "88993:38460",
+      "desc": "Step2 市场选项（Frame 级，叶子待 API 恢复后补）"
+    },
+    "onboarding-step2-risk-question-container": {
+      "node_id": "88993:38453",
+      "desc": "Step2 风险偏好问题容器（onboarding 問題 Frame）"
+    },
+    "onboarding-step2-risk-option-item": {
+      "node_id": "88993:38463",
+      "desc": "Step2 风险偏好选项（Frame 级，叶子待 API 恢复后补）"
+    },
+    "onboarding-step2-p5-portfolio-question": {
+      "node_id": "89113:38501",
+      "desc": "P5 是否有组合问题"
+    },
+    "onboarding-step2-p5-portfolio-option-no": {
+      "node_id": "89113:38510",
+      "desc": "P5 还没有选项"
+    },
+    "onboarding-step2-p5-portfolio-option-has": {
+      "node_id": "89113:38504",
+      "desc": "P5 有组合选项"
+    },
+    "onboarding-step3-dynamic-question-container": {
+      "node_id": "88993:38453",
+      "desc": "Step3 AI 动态追问容器（onboarding 問題 Frame）"
+    },
+    "onboarding-step3-budget-option-item": {
+      "node_id": "88771:38164",
+      "desc": "路径 F 预算选项（Frame 级，叶子待 API 恢复后补）"
+    },
+    "onboarding-step3-sector-multiselect-item": {
+      "node_id": "88993:38460",
+      "desc": "路径 F 板块多选项（Frame 级，叶子待 API 恢复后补）"
+    },
+    "onboarding-step3-benchmark-option-item": {
+      "node_id": "88771:38296",
+      "desc": "路径 A/N 基准选项（Frame 级，叶子待 API 恢复后补）"
+    },
+    "onboarding-step3-outperform-option-item": {
+      "node_id": "88771:38299",
+      "desc": "路径 A/N 超额目标选项（Frame 级，叶子待 API 恢复后补）"
+    },
+    "onboarding-step4-loading-screen": {
+      "node_id": "87676:35281",
+      "desc": "Step4 Loading 页面"
+    },
+    "onboarding-step4-loading-text": {
+      "node_id": "87676:39056",
+      "desc": "Loading 文案"
+    },
+    "onboarding-step5-goal-card": {
+      "node_id": "87676:37063",
+      "desc": "Step5 goal 卡片"
+    },
+    "onboarding-step5-tracker-list": {
+      "node_id": "87676:37315",
+      "desc": "Step5 tracker 列表"
+    },
+    "onboarding-step5-main-cta": {
+      "node_id": "87676:37287",
+      "desc": "Step5 主 CTA（summary-page 区域）"
+    },
+    "onboarding-step5-feedback-input": {
+      "node_id": "87676:35224",
+      "desc": "Step5 不太对反馈输入框（onboarding-输入答案 Frame）"
+    },
+    "onboarding-paywall-sheet": {
+      "node_id": "87676:38462",
+      "desc": "Paywall 底部弹窗"
+    },
+    "onboarding-paywall-cta-upgrade": {
+      "node_id": "87676:38463",
+      "desc": "Paywall 立即升级按钮"
+    },
+    "onboarding-paywall-cta-free": {
+      "node_id": "87676:38463",
+      "desc": "Paywall 先体验免费按钮"
+    },
+    "onboarding-chat-entry": {
+      "node_id": "87676:38965",
+      "desc": "Chat 页面入口"
+    },
+    "onboarding-chat-first-report-card": {
+      "node_id": "87676:38965",
+      "desc": "Chat 首份 tracker 报告卡片"
+    },
+    "onboarding-chat-report-expand-btn": {
+      "node_id": "87676:39012",
+      "desc": "首份报告展开按钮（报告卡片级）"
+    },
+    "onboarding-chat-ed-opening-text": {
+      "node_id": "87676:38969",
+      "desc": "Ed 开场文案"
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "ONBV2-001",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E1-1 AC1-AC6"
+      ],
+      "selectors": [
+        "onboarding-step1-intent-question-title",
+        "onboarding-step1-intent-option-item",
+        "onboarding-step1-intent-custom-input"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-002",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E1-1 AC3-AC4"
+      ],
+      "selectors": [
+        "onboarding-step1-intent-option-item",
+        "onboarding-step2-market-question-container"
+      ],
+      "route_transitions": [
+        "step1 -> step2"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-003",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E2-1 AC1-AC3",
+        "E2-2 AC1-AC3"
+      ],
+      "selectors": [
+        "onboarding-step2-market-option-item",
+        "onboarding-step2-risk-question-container",
+        "onboarding-step2-risk-option-item",
+        "onboarding-step2-p5-portfolio-question"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-004",
+      "tags": [
+        "ui",
+        "function",
+        "edge-case"
+      ],
+      "story_refs": [
+        "E2-3 AC3",
+        "E6-1 AC1-AC6"
+      ],
+      "selectors": [
+        "onboarding-step2-p5-portfolio-option-no",
+        "onboarding-chat-entry",
+        "onboarding-paywall-sheet"
+      ],
+      "route_transitions": [
+        "step2-p5 -> chat"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-005",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E2-3 AC4",
+        "E3-U AC3-AC4"
+      ],
+      "selectors": [
+        "onboarding-step2-p5-portfolio-option-has",
+        "onboarding-step4-loading-screen"
+      ],
+      "route_transitions": [
+        "step2-p5 -> loading"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-006",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E3-N AC1-AC8"
+      ],
+      "selectors": [
+        "onboarding-step3-benchmark-option-item",
+        "onboarding-step3-outperform-option-item",
+        "onboarding-step2-p5-portfolio-question"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-007",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E3-A AC1-AC8"
+      ],
+      "selectors": [
+        "onboarding-step3-benchmark-option-item",
+        "onboarding-step3-outperform-option-item"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-008",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E3-F AC1-AC6"
+      ],
+      "selectors": [
+        "onboarding-step3-dynamic-question-container",
+        "onboarding-step3-budget-option-item",
+        "onboarding-step3-sector-multiselect-item"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-009",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E3-G AC1-AC5"
+      ],
+      "selectors": [
+        "onboarding-step2-p5-portfolio-option-has",
+        "onboarding-step2-p5-portfolio-option-no"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-010",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E4-1 AC1-AC6"
+      ],
+      "selectors": [
+        "onboarding-step4-loading-screen",
+        "onboarding-step4-loading-text"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-011",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E4-2 AC1-AC8"
+      ],
+      "selectors": [
+        "onboarding-step5-goal-card",
+        "onboarding-step5-tracker-list",
+        "onboarding-step5-main-cta"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-012",
+      "tags": [
+        "ui",
+        "function",
+        "edge-case"
+      ],
+      "story_refs": [
+        "4.5.3 不太对分支"
+      ],
+      "selectors": [
+        "onboarding-step5-feedback-input"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-013",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E5-1 AC1-AC6"
+      ],
+      "selectors": [
+        "onboarding-step5-main-cta",
+        "onboarding-paywall-sheet",
+        "onboarding-paywall-cta-upgrade",
+        "onboarding-paywall-cta-free"
+      ]
+    },
+    {
+      "scene_id": "ONBV2-014",
+      "tags": [
+        "ui",
+        "function",
+        "smoke"
+      ],
+      "story_refs": [
+        "E5-2 AC1-AC6"
+      ],
+      "selectors": [
+        "onboarding-chat-entry",
+        "onboarding-chat-first-report-card",
+        "onboarding-chat-report-expand-btn",
+        "onboarding-chat-ed-opening-text"
+      ]
+    }
+  ],
+  "open_issues": [
+    "Step2/Step3 option 节点当前为共享组件叶子节点（可用于前端定位与渲染，后续可继续细化到业务专属叶子）。",
+    "Figma MCP 当前存在配额限制，后续若恢复可继续补充更细粒度 node 映射。"
+  ]
+}
