@@ -3,7 +3,25 @@
 # 输入: 01.Desk_TAB_需求质量检测报告.md + 02.Desk_TAB_UI元素清单.md
 # 未修改: tracker_tab_bdd_01.feature (基线保留)
 # Figma 区段: https://www.figma.com/design/5u9TvHh6FzxydDBW6ncDja?node-id=87763-40559
-# node_id 补全: desk_tab_figma_nodeid_supplement_2026_05_29.md (MCP 2026-05-29)
+# node_id 补全: desk_tab_figma_nodeid_supplement_2026_05_29.md
+# Figma 刷新: desk_tab_figma_refresh_2026_05_29.md (MCP+API 2026-05-29)
+#
+# --- 本期不做 (V2.7.1 / 這一期不做) ---
+# 依据: Figma 图层备注 data-annotations + 列表帧 87676:36618 设计确认 (2026-05-29)
+#
+# | 能力 | Figma node | 关联场景 | 本期实现要求 |
+# |------|------------|----------|----------------|
+# | Search Tracker 搜索栏 | 87676:36630 (父层 87676:36629) | DESK-075 | 生产环境隐藏, 不可交互 |
+# | Sort 按钮 | 87676:36631 (父层 87676:36629) | DESK-075 | 同上; 备注「這一期不做」|
+# | Sort by drawer 整页 | 87676:38043 (Backdrop 87676:38044) | DESK-076 | 不实现、不弹出 |
+#
+# 本期必测(负向): DESK-011 — 进入 /desk/list 不应出现 Search Tracker 与 Sort 控件
+# 下版预留(勿作 V2.7.1 smoke): DESK-075, DESK-076 (标签 @next-release)
+#
+# 设计稿有节点但区段无 Frame / 仅后端 — 非上表「本期不做」, 见各场景 note=TBD:
+# Sign-in wall, Push 教育/通知 UI, Summary/Catch-up 错误 Retry, Tab/App 角标,
+# Deleted archived 详情页, History drawer Ask Ed, 跨端已读同步(无独立 UI)
+#
 功能: V2.7.1_Desk_TAB_技能试跑_2026_05_29
   为了让用户能在 Desk 中快速了解任务动态并完成任务管理
   作为 Desk Tab 用户
@@ -19,8 +37,8 @@
   那么 顶部应显示 "What I've Watched for You"
   而且 Eyebrow 下应展示 Summary 多句话内容(LLM 流式)
   # 元素定位:
-  # - eyebrow title: node_id=87715:35623(desktop)/87676:36481(mobile), data-testid=desk-main-eyebrow-title-view
-  # - summary text: node_id=87676:36482(mobile), data-testid=desk-main-summary-stream-view
+  # - eyebrow title: node_id=87715:35623(desktop "What Ed Watched for You")/87676:36481(mobile "What I've Watched for You"), data-testid=desk-main-eyebrow-title-view
+  # - summary text: node_id=87715:35624(desktop)/87676:36482(mobile), data-testid=desk-main-summary-stream-view
   # PRD 来源: E1-1 AC1, AC2
 
 @ui @function @smoke
@@ -37,7 +55,7 @@
   那么 应跳转到 "/desk/list"
   # 元素定位:
   # - found title: node_id=87715:35629(desktop)/87676:36487(mobile), data-testid=desk-main-found-title-view
-  # - found item sample: node_id=87676:36489, data-testid=desk-main-found-item-open-click
+  # - found item sample: node_id=87676:36489(mobile)/87715:35631(desktop), data-testid=desk-main-found-item-open-click
   # - quiet copy: node_id=87676:36528, data-testid=desk-main-quiet-copy-view
   # - quiet view all: node_id=87715:35671(desktop)/87676:36529(mobile), data-testid=desk-main-quiet-view-all-click
   # PRD 来源: E1-2 AC1-AC6, E1-3 AC1-AC3
@@ -90,7 +108,7 @@
   当 用户完成登录
   那么 应回到 "/desk"
   # 元素定位:
-  # - sign-in wall: node_id=TBD, data-testid=desk-empty-sign-in-wall-view, note=87763:40559 区段内无 Sign-in Frame, 待 UI 补稿
+  # - sign-in wall: node_id=TBD, data-testid=desk-empty-sign-in-wall-view, note=Figma 刷新 2026-05-29 区段 87763:40559 仍无 Sign-in Frame
   # PRD 来源: E1-4 AC1
 
 @ui @function @edge-case
@@ -112,9 +130,11 @@
 场景: DESK-008 - No Signal 入口 See what's moving 跳转 Invest
   假如 用户处于 No Signal 空态
   当 用户点击 "See what's moving"
-  那么 应跳转到 Invest Tab
+  那么 副文案应显示 "Catch up on the latest moves in Invest."
+  而且 应跳转到 Invest Tab
   # 元素定位:
   # - card: node_id=87959:37817, title=87959:37821, subtitle=87959:37823, data-testid=desk-empty-see-moving-click
+  # 文案说明: Figma 2026-05-29 刷新副文案; PRD 可能仍为旧版引导语
   # PRD 来源: E1-5 AC3
 
 @ui @function @edge-case
@@ -144,14 +164,17 @@
   而且 列表排序应为 Active 在前、Paused 在后
   而且 Active chip 应为绿色 "Active"
   而且 Paused 行应显示红色 "Paused · Total N signals · 时间"
-  而且 每行应含任务名称与最新 Signal 标题摘录副文案
-  而且 不展示 Search bar 与 Sort(本期不 ship)
+  而且 每行应含任务名称与最新 Signal 标题摘录副文案(样例 "[latest notification title]Bitcoin's technical setup")
+  而且 不应展示 Search Tracker 搜索栏与 Sort 按钮(本期不做, Figma 87676:36629 备注「這一期不做」)
   # 元素定位:
   # - page root: node_id=87676:36618, data-testid=desk-list-page-view
   # - title: node_id=87676:36625, data-testid=desk-list-title-view
   # - back: node_id=87676:36623, data-testid=desk-list-back-click
+  # - search sort bar(本期不做, 勿实现): node_id=87676:36629, search=87676:36630, sort=87676:36631
+  # - 下版见 DESK-075/076 @next-release
   # - active chip sample: node_id=88035:37670, data-testid=desk-list-active-chip-view
   # - paused row sample: node_id=87676:36687, data-testid=desk-list-paused-chip-view
+  # - list item subtitle sample: node_id=88198:37128, title row=87957:37961
   # 文案说明: 列表标题 Figma 为 "All Notes"; PRD E2 目标为 "My Trackers"
   # PRD 来源: E2-1 AC2-AC7, E2-2 AC1-AC4
 
@@ -162,7 +185,7 @@
   那么 应跳转到 "/desk/:id"
   而且 顶部应显示任务名称与 "Active · Total N signals · 相对时间" 或 Paused 等价文案
   # 元素定位:
-  # - list item: node_id=87676:36633, data-testid=desk-list-item-open-click
+  # - list item: node_id=87676:36633, subtitle=88198:37128, data-testid=desk-list-item-open-click
   # - detail title: node_id=87676:36706(mobile)/87765:40788(desktop), data-testid=desk-detail-title-view
   # - status line: node_id=87676:36708, data-testid=desk-detail-status-line-view
   # PRD 来源: E2-1 AC8, E3-1 AC1
@@ -206,7 +229,8 @@
   # - drawer root: node_id=87676:37793(mobile)/88328:6237(desktop), data-testid=desk-detail-history-drawer-view
   # - drawer close: node_id=88149:5880(mobile)/88328:6254(desktop), data-testid=desk-detail-history-drawer-close-click
   # - drawer title sample: node_id=87676:37805(mobile)/88328:6272(desktop)
-  # - drawer ask ed: node_id=TBD, data-testid=desk-detail-history-drawer-ask-ed-click, note=History drawer 稿内无 Ask Ed 层, note=History drawer 稿内无 Ask Ed 层, 实现按 E3-3 补 testid
+  # - drawer body sample: node_id=88328:6273(desktop)
+  # - drawer ask ed: node_id=TBD, data-testid=desk-detail-history-drawer-ask-ed-click, note=Figma 88328:6237 仍无 Ask Ed 按钮层, 实现按 E3-3 补 testid
   # PRD 来源: E3-3 AC1-AC2
 
 @ui @function @smoke
@@ -219,7 +243,7 @@
   那么 应关闭 drawer 并停留 "/desk/:id"
   # 元素定位:
   # - manage trigger: node_id=88125:5398/87676:36697, data-testid=desk-detail-manage-open-click
-  # - drawer root active: node_id=88109:39015, paused: node_id=87676:38021, data-testid=desk-manage-drawer-view
+  # - drawer root active: node_id=88109:39015(mobile), paused: node_id=87676:38021, desktop sheet: node_id=88328:5666, data-testid=desk-manage-drawer-view
   # - task desc: node_id=88109:39030, data-testid=desk-manage-task-desc-view
   # - close: node_id=88109:39024, data-testid=desk-manage-drawer-close-click
   # 文案说明: Figma 为 "Manage Note"; PRD E4 写 "Manage Trackers"
@@ -256,7 +280,9 @@
   那么 任务应进入 Deleted(archived) 且不可恢复
   # 元素定位:
   # - delete trigger: node_id=88109:39044/88125:5348, data-testid=desk-manage-delete-click
-  # - dialog: node_id=87676:38564, title=I87676:38564;41:6506, body=I87676:38564;41:6507
+  # - dialog: node_id=87676:38564, data-testid=desk-delete-confirm-dialog-view
+  # - title: node_id=I87676:38564;41:6506, data-testid=desk-delete-confirm-title-view
+  # - body: node_id=I87676:38564;41:6507
   # - cancel: node_id=I87676:38564;125:7269, data-testid=desk-delete-confirm-cancel-click
   # - confirm: node_id=I87676:38564;125:7278, data-testid=desk-delete-confirm-confirm-click
   # 文案说明: PRD E4-3 目标 "Confirm to delete this tracker?" — 以实现稿为准
@@ -444,7 +470,7 @@
   而且 主屏任务卡仍应出现在 What Ed Found 列表中
   而且 Tab 入口红点或任务未读派生态不应仅因主屏曝光而清除
   # 元素定位:
-  # - found item sample: node_id=87676:36489, data-testid=desk-main-found-item-open-click
+  # - found item sample: node_id=87676:36489(mobile)/87715:35631(desktop), data-testid=desk-main-found-item-open-click
   # PRD 来源: E7-1 AC2
 
 @ui @function @smoke
@@ -852,5 +878,58 @@
   那么 应显示 archived 只读详情而非 404
   而且 行为应与 DESK-021 一致
   # 元素定位:
-  # - archived page: node_id=TBD, data-testid=desk-detail-archived-view
+  # - archived page: node_id=TBD, data-testid=desk-detail-archived-view, note=Figma 刷新后仍无 Deleted/archived 画板; 仅有暂停态标注 Frame 87676:38544
   # PRD 来源: E3-4 AC5, E4-3 AC4-AC7
+
+# 本期不做: Figma 87676:36629 备注「這一期不做」— 仅下版启用, V2.7.1 不测正向
+@ui @function @edge-case @next-release
+场景: DESK-075 - 任务列表 Search Tracker 与 Sort 入口(Figma 2026-05-29)
+  假如 下版已 ship 列表搜索排序能力
+  而且 用户位于 "/desk/list"
+  当 用户查看列表顶部
+  那么 应显示 Search Tracker 搜索栏
+  而且 应显示 Sort 按钮
+  当 用户在搜索栏输入任务关键词
+  那么 列表应仅展示名称匹配的任务卡
+  # 元素定位:
+  # - search sort bar: node_id=87676:36629
+  # - search input: node_id=87676:36630, data-testid=desk-list-search-input-view
+  # - sort open: node_id=87676:36631, data-testid=desk-list-sort-open-click
+  # Figma 刷新: desk_tab_figma_refresh_2026_05_29.md
+  # 本期不做: 见文件头「本期不做」表
+  # PRD 来源: E2-1(设计扩展)
+
+# 本期不做: Figma 87676:38044 Backdrop 备注「這一期不做」— 仅下版启用
+@ui @function @edge-case @next-release
+场景: DESK-076 - Sort by drawer 选项与 Confirm
+  假如 用户位于 "/desk/list" 且下版 Search/Sort 已 ship
+  当 用户点击 Sort 按钮
+  那么 应打开 Sort by drawer 标题 "Sort by"
+  而且 副标题应显示 "Choose how to order your trackers"
+  而且 应展示选项 "Credit"、"Newest"、"Number of trackers"、"Goal expiry time"、"Goal created time"
+  而且 默认应勾选 "Newest"
+  当 用户选择 "Credit" 并点击 "Confirm"
+  那么 drawer 应关闭
+  而且 列表应按 Higher impact first 规则重排
+  # 元素定位:
+  # - sort drawer: node_id=87676:38043, data-testid=desk-list-sort-drawer-view
+  # - sort title: node_id=87676:38050, subtitle=87676:38051
+  # - option credit: node_id=87676:38056, newest=87676:38061, confirm btn=87676:38082
+  # - sort confirm: node_id=87676:38082, data-testid=desk-list-sort-confirm-click
+  # - sort option credit click: node_id=87676:38056, data-testid=desk-list-sort-option-credit-click
+  # Figma 刷新: desk_tab_figma_refresh_2026_05_29.md
+  # 本期不做: 见文件头「本期不做」表
+  # PRD 来源: E2-1(设计扩展)
+
+@ui @function @edge-case
+场景: DESK-077 - Desk 主屏 Summary 加载骨架屏
+  假如 Summary 接口尚未返回
+  当 用户进入 "/desk"
+  那么 应展示骨架屏占位而非空白(Eyebrow 与 Summary 区 shimmer)
+  当 Summary 流式首包到达
+  那么 骨架屏应切换为真实 Eyebrow 与 Summary 文案
+  # 元素定位:
+  # - skeleton root: node_id=88929:37949, data-testid=desk-main-skeleton-view
+  # - eyebrow shimmer: node_id=88929:44486, summary shimmer=88929:44492
+  # Figma 刷新: 骨架屏 Frame 88929:37949
+  # PRD 来源: E1-1 AC2(加载体验)

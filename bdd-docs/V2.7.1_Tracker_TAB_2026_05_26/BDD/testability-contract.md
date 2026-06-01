@@ -1,6 +1,6 @@
 # 可测性契约 — V2.7.1 Desk TAB
 
-> 自 [`desk_tab_bdd_skill_run_2026_05_29.feature`](desk_tab_bdd_skill_run_2026_05_29.feature) 导出，**73** 个 `data-testid`（去重）。  
+> 自 [`desk_tab_bdd_skill_run_2026_05_29.feature`](desk_tab_bdd_skill_run_2026_05_29.feature) 导出；核心 **73** 个 + Figma 刷新新增 **7** 个（DESK-075~077 / Delete 弹窗，待 FE 实现）。  
 > **路由**：元素挂载所在页/层。`overlay://*` 为叠层；`popup://` / `tab://` / `deeplink://` / `global://` 为跨页能力。  
 > **动作**：`查看` / `点击` / `打开`；点击/打开项在括号内注明目标路由。
 
@@ -18,6 +18,14 @@
 | `desk-cross-channel-read-sync-view` | `global://read-sync` | 查看 |
 | `desk-delete-confirm-cancel-click` | `overlay://delete-dialog` | 点击（→ `overlay://manage-drawer`） |
 | `desk-delete-confirm-confirm-click` | `overlay://delete-dialog` | 点击（→ `/desk/:id`） |
+| `desk-delete-confirm-dialog-view` | `overlay://delete-dialog` | 查看 |
+| `desk-delete-confirm-title-view` | `overlay://delete-dialog` | 查看 |
+| `desk-list-search-input-view` | `/desk/list` | 查看 |
+| `desk-list-sort-confirm-click` | `overlay://list-sort-drawer` | 点击（→ `/desk/list`） |
+| `desk-list-sort-drawer-view` | `overlay://list-sort-drawer` | 打开 |
+| `desk-list-sort-open-click` | `/desk/list` | 点击（→ `overlay://list-sort-drawer`） |
+| `desk-list-sort-option-credit-click` | `overlay://list-sort-drawer` | 点击（停留 drawer） |
+| `desk-main-skeleton-view` | `/desk` | 查看 |
 | `desk-detail-archived-view` | `/desk/:id` | 查看 |
 | `desk-detail-back-click` | `/desk/:id` | 点击（→ `/desk` 或 `/desk/list`） |
 | `desk-detail-history-drawer-ask-ed-click` | `overlay://history-drawer` | 点击（→ `popup://chat-with-ed`） |

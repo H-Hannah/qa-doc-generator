@@ -29,11 +29,15 @@
 | History drawer 标题样例 | `87676:37805` / `88328:6272` | Bitcoin's technical setup strengthens |
 | Restart 按钮文案节点 | `88125:5347` | Restart this desk |
 
+## Figma 区段刷新 (2026-05-29)
+
+详见 **`desk_tab_figma_refresh_2026_05_29.md`**：列表 Search/Sort、`87676:38043` Sort drawer、No Signal 副文案、骨架屏 `88929:37949`、Delete 弹窗 `87676:38564`。
+
 ## 仍为 TBD（设计稿区段内未找到）
 
 | 用途 | 原因 |
 |------|------|
-| Sign-in wall (E1-4 AC1) | `87763:40559` 元数据无 Sign-in 相关 Frame |
+| Sign-in wall (E1-4 AC1) | `87763:40559` 刷新后仍无 Sign-in Frame |
 | Deleted archived 详情页 | 无 archived/stopped 占位画板 |
 | Push 前置教育 / 系统通知样式 | PRD 标注 UI 待补 |
 | Summary 5xx / Retry | 无错误态 Frame |
