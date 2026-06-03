@@ -1,0 +1,342 @@
+{
+  "meta": {
+    "environment": "beta",
+    "purpose": "向 beta MQ 注入 ProactiveEvent（非 Tracker 创建）",
+    "owner_id": "2025052603243608703005",
+    "topic_config_key": "ons-proactive-event-topic",
+    "topic_physical_name": "向研发确认 beta Nacos 中的物理 Topic 名",
+    "contract_ref": "requirements/v2.7.1/tracker/event-divergence.md §4.1",
+    "readme": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-event-inject.md",
+    "tracker_pack_ref": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-inject-pack.json",
+    "before_send": [
+      "将每条 payload 中的 {TS} 替换为不同的毫秒时间戳",
+      "控制台发送内容为 payload 对象本身（单条 JSON），不是整个本文件",
+      "确保对应 Tracker 已 ACTIVE 且 dimensions 与 payload 一致"
+    ]
+  },
+  "messages": [
+    {
+      "id": "01_price_breakout",
+      "event_type": "price_breakout",
+      "bind": "ticker: NVDA",
+      "payload": {
+        "event_id": "evt:qa:beta:price_breakout:NVDA:{TS}001",
+        "source_system": "opendata",
+        "event_category": "price_milestone",
+        "event_type": "price_breakout",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["NVDA"] },
+        "business": { "type": "STOCK", "id": "NVDA" },
+        "dimensions": {
+          "ticker": ["NVDA"],
+          "market": ["US"],
+          "asset_type": ["stock"],
+          "sector": ["Technology"]
+        },
+        "metrics": {
+          "price": 224.36,
+          "level_price": 220.0,
+          "level_source": "fibonacci",
+          "level_id": "fib_618"
+        }
+      }
+    },
+    {
+      "id": "02_price_volume_resonance",
+      "event_type": "price_volume_resonance",
+      "bind": "ticker: BTC",
+      "payload": {
+        "event_id": "evt:qa:beta:price_volume_resonance:BTC:{TS}002",
+        "source_system": "opendata",
+        "event_category": "price_volume_combo",
+        "event_type": "price_volume_resonance",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["BTC"] },
+        "business": { "type": "STOCK", "id": "BTC" },
+        "dimensions": {
+          "ticker": ["BTC"],
+          "market": ["GLOBAL"],
+          "asset_type": ["crypto"]
+        },
+        "metrics": {
+          "change_pct": 5.8,
+          "volume_ratio": 3.2,
+          "window_seconds": 14400,
+          "price": 68500.0
+        }
+      }
+    },
+    {
+      "id": "03_ta_macd_cross",
+      "event_type": "ta_macd_cross",
+      "bind": "ticker: 0700.HK",
+      "payload": {
+        "event_id": "evt:qa:beta:ta_macd_cross:0700.HK:{TS}003",
+        "source_system": "opendata",
+        "event_category": "ta_signal",
+        "event_type": "ta_macd_cross",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["0700.HK"] },
+        "business": { "type": "STOCK", "id": "0700.HK" },
+        "dimensions": {
+          "ticker": ["0700.HK"],
+          "market": ["HK"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "macd_dif": 1.25,
+          "macd_dea": 1.1,
+          "macd_hist": 0.15,
+          "cross_direction": "golden_cross",
+          "price": 380.0
+        }
+      }
+    },
+    {
+      "id": "04_theme_change",
+      "event_type": "theme_change",
+      "bind": "theme: AI",
+      "payload": {
+        "event_id": "evt:qa:beta:theme_change:AI:{TS}004",
+        "source_system": "opendata",
+        "event_category": "theme",
+        "event_type": "theme_change",
+        "timestamp": "{TS}",
+        "source": { "theme": ["AI"] },
+        "business": { "type": "THEME", "id": "AI" },
+        "dimensions": {
+          "theme": ["AI"],
+          "market": ["US"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "theme_change_pct": 3.45,
+          "constituent_count": 42
+        }
+      }
+    },
+    {
+      "id": "05_sector_rotation",
+      "event_type": "sector_rotation",
+      "bind": "theme: Semiconductor",
+      "payload": {
+        "event_id": "evt:qa:beta:sector_rotation:Semiconductor:{TS}005",
+        "source_system": "opendata",
+        "event_category": "theme",
+        "event_type": "sector_rotation",
+        "timestamp": "{TS}",
+        "source": { "theme": ["Semiconductor"] },
+        "business": { "type": "THEME", "id": "Semiconductor" },
+        "dimensions": {
+          "theme": ["Semiconductor"],
+          "market": ["US"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "rotation_score": 0.82,
+          "inflow_theme": "Semiconductor",
+          "outflow_theme": "Consumer",
+          "volume_change_pct": 28.5
+        }
+      }
+    },
+    {
+      "id": "06_sentiment_shift",
+      "event_type": "sentiment_shift",
+      "bind": "ticker: 9988.HK",
+      "payload": {
+        "event_id": "evt:qa:beta:sentiment_shift:9988.HK:{TS}006",
+        "source_system": "mixture",
+        "event_category": "news",
+        "event_type": "sentiment_shift",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["9988.HK"] },
+        "business": { "type": "NEWS", "id": "news_qa_sentiment_9988" },
+        "dimensions": {
+          "ticker": ["9988.HK"],
+          "market": ["HK"],
+          "asset_type": ["stock"],
+          "topic": ["news"]
+        },
+        "metrics": {
+          "sentiment_from": "neutral",
+          "sentiment_to": "negative",
+          "confidence": 0.91
+        }
+      }
+    },
+    {
+      "id": "07_topic_emergence",
+      "event_type": "topic_emergence",
+      "bind": "topic: ai_chip + ticker: NVDA",
+      "payload": {
+        "event_id": "evt:qa:beta:topic_emergence:NVDA:{TS}007",
+        "source_system": "mixture",
+        "event_category": "news",
+        "event_type": "topic_emergence",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["NVDA"], "topic": ["ai_chip"] },
+        "business": { "type": "NEWS", "id": "news_qa_topic_ai_chip" },
+        "dimensions": {
+          "ticker": ["NVDA"],
+          "topic": ["ai_chip"],
+          "market": ["US"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "emergence_score": 0.88,
+          "mention_count_24h": 156
+        }
+      }
+    },
+    {
+      "id": "08_earnings_preview",
+      "event_type": "earnings_preview",
+      "bind": "ticker: TSLA",
+      "payload": {
+        "event_id": "evt:qa:beta:earnings_preview:TSLA:{TS}008",
+        "source_system": "mixture",
+        "event_category": "earnings",
+        "event_type": "earnings_preview",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["TSLA"] },
+        "business": { "type": "STOCK", "id": "TSLA" },
+        "dimensions": {
+          "ticker": ["TSLA"],
+          "market": ["US"],
+          "asset_type": ["stock"],
+          "topic": ["earnings"]
+        },
+        "metrics": {
+          "report_date": "20260605",
+          "days_until_report": 2,
+          "eps_estimate": 0.85
+        }
+      }
+    },
+    {
+      "id": "09_earnings_call_ready",
+      "event_type": "earnings_call_ready",
+      "bind": "ticker: NVDA",
+      "payload": {
+        "event_id": "evt:qa:beta:earnings_call_ready:NVDA:{TS}009",
+        "source_system": "mixture",
+        "event_category": "earnings",
+        "event_type": "earnings_call_ready",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["NVDA"] },
+        "business": { "type": "STOCK", "id": "NVDA" },
+        "dimensions": {
+          "ticker": ["NVDA"],
+          "market": ["US"],
+          "asset_type": ["stock"],
+          "topic": ["earnings"]
+        },
+        "metrics": {
+          "fiscal_quarter": "Q1 FY2027",
+          "transcript_ready": true
+        }
+      }
+    },
+    {
+      "id": "10_13f_new_position",
+      "event_type": "13f_new_position",
+      "bind": "ticker: AAPL + guru: berkshire_hathaway",
+      "payload": {
+        "event_id": "evt:qa:beta:13f_new_position:AAPL:{TS}010",
+        "source_system": "mixture",
+        "event_category": "institutional",
+        "event_type": "13f_new_position",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["AAPL"], "guru": ["berkshire_hathaway"] },
+        "business": { "type": "COVERAGE", "id": "13f_qa_berkshire" },
+        "dimensions": {
+          "ticker": ["AAPL"],
+          "guru": ["berkshire_hathaway"],
+          "market": ["US"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "shares_new": 1000000,
+          "position_value_usd": 210000000,
+          "filing_period": "2026Q1"
+        }
+      }
+    },
+    {
+      "id": "11_13f_decrease",
+      "event_type": "13f_decrease",
+      "bind": "ticker: MSFT + guru: bridgewater_associates",
+      "payload": {
+        "event_id": "evt:qa:beta:13f_decrease:MSFT:{TS}011",
+        "source_system": "mixture",
+        "event_category": "institutional",
+        "event_type": "13f_decrease",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["MSFT"], "guru": ["bridgewater_associates"] },
+        "business": { "type": "COVERAGE", "id": "13f_qa_bridgewater" },
+        "dimensions": {
+          "ticker": ["MSFT"],
+          "guru": ["bridgewater_associates"],
+          "market": ["US"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "position_change_pct": -15.5,
+          "shares_delta": -500000,
+          "filing_period": "2026Q1"
+        }
+      }
+    },
+    {
+      "id": "12_13f_exit",
+      "event_type": "13f_exit",
+      "bind": "ticker: GOOGL + guru: tiger_global",
+      "payload": {
+        "event_id": "evt:qa:beta:13f_exit:GOOGL:{TS}012",
+        "source_system": "mixture",
+        "event_category": "institutional",
+        "event_type": "13f_exit",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["GOOGL"], "guru": ["tiger_global"] },
+        "business": { "type": "COVERAGE", "id": "13f_qa_tiger" },
+        "dimensions": {
+          "ticker": ["GOOGL"],
+          "guru": ["tiger_global"],
+          "market": ["US"],
+          "asset_type": ["stock"]
+        },
+        "metrics": {
+          "shares_before": 800000,
+          "shares_after": 0,
+          "filing_period": "2026Q1"
+        }
+      }
+    },
+    {
+      "id": "13_institutional_concentration",
+      "event_type": "institutional_concentration",
+      "bind": "ticker: ETH",
+      "payload": {
+        "event_id": "evt:qa:beta:institutional_concentration:ETH:{TS}013",
+        "source_system": "mixture",
+        "event_category": "institutional",
+        "event_type": "institutional_concentration",
+        "timestamp": "{TS}",
+        "source": { "ticker": ["ETH"] },
+        "business": { "type": "STOCK", "id": "ETH" },
+        "dimensions": {
+          "ticker": ["ETH"],
+          "market": ["GLOBAL"],
+          "asset_type": ["crypto"]
+        },
+        "metrics": {
+          "institution_count": 12,
+          "net_position_change_pct": 8.3,
+          "concentration_score": 0.76,
+          "filing_period": "2026Q1"
+        }
+      }
+    }
+  ]
+}
