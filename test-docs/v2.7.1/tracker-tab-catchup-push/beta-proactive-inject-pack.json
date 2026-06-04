@@ -3,14 +3,29 @@
     "environment": "beta",
     "owner_id": "2025052603243608703005",
     "api_base": "https://api.beta.ospprotocol.xyz",
-    "api_path": "/v2/notify/trackers",
-    "purpose": "仅用于批量创建 Tracker（POST /v2/notify/trackers）",
+    "api_path": "/v2/tracker/trackers",
+    "os_app_id": "100",
+    "os_chain_id": "84532",
+    "origin": "https://edgen.beta.edgen.tech",
+    "os_device_id": "31290347567620710",
+    "os_device_type": "PC",
+    "required_headers": [
+      "authorization",
+      "os-app-id",
+      "os-chain-id",
+      "os-device-id",
+      "os-device-type",
+      "origin",
+      "referer"
+    ],
+    "purpose": "仅用于批量创建 Tracker（POST /v2/tracker/trackers）",
     "mq_inject_ref": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-event-inject.json",
-    "mq_inject_readme": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-event-inject.md",
     "usage": [
-      "1. export BETA_TOKEN='<登录 token>'",
-      "2. python3 scripts/create_beta_qa_trackers.py",
-      "3. MQ 投递见 beta-proactive-event-inject.md / beta-proactive-event-inject.json"
+      "1. 在 https://edgen.beta.edgen.tech 登录后，DevTools 复制 authorization 头（小写）",
+      "2. export BETA_TOKEN='eyJ...'  # 可带 Bearer 前缀",
+      "3. export BETA_CHAIN_ID=84532  # 默认已写入 pack",
+      "4. python3 scripts/create_beta_qa_trackers.py",
+      "5. MQ 投递：复制 beta-proactive-event-inject.json 中单条 payload，替换 {TS} 后发送"
     ]
   },
   "trackers": [

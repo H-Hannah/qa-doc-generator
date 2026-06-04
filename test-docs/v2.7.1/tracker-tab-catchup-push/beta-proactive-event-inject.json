@@ -6,7 +6,7 @@
     "topic_config_key": "ons-proactive-event-topic",
     "topic_physical_name": "向研发确认 beta Nacos 中的物理 Topic 名",
     "contract_ref": "requirements/v2.7.1/tracker/event-divergence.md §4.1",
-    "readme": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-event-inject.md",
+    "tracker_pack_ref_note": "先创建 Tracker，再投递本文件 messages[].payload",
     "tracker_pack_ref": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-inject-pack.json",
     "before_send": [
       "将每条 payload 中的 {TS} 替换为不同的毫秒时间戳",

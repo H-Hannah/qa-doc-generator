@@ -27,17 +27,38 @@ def load_pack() -> dict:
         return json.load(f)
 
 
-def post_tracker(url: str, token: str, body: dict) -> dict:
+def normalize_token(raw: str) -> str:
+    """Match browser curl: authorization: Bearer <jwt>."""
+    raw = raw.strip()
+    if raw.lower().startswith("bearer "):
+        return raw
+    return f"Bearer {raw}"
+
+
+def build_headers(
+    token: str,
+    app_id: str,
+    chain_id: str,
+    origin: str,
+    device_id: str,
+    device_type: str,
+) -> dict[str, str]:
+    return {
+        "accept": "*/*",
+        "Content-Type": "application/json",
+        "authorization": normalize_token(token),
+        "os-app-id": app_id,
+        "os-chain-id": chain_id,
+        "os-device-id": device_id,
+        "os-device-type": device_type,
+        "origin": origin,
+        "referer": f"{origin.rstrip('/')}/",
+    }
+
+
+def post_tracker(url: str, headers: dict[str, str], body: dict) -> dict:
     data = json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=data,
-        method="POST",
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-    )
+    req = urllib.request.Request(url, data=data, method="POST", headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -45,14 +66,22 @@ def post_tracker(url: str, token: str, body: dict) -> dict:
 def main() -> int:
     token = os.environ.get("BETA_TOKEN", "").strip()
     if not token:
-        print("ERROR: 请设置环境变量 BETA_TOKEN（beta 登录 token）", file=sys.stderr)
-        print("  export BETA_TOKEN='your-token-here'", file=sys.stderr)
+        print("ERROR: 请设置环境变量 BETA_TOKEN", file=sys.stderr)
+        print("  export BETA_TOKEN='eyJ...'", file=sys.stderr)
         return 1
 
     pack = load_pack()
     meta = pack["meta"]
     api_base = os.environ.get("BETA_API_BASE", meta["api_base"]).rstrip("/")
     url = f"{api_base}{meta['api_path']}"
+    headers = build_headers(
+        token=token,
+        app_id=os.environ.get("BETA_APP_ID", meta.get("os_app_id", "100")),
+        chain_id=os.environ.get("BETA_CHAIN_ID", meta.get("os_chain_id", "84532")),
+        origin=os.environ.get("BETA_ORIGIN", meta.get("origin", "https://edgen.beta.edgen.tech")),
+        device_id=os.environ.get("BETA_DEVICE_ID", meta.get("os_device_id", "31290347567620710")),
+        device_type=os.environ.get("BETA_DEVICE_TYPE", meta.get("os_device_type", "PC")),
+    )
 
     results = {
         "created_at_ms": int(time.time() * 1000),
@@ -74,7 +103,7 @@ def main() -> int:
             "status": "pending",
         }
         try:
-            resp = post_tracker(url, token, item["body"])
+            resp = post_tracker(url, headers, item["body"])
             entry["response"] = resp
             code = resp.get("code")
             data = resp.get("data") or {}
