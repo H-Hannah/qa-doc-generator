@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "environment": "beta",
+    "owner_id": "2025052603243608703005",
+    "api_base": "https://api.beta.ospprotocol.xyz",
+    "api_path": "/v2/tracker/trackers",
+    "os_app_id": "100",
+    "os_chain_id": "84532",
+    "origin": "https://edgen.beta.edgen.tech",
+    "os_device_id": "31290347567620710",
+    "os_device_type": "PC",
+    "required_headers": [
+      "authorization",
+      "os-app-id",
+      "os-chain-id",
+      "os-device-id",
+      "os-device-type",
+      "origin",
+      "referer"
+    ],
+    "purpose": "仅用于批量创建 Tracker（POST /v2/tracker/trackers）",
+    "mq_inject_ref": "test-docs/v2.7.1/tracker-tab-catchup-push/beta-proactive-event-inject.json",
+    "usage": [
+      "1. 在 https://edgen.beta.edgen.tech 登录后，DevTools 复制 authorization 头（小写）",
+      "2. export BETA_TOKEN='eyJ...'  # 可带 Bearer 前缀",
+      "3. export BETA_CHAIN_ID=84532  # 默认已写入 pack",
+      "4. python3 scripts/create_beta_qa_trackers.py",
+      "5. MQ 投递：复制 beta-proactive-event-inject.json 中单条 payload，替换 {TS} 后发送"
+    ]
+  },
+  "trackers": [
+    {
+      "id": "01_price_breakout",
+      "event_type": "price_breakout",
+      "market": "US",
+      "bind": "NVDA",
+      "body": {
+        "title": "QA-美股-NVDA关键价位突破",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：NVDA 关键价位突破 (price_breakout)",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["NVDA"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "02_price_volume_resonance",
+      "event_type": "price_volume_resonance",
+      "market": "crypto",
+      "bind": "BTC",
+      "body": {
+        "title": "QA-币圈-BTC价量共振",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：BTC 价量共振 (price_volume_resonance)",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["BTC"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "03_ta_macd_cross",
+      "event_type": "ta_macd_cross",
+      "market": "HK",
+      "bind": "0700.HK",
+      "body": {
+        "title": "QA-港股-腾讯MACD金叉",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：0700.HK MACD cross (ta_macd_cross)",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["0700.HK"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "04_theme_change",
+      "event_type": "theme_change",
+      "market": "US",
+      "bind": "theme:AI",
+      "body": {
+        "title": "QA-板块-AI主题日涨跌",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：AI theme_change",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "theme",
+            "match_op": "in",
+            "match_values": ["AI"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "05_sector_rotation",
+      "event_type": "sector_rotation",
+      "market": "US",
+      "bind": "theme:Semiconductor",
+      "body": {
+        "title": "QA-板块-半导体轮动",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：Semiconductor sector_rotation",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "theme",
+            "match_op": "in",
+            "match_values": ["Semiconductor"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "06_sentiment_shift",
+      "event_type": "sentiment_shift",
+      "market": "HK",
+      "bind": "9988.HK",
+      "body": {
+        "title": "QA-港股-阿里情绪转向",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：9988.HK sentiment_shift",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["9988.HK"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "07_topic_emergence",
+      "event_type": "topic_emergence",
+      "market": "US",
+      "bind": "topic:ai_chip + NVDA",
+      "body": {
+        "title": "QA-话题-AI芯片涌现",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：topic ai_chip + NVDA (topic_emergence)",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "topic",
+            "match_op": "in",
+            "match_values": ["ai_chip"]
+          },
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["NVDA"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "08_earnings_preview",
+      "event_type": "earnings_preview",
+      "market": "US",
+      "bind": "TSLA",
+      "body": {
+        "title": "QA-美股-TSLA财报预告",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：TSLA earnings_preview",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["TSLA"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "09_earnings_call_ready",
+      "event_type": "earnings_call_ready",
+      "market": "US",
+      "bind": "NVDA",
+      "body": {
+        "title": "QA-美股-NVDA电话会纪要",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：NVDA earnings_call_ready",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["NVDA"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "10_13f_new_position",
+      "event_type": "13f_new_position",
+      "market": "US",
+      "bind": "AAPL + berkshire_hathaway",
+      "body": {
+        "title": "QA-13F-巴菲特新建仓AAPL",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：13f_new_position AAPL berkshire_hathaway",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["AAPL"]
+          },
+          {
+            "condition_type": "tag_match",
+            "match_key": "guru",
+            "match_op": "in",
+            "match_values": ["berkshire_hathaway"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "11_13f_decrease",
+      "event_type": "13f_decrease",
+      "market": "US",
+      "bind": "MSFT + bridgewater_associates",
+      "body": {
+        "title": "QA-13F-桥水减仓MSFT",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：13f_decrease MSFT bridgewater_associates",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["MSFT"]
+          },
+          {
+            "condition_type": "tag_match",
+            "match_key": "guru",
+            "match_op": "in",
+            "match_values": ["bridgewater_associates"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "12_13f_exit",
+      "event_type": "13f_exit",
+      "market": "US",
+      "bind": "GOOGL + tiger_global",
+      "body": {
+        "title": "QA-13F-老虎清仓GOOGL",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：13f_exit GOOGL tiger_global",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["GOOGL"]
+          },
+          {
+            "condition_type": "tag_match",
+            "match_key": "guru",
+            "match_op": "in",
+            "match_values": ["tiger_global"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "13_institutional_concentration",
+      "event_type": "institutional_concentration",
+      "market": "crypto",
+      "bind": "ETH",
+      "body": {
+        "title": "QA-币圈-ETH机构集中度",
+        "owner_id": "2025052603243608703005",
+        "description": "beta QA：ETH institutional_concentration",
+        "condition_logic": "AND",
+        "created_by": "USER_CLICK",
+        "conditions": [
+          {
+            "condition_type": "tag_match",
+            "match_key": "ticker",
+            "match_op": "in",
+            "match_values": ["ETH"]
+          }
+        ]
+      }
+    }
+  ]
+}

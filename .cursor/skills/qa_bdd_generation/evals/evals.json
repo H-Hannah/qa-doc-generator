@@ -1,0 +1,106 @@
+{
+  "skill_name": "bdd-test-generator",
+  "skill_version_note": "对齐 SKILL.md 精简 3 步（Step1 需求质量检测报告、Step2 Figma 元素+data-testid、Step3 BDD）",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "完整流程 - PRD + Figma → 01/02/BDD",
+      "prompt": "请使用 bdd-test-generator 技能，对「个人奖励中心 Claim Center」生成完整测试交付物。\n\n- 工作目录：project/dipbit_test/trex/领奖中心/\n- PRD：project/dipbit_test/trex/领奖中心/prd.md\n- Figma：https://www.figma.com/design/cdLnaGaisTnutAaEikGCi8?node-id=32351-3332\n\n按 3 步执行：Step 1（需求质量检测报告）→ Step 2（Figma 元素清单+data-testid）→ Step 3（BDD）。每步完成后等待确认。",
+      "expected_output": "在领奖中心目录产出：01.{模块}_需求质量检测报告.md、02.{模块}_UI元素清单.md（含 node_id 与 data-testid 关联）、BDD/*.feature（场景末 `# 元素定位:` + `# PRD 来源`）。",
+      "files": [
+        "project/dipbit_test/trex/领奖中心/prd.md"
+      ],
+      "assertions": [
+        {
+          "name": "产出 Step1 报告",
+          "type": "presence",
+          "description": "存在 01.*_需求质量检测报告.md，含 Story/AC 完整性、可测性、风险与缺失项"
+        },
+        {
+          "name": "产出 Step2 清单",
+          "type": "presence",
+          "description": "存在 02.*_UI元素清单.md，关键元素有 node_id 与 data-testid"
+        },
+        {
+          "name": "BDD 三步链路",
+          "type": "presence",
+          "description": "BDD 明确基于 Step1 + Step2 生成，非 PRD 直出"
+        },
+        {
+          "name": "BDD 定位注释风格",
+          "type": "presence",
+          "description": "每个场景末包含 `# 元素定位:` 注释块与 `# PRD 来源`"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "Step 1 - 需求质量检测报告",
+      "prompt": "仅执行 Step 1：对 project/dipbit_test/trex/领奖中心/prd.md 做需求分析，输出需求质量检测报告（非完整规范分析长文）。",
+      "expected_output": "产出 01.个人奖励中心_需求质量检测报告.md，包含范围、Story/AC 完整性、可测性、歧义/缺失、风险等级、是否可进入 Step 2 结论。",
+      "files": [
+        "project/dipbit_test/trex/领奖中心/prd.md"
+      ],
+      "assertions": [
+        {
+          "name": "报告结构完整",
+          "type": "presence",
+          "description": "至少包含完整性检查、可测性检查、风险分级与结论"
+        },
+        {
+          "name": "不产出旧 01 长文",
+          "type": "presence",
+          "description": "不要求 01 PRD 规范分析全章节结构（零~十）"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "Step 2 - Figma 元素提取与 data-testid 关联",
+      "prompt": "执行 Step 2：基于 Step 1 报告与 Figma，提取 UI 元素清单并关联 data-testid。工作目录：project/dipbit_test/trex/领奖中心/。",
+      "expected_output": "02.个人奖励中心_UI元素清单.md：关键元素含文案(实际显示)、叶子 node_id、data-testid（kebab-case）。",
+      "files": [
+        "project/dipbit_test/trex/领奖中心/01.个人奖励中心_需求质量检测报告.md"
+      ],
+      "assertions": [
+        {
+          "name": "清单包含 node_id",
+          "type": "presence",
+          "description": "关键元素有可追溯 node_id，非仅容器根节点"
+        },
+        {
+          "name": "清单包含 data-testid",
+          "type": "format",
+          "description": "data-testid 命名符合 `页面-模块-元素-动作` 的 kebab-case 规则"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "Step 3 - BDD 场景生成（对齐 Step1+Step2）",
+      "prompt": "执行 Step 3：基于 Step 1 报告与 Step 2 元素清单生成 BDD。遵循 RULES/bdd/BDD_CREATE.md。",
+      "expected_output": "BDD/*.feature：场景业务可读，场景末 `# 元素定位:`（node_id + data-testid），并有 `# PRD 来源`。",
+      "files": [
+        "project/dipbit_test/trex/领奖中心/01.个人奖励中心_需求质量检测报告.md",
+        "project/dipbit_test/trex/领奖中心/02.个人奖励中心_UI元素清单.md"
+      ],
+      "assertions": [
+        {
+          "name": "标签与结构",
+          "type": "format",
+          "description": "场景使用 @ui @function（可附加风险标签），步骤使用 假如/当/那么"
+        },
+        {
+          "name": "元素定位注释",
+          "type": "presence",
+          "description": "每场景末有 `# 元素定位:`，至少含关键元素 node_id + data-testid"
+        },
+        {
+          "name": "PRD 来源注释",
+          "type": "presence",
+          "description": "每场景末有 `# PRD 来源` 注释"
+        }
+      ]
+    }
+  ]
+}

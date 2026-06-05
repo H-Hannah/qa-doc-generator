@@ -10,7 +10,7 @@
 - 通用规则 + 通用功能规则 + 领域规则三层自动触发
 - 需求追溯矩阵 + 覆盖率自动计算
 - 持久化记忆，越用越准
-- 质量自检门禁，生成前拦截问题
+- 质量自检门禁，生成前拦截问题；发布后 `qa-case-checker` 二次审计（G1–G10）
 
 ## 适用场景
 
@@ -282,14 +282,12 @@ python3 scripts/publish_test_artifacts.py \
 generate-test-cases/
 ├── .cursor/
 │   └── skills/
-│       └── qa-doc-generator/
+│       ├── qa-doc-generator/    ← 生成用例（Phase 1–3）
+│       │   ├── SKILL.md
+│       │   └── references/      ← analysis / rules / output / memory
+│       └── qa-case-checker/     ← 发布后质检（Phase 3.5，默认自动）
 │           ├── SKILL.md
-│           └── references/
-│               ├── DOCS-INDEX.md
-│               ├── analysis/
-│               ├── rules/
-│               ├── output/
-│               └── memory/
+│           └── references/      ← CHECK-WORKFLOW / REVIEW-OUTPUT
 ├── requirements/          ← 📝 将需求文档放在这里
 │   └── v1.0.0/
 │       └── login-feature/
@@ -322,6 +320,7 @@ generate-test-cases/
 说明：
 
 - `.cursor/skills/qa-doc-generator/references/` 是测试生成 skill 的权威规则目录，并已按 `analysis/`、`rules/`、`output/`、`memory/` 分层
+- 生成并发布用例后，默认执行 `qa-case-checker` 质检闭环，门禁标准见 `qa-doc-generator/references/output/CASE-QUALITY-GATE.md`；产物含 `*-质检报告.md/json`
 - 根目录 `references/` 只保留多个 skill 可能共用的项目级共享文档
 
 ---
@@ -358,11 +357,10 @@ generate-test-cases/
 └── ambiguity-decisions.json  # 歧义处理决策
 ```
 
-**记忆的作用**：
-- 自动复用上次的标签选择
-- 相同类型的歧义不再重复询问
-- 历史中的常见遗漏场景自动补入新一轮生成
-- 记录本次应用了哪些功能规则、领域规则与输出模式
+**记忆的作用**（P0 已由脚本接线）：
+- **发布即记账**：`publish_test_artifacts.py` 自动更新 `generation-history`
+- **生成前加载**：`memory_manager.py --action load-context`（见 `.cursor/skills/qa-doc-generator/references/memory/MEMORY-INTEGRATION.md`）
+- 自动复用标签偏好、歧义决策、历史遗漏场景（`common_gaps`）
 
 ### 新增领域规则
 

@@ -68,11 +68,24 @@
   - 优先级与回归分类
 - `output/TRACEABILITY.md`
   - 需求追溯矩阵与覆盖率计算
+- `output/CASE-QUALITY-GATE.md`
+  - 生成 Phase 2.8 / 质检 Phase 3.5 共用门禁 G1–G10
+
+---
+
+## 关联 Skill
+
+- `../qa-case-checker/SKILL.md`
+  - 发布后质检；闭环见 generator Phase 3.5
+- `../qa-case-checker/references/CHECK-WORKFLOW.md`
+- `../qa-case-checker/references/REVIEW-OUTPUT.md`
 
 ---
 
 ## memory
 
+- `memory/MEMORY-INTEGRATION.md`
+  - P0：`load-context`、`publish` 自动记账的必调时机
 - `memory/MEMORY-SCHEMA.md`
   - `.memory/` 数据结构与脚本示例
 - `memory/LEARNING-RULES.md`

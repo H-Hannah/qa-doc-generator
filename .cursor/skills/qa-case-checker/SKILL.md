@@ -1,59 +1,106 @@
 ---
 name: qa-case-checker
-description: 专业测试用例质量检测器。针对生成的测试用例进行深度自检，涵盖需求覆盖、交互细节、后端逻辑、异常场景及多端适配等维度，确保交付质量。
+description: 测试用例质量检测器。在 qa-doc-generator 发布用例后默认执行（Phase 3.5），也可独立触发「检测用例质量」「针对交互/后端补强」。与生成 Skill 共用 CASE-QUALITY-GATE 门禁标准。
 compatibility: Requires Python 3
 ---
 
 # 测试用例质量检测 (QA Case Checker)
 
-本 Skill 用于在测试用例生成后，进行系统性的质量审计与自检，确保用例能够覆盖真实业务场景并满足生产级交付标准。
+本 Skill 与 **`qa-doc-generator` 组成闭环**：生成 → 发布三件套 → **本 Skill 质检** → 修正复验 → 记忆沉淀。
 
-## 1. 检测维度与标准
+## 与生成 Skill 的关系
 
-生成的测试用例必须通过以下 5 大维度的严格检查：
+| 角色 | Skill | 阶段 |
+|------|-------|------|
+| 生成 | `qa-doc-generator` | Phase 1–3、4–5 |
+| 质检 | `qa-case-checker`（本 Skill） | **Phase 3.5**（默认强制，可 `skip-check` 跳过） |
 
-| 维度 | 检查重点 | 交付标准 |
-|------|----------|----------|
-| **1. 需求覆盖 (Requirement)** | 核心功能点、业务流程、出口/入口 | 100% 覆盖 PRD 定义的 F 序列功能及技术规格书 API 变更 |
-| **2. 交互细节 (Interaction)** | UI 适配、空态/加载态、多端差异 | 包含 iOS/Android 适配、安全区、红点/未读同步、引导话术验证 |
-| **3. 后端逻辑 (Technical)** | Credit 分支、权限校验、数据同步、合并规则 | 包含 API 契约验证、Redis 载荷、鉴权失败 (403)、异步处理逻辑 |
-| **4. 异常与降级 (Resilience)** | 接口超时、网络异常、过期处理、非法输入 | 包含模块加载失败时的 UI 降级、过期信号清理、频率硬上限验证 |
-| **5. 写作规范 (Specification)** | 优先级分布、步骤可执行性、术语一致性 | P0: 10-15%, P1: 30-40%; 步骤无模糊词; 预期结果具体可验证 |
+**质量标准唯一出处**（禁止在本文件重复定义冲突阈值）：
 
-## 2. 核心检测逻辑 (EP→BVA→ST→EG)
+- [CASE-QUALITY-GATE.md](../qa-doc-generator/references/output/CASE-QUALITY-GATE.md) — 门禁 G1–G10 与 verdict
+- [GENERAL-CASE-RULES.md](../qa-doc-generator/references/rules/GENERAL-CASE-RULES.md) — 步骤/预期写作底线
 
-检测时应模拟以下思维路径：
-- **ST (场景法)**：是否覆盖了从「触发」到「反馈」的完整闭环？（例如：Onboarding -> Chat -> Notification -> Chat）
-- **EG (错误推测)**：是否考虑了「如果 X 失败了怎么办」？（例如：Credit 不足、网络断开、权限被踢）
-- **EP (等价类)**：是否覆盖了不同端 (iOS/Android) 和不同用户角色 (Free/Pro/Edge) 的差异？
+**工作流细节**：[CHECK-WORKFLOW.md](references/CHECK-WORKFLOW.md)  
+**报告模板**：[REVIEW-OUTPUT.md](references/REVIEW-OUTPUT.md)
 
-## 3. Workflow
+## 检测维度（G1–G10 摘要）
 
-### Phase 1: 资料加载
-1. 读取 `requirements/` 下的 PRD、技术文档、UI 数据。
-2. 读取 `test-docs/` 或 `tmp/` 下待检测的用例 JSON/MD。
+| 门禁 | 维度 | 要点 |
+|------|------|------|
+| G1–G7 | 与生成 Phase 2.8 一致 | 覆盖、方法、优先级、可执行、无编造、术语、去重 |
+| G8 | 交互细节 | UI 态、多端、安全区、空态/加载态（有 design 时） |
+| G9 | 后端逻辑 | API、鉴权、分支、数据一致（有 tech 时） |
+| G10 | 异常与降级 | 超时、失败、权限、频控、降级 UI |
 
-### Phase 2: 深度审计
-1. **需求对齐**：逐条核对 PRD 中的功能点是否在用例中有对应。
-2. **交互补漏**：检查是否遗漏了 UI 适配 (如 iPhone 动态岛/底部安全区) 和交互状态 (空态/错误态)。
-3. **技术穿透**：检查是否覆盖了技术文档中提到的 API 字段、Redis 载荷、Credit 分支逻辑。
-4. **风险扫描**：检查是否覆盖了并发、超时、幂等、权限越权等高风险场景。
+专项指令只加深 G8 或 G9，仍须跑 G1–G7 快速校验。
 
-### Phase 3: 质量评分与修正
-1. 给出质量评分 (0-100)。
-2. 列出「必须修正」和「建议补充」的清单。
-3. **自动修正**：根据检测结果，直接更新原用例文件。
+## Workflow（简表）
 
-## 4. 交互指令与使用场景
+完整步骤见 [CHECK-WORKFLOW.md](references/CHECK-WORKFLOW.md)。
 
-当您完成初步的用例生成后，只需在对话框中输入以下指令之一即可触发本 Skill：
+### Phase 0–1: 上下文与资料
 
-- **`"检测用例质量"`**：**全维度深度自检**。系统将对需求覆盖、交互、技术、异常、规范进行 360 度无死角审计，并给出质量评分。
-- **`"针对交互细节进行补强"`**：**重点 UI/UX 适配**。专门扫描多端（iOS/Android）差异、状态栏/安全区适配、空态/加载态等视觉与交互细节。
-- **`"针对后端逻辑进行补强"`**：**重点技术穿透**。深度检测 API 契约、Redis 载荷、鉴权逻辑、Credit 分支及异步数据同步。
+- 对齐 `version`、`requirement_id`、`requirement_name`（与 generator 相同读取单元）。
+- 用例输入：**已发布**的 `test-docs/<version>/<requirement_id>/*-测试用例.json`（闭环时禁止误用 `tmp/` 旧稿）。
 
-## 5. 约束
+### Phase 2: 门禁审计
 
-- **严禁编造**：所有检测点必须有文档依据。
-- **颗粒度对齐**：检测出的缺失点必须以「用例标题+步骤+预期」的格式呈现。
-- **自学习集成**：检测出的常见遗漏点应写入 `.memory/generation-history.json` 以便下次生成时主动规避。
+- 按 G1–G10 打标；输出 `gates` 与 `must_fix` / `suggestions`。
+
+### Phase 3: 评分与裁决
+
+- `score` 0–100；`verdict`: `pass` | `pass_with_warnings` | `fail`（规则见 CASE-QUALITY-GATE）。
+
+### Phase 4: 输出报告
+
+```text
+test-docs/<version>/<requirement_id>/
+  v<version>-<需求名称>-质检报告.md
+  v<version>-<需求名称>-质检报告.json
+```
+
+### Phase 5: 修正与复验（fail 时）
+
+- 允许自动修正的类型见 REVIEW-OUTPUT；更新 JSON 后**必须**再调 `publish_test_artifacts.py`。
+- 同轮最多自动复验 **2** 次；仍 fail 则交用户决策。
+
+### Phase 6: 学习沉淀
+
+- `suggestions` / 重复缺口 → `.memory/generation-history.json` 的 `common_gaps`。
+- 供下次 generator Phase 2 主动补场景。
+
+## 触发指令
+
+| 用户说法 | 行为 |
+|----------|------|
+| （generator 发布完成后，默认） | 全量 G1–G10，写质检报告 |
+| `检测用例质量` / `质检用例` | 独立复检，发现最新用例 JSON |
+| `针对交互细节进行补强` | 深度 G8 + G1–G7 快检 |
+| `针对后端逻辑进行补强` | 深度 G9 + G1–G7 快检 |
+| `跳过质检` / `skip-check` | 仅 generator 闭环可用；记录 `checker_skipped` |
+
+## 脚本调用（修正后重新发布）
+
+```bash
+python3 scripts/publish_test_artifacts.py \
+  --project "${SKILL_ROOT}" \
+  --input "test-docs/<version>/<requirement_id>/<cases>.json" \
+  --version "<version>" \
+  --requirement-id "<requirement_id>" \
+  --requirement-name "<requirement_name>"
+```
+
+## 约束
+
+- **严禁编造**：缺口必须有 PRD/tech/design 依据。
+- **颗粒度**：`must_fix` / `suggestions` 须含可执行的用例标题草稿或明确修改对象。
+- **不替代生成**：大范围重写应回到 `qa-doc-generator` Phase 5，而非在本 Skill 内重写全部用例。
+
+## 参考文档
+
+- [CASE-QUALITY-GATE.md](../qa-doc-generator/references/output/CASE-QUALITY-GATE.md)
+- [CHECK-WORKFLOW.md](references/CHECK-WORKFLOW.md)
+- [REVIEW-OUTPUT.md](references/REVIEW-OUTPUT.md)
+- [TRACEABILITY.md](../qa-doc-generator/references/output/TRACEABILITY.md)
+- [TEST-PRIORITY.md](../qa-doc-generator/references/output/TEST-PRIORITY.md)
+- [REQUIREMENTS-STRUCTURE.md](../../../references/REQUIREMENTS-STRUCTURE.md)

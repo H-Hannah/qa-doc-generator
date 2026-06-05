@@ -21,6 +21,7 @@ from pathlib import Path
 from generate_markdown_cases import generate_markdown
 from generate_xmind import generate_xmind
 from archive_cases import archive_cases, sanitize_filename
+from memory_manager import ensure_memory, record_from_publish
 
 
 def build_output_dir(project: Path, version: str, requirement_id: str) -> Path:
@@ -48,8 +49,9 @@ def publish_artifacts(
     version: str,
     requirement_id: str,
     requirement_name: str,
-    title: str | None = None,
+    title: str = None,
     archive_draft: bool = False,
+    skip_memory: bool = False,
 ) -> dict:
     project_path = Path(project).resolve()
     source_path = Path(input_file).resolve()
@@ -88,12 +90,25 @@ def publish_artifacts(
             copy_only=True,
         )
 
-    return {
+    outputs = {
         "json": str(json_output),
         "markdown": str(md_output),
         "xmind": str(xmind_output),
         "draft": str(archived_draft) if archived_draft else None,
     }
+
+    if not skip_memory:
+        ensure_memory(str(project_path))
+        record_from_publish(
+            str(project_path),
+            cases,
+            version,
+            requirement_id,
+            requirement_name,
+            outputs,
+        )
+
+    return outputs
 
 
 def main():
@@ -109,6 +124,11 @@ def main():
         action="store_true",
         help="将输入文件按草稿方式额外归档到 tmp 目录",
     )
+    parser.add_argument(
+        "--skip-memory",
+        action="store_true",
+        help="跳过写入 .memory/generation-history（调试用）",
+    )
     args = parser.parse_args()
 
     try:
@@ -120,6 +140,7 @@ def main():
             requirement_name=args.requirement_name,
             title=args.title,
             archive_draft=args.archive_draft,
+            skip_memory=args.skip_memory,
         )
         print(json.dumps(outputs, ensure_ascii=False, indent=2))
     except json.JSONDecodeError as exc:

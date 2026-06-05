@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "path": "README.md",
+      "type": "index",
+      "description": "需求包说明"
+    },
+    {
+      "path": "product/V2.7.1-APP结构调整.md",
+      "type": "product",
+      "description": "流程视角 PRD，工程实现基准"
+    },
+    {
+      "path": "product/V2.7.1-APP结构调整-用户故事.md",
+      "type": "product",
+      "description": "用户故事与 Acceptance Criteria"
+    }
+  ]
+}

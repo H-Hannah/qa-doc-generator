@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "path": "README.md",
+      "type": "product_requirement"
+    },
+    {
+      "path": "design/figma-links.md",
+      "type": "ui_design"
+    }
+  ]
+}
