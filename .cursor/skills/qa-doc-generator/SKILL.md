@@ -13,6 +13,7 @@ compatibility: Requires Python 3
 - **深度解析**：4 种测试设计方法（EP/BVA/ST/EG）系统性覆盖需求
 - **规则分层**：通用用例规则始终生效，功能规则与领域规则按特征自动追加
 - **质量内建**：覆盖率验证 + 优先级分布检查 + 自检门禁，生成前拦截缺陷
+- **质检闭环**：发布用例后默认调用 `qa-case-checker`（Phase 3.5），共用 [CASE-QUALITY-GATE.md](references/output/CASE-QUALITY-GATE.md) 门禁标准
 - **需求追溯**：自动建立需求↔用例双向追溯矩阵，量化覆盖率
 - **自主学习**：持久化记忆 + 历史趋势分析 + 歧义决策复用，越用越准
 - **交互式确认**：快速模式，关键节点人工把关
@@ -31,6 +32,8 @@ compatibility: Requires Python 3
 | **术语一致** | 用例中使用的术语与需求文档、`terminology.json` 一致 | 术语对照 |
 | **无冗余重复** | 不同设计方法产生的用例无语义重复；已覆盖的验证目标不得以不同数据状态为由重复生成 | 去重扫描 |
 
+> 上表对应门禁 **G1–G7**；发布后的 **G8–G10**（交互/后端/异常）与裁决规则见 [CASE-QUALITY-GATE.md](references/output/CASE-QUALITY-GATE.md)，由 `qa-case-checker` 在 Phase 3.5 执行。
+
 ## 交互模式
 
 详见 [INTERACTION-PATTERNS.md](references/output/INTERACTION-PATTERNS.md)
@@ -44,6 +47,7 @@ compatibility: Requires Python 3
 | 解析确认 | Phase 2.5 | 摘要 + 有问题时询问 |
 | 歧义处理 | Phase 2.6 | 仅关键歧义 |
 | 生成预览 | Phase 2.8 | 统计数据 |
+| 质检确认 | Phase 3.5 | 展示 verdict；`fail` 且复验耗尽时询问是否带警告交付 |
 
 ## 测试设计方法
 
@@ -110,10 +114,11 @@ Skill 在项目中创建 `.memory/` 文件夹，存储跨会话学习数据：
 └── ambiguity-decisions.json  # 歧义决策记录（避免重复询问）
 ```
 
-**核心机制**：
-- 每次生成自动写入 `generation-history.json`（含覆盖率、优先级分布、标签）
+**核心机制**（P0 脚本接线见 [MEMORY-INTEGRATION.md](references/memory/MEMORY-INTEGRATION.md)）：
+- **发布即记账**：`publish_test_artifacts.py` 成功后自动 `record_from_publish` 写入 `generation-history.json`
+- **生成前加载**：Phase 2 开始前必须执行 `memory_manager.py --action load-context`
 - 歧义处理决策写入 `ambiguity-decisions.json`，后续相似歧义自动复用
-- 用户修正的术语、偏好自动持久化，下次会话即刻生效
+- 用户修正的术语、偏好通过 Phase 5 / `set-pref` 持久化
 
 ## Workflow
 
@@ -146,11 +151,19 @@ Skill 在项目中创建 `.memory/` 文件夹，存储跨会话学习数据：
 8. 以上述内容进入 Phase 2 解析
 
 ### Phase 2: 解析需求
-1. **加载记忆并应用**：
+0. **【必做】加载记忆上下文**：在解析需求正文之前执行：
+   ```bash
+   python3 scripts/memory_manager.py --action load-context \
+     --project "${SKILL_ROOT}" \
+     --version "<版本号>" \
+     --requirement-id "<requirement_id>"
+   ```
+   将输出的 Markdown 摘要纳入本轮推理；规则见 [MEMORY-INTEGRATION.md](references/memory/MEMORY-INTEGRATION.md)。
+1. **加载记忆并应用**（与 load-context 输出一致，并补充读文件）：
    - 读取 `terminology.json` → 解析时统一术语，避免同义词重复
    - 读取 `ambiguity-decisions.json` → 相似歧义自动复用历史决策，跳过询问
-   - 读取 `generation-history.json` → 提取历史优先级分布作为基线，识别历史常见遗漏场景类型并主动补充
-   - 读取 `user-preferences.json` → 应用用户步骤粒度、标题风格、输出模式等偏好
+   - 读取 `generation-history.json` → 提取该 `requirement_id` 的 active 记录：优先级分布基线、`common_gaps` 主动补场景
+   - 读取 `user-preferences.json` → 应用用户步骤粒度、标题风格、输出模式、`default_tag` 等偏好
 2. **提取需求ID**：识别或生成需求唯一标识
 3. **结构识别**：识别文档来源、功能模块、验收条件、业务规则、角色与状态
    - 若需求属于首页、聚合页、Dashboard、多模块页面，按 [SCENARIO-MODULE-ORGANIZATION.md](references/analysis/SCENARIO-MODULE-ORGANIZATION.md) 进一步识别“场景模块”（如 Top Nav、Tabs、推荐区块、底部导航、技术联调）
@@ -240,13 +253,35 @@ Skill 在项目中创建 `.memory/` 文件夹，存储跨会话学习数据：
   - `v版本号-需求名称-测试用例.xmind`
   - `v版本号-需求名称-测试分析.md`
   - `v版本号-需求名称-追溯矩阵.md`
-11. 优先调用 `scripts/publish_test_artifacts.py` 将当前轮最终 JSON 发布到 `test-docs/<版本号>/<requirement_id>/`，统一生成 `.json`、`.md`、`.xmind` 三件套；若无法使用统一脚本，再回退为分别调用 `scripts/generate_markdown_cases.py` 与 `scripts/generate_xmind.py`
+11. 优先调用 `scripts/publish_test_artifacts.py` 将当前轮最终 JSON 发布到 `test-docs/<版本号>/<requirement_id>/`，统一生成 `.json`、`.md`、`.xmind` 三件套；**默认同时写入 `.memory/generation-history`**（`record_from_publish`）；仅调试时加 `--skip-memory`；若无法使用统一脚本，再回退为分别调用 `scripts/generate_markdown_cases.py` 与 `scripts/generate_xmind.py`，并手动 `--action record-from-publish`
+
+### Phase 3.5: 用例质检闭环（默认执行）
+
+> **完整质检流程**加载并遵循：`.cursor/skills/qa-case-checker/SKILL.md`  
+> **门禁标准**：[CASE-QUALITY-GATE.md](references/output/CASE-QUALITY-GATE.md)
+
+1. **触发条件**：
+   - 默认：Phase 3 发布成功后**立即**执行，无需用户再次下指令。
+   - 跳过：用户在本轮明确说 **「跳过质检」** / **`skip-check`** → 直接进入 Phase 4，且 `generation-history` 记录 `checker_skipped: true`。
+2. **输入**：
+   - 刚发布的 `test-docs/<版本号>/<requirement_id>/*-测试用例.json`
+   - 与 Phase 1 相同的 `requirements/<版本号>/<requirement_id>/` 资料（优先 `sources.json`）
+3. **执行**（按 qa-case-checker 的 CHECK-WORKFLOW）：
+   - G1–G10 审计 → 输出 `*-质检报告.md` 与 `*-质检报告.json`（模板见 qa-case-checker `REVIEW-OUTPUT.md`）
+   - `verdict=fail`：在允许范围内自动修正 JSON → **再次** `publish_test_artifacts.py` → 复验（同轮最多 2 次）
+   - 第 2 次仍为 `fail`：【检查点3】使用 AskUserQuestion，选项含「继续手动修正」「带警告交付（pass_with_warnings）」「终止并保留 fail 报告」
+4. **通过条件**：
+   - `verdict` 为 `pass` 或 `pass_with_warnings` 方可进入 Phase 4 并记为成功终态
+   - `fail` 且用户未选择带警告交付时，**不得**将本轮记为成功终态
+5. **交给 Phase 4 的字段**：`checker_verdict`、`checker_score`、`checker_report_json` 路径、`common_gaps` 摘要（来自质检 JSON 的 `suggestions`）
+
+独立复检（用户只说「检测用例质量」而未走完整生成）时，仅加载 qa-case-checker，不执行 Phase 3；但仍须写质检报告到对应 `test-docs` 目录。
 
 ### Phase 4: 更新记忆（自学习闭环）
 
 > 完整学习规则见 [LEARNING-RULES.md](references/memory/LEARNING-RULES.md)
 
-1. **生成历史**：写入 `generation-history.json`，包含覆盖率、优先级分布、用例数、标签、来源文件、版本目录、需求包、解析后的资料清单、应用的功能规则、应用的领域规则、输出模式、输出目录
+1. **生成历史**：若 Phase 3 已走 `publish_test_artifacts.py`，则**基础字段已由脚本写入**；Phase 4 仅**补充** publish 未带的字段：覆盖率、解析后的资料清单、应用的功能/领域规则、Phase 3.5 的 `checker_*` / `common_gaps`（可用 `add-record` 追加一条补充记录，或 P1 使用 `merge-checker`）。禁止与 publish 重复写入相同快照的空记录。
 2. **歧义决策**：将 Phase 2.6 中用户的歧义处理决策写入 `ambiguity-decisions.json`，后续相似歧义自动复用
 3. **新术语**：如解析中发现新术语，更新 `terminology.json`
 4. **用户偏好**：保存默认标签等到 `user-preferences.json`
@@ -384,7 +419,7 @@ python3 "${SKILL_ROOT}/scripts/archive_cases.py" \
   --version "v2.6.3" \
   --requirement-id "alpha-home-redesign" \
   --requirement-name "alpha首页重构"
-# 发布正式产物到 test-docs
+# 发布正式产物到 test-docs（自动写入 .memory）
 python3 "${SKILL_ROOT}/scripts/publish_test_artifacts.py" \
   --project "${SKILL_ROOT}" \
   --input "${SKILL_ROOT}/tmp/cases_${TIMESTAMP}.json" \
@@ -392,20 +427,34 @@ python3 "${SKILL_ROOT}/scripts/publish_test_artifacts.py" \
   --requirement-id "alpha-home-redesign" \
   --requirement-name "alpha首页重构" \
   --title "v2.6.3 Alpha 首页重构"
+
+# Phase 2 开始前：加载记忆上下文
+python3 "${SKILL_ROOT}/scripts/memory_manager.py" \
+  --action load-context \
+  --project "${SKILL_ROOT}" \
+  --version "v2.6.3" \
+  --requirement-id "alpha-home-redesign"
 ```
 
 ### 管理记忆
+
+> 完整时机见 [MEMORY-INTEGRATION.md](references/memory/MEMORY-INTEGRATION.md)
+
 ```bash
-# 初始化
+# 初始化（Phase 0）
 python3 "${SKILL_ROOT}/scripts/memory_manager.py" \
   --action init \
   --project "${SKILL_ROOT}"
 
-# 记录本次生成历史（Phase 4 使用）
+# 仅当未走 publish 时补救记账
 python3 "${SKILL_ROOT}/scripts/memory_manager.py" \
-  --action add-record \
+  --action record-from-publish \
   --project "${SKILL_ROOT}" \
-  --data '{"type":"test_case","source":"requirements/xxx.md","output":"test-docs/xxx.xmind","case_count":40,"coverage_rate":"100%"}'
+  --version "v2.6.3" \
+  --requirement-id "alpha-home-redesign" \
+  --requirement-name "alpha首页重构" \
+  --cases-json "test-docs/v2.6.3/alpha-home-redesign/v2.6.3-alpha首页重构-测试用例.json" \
+  --outputs-json '{"json":"test-docs/.../xxx.json","markdown":"...","xmind":"..."}'
 ```
 
 ## 自学习闭环
@@ -459,7 +508,9 @@ python3 "${SKILL_ROOT}/scripts/memory_manager.py" \
 - [PROJECT-BACKGROUND.md](../../../references/PROJECT-BACKGROUND.md) - 项目业务背景
 - [TEST-DESIGN-METHODS.md](references/analysis/TEST-DESIGN-METHODS.md) - 核心4种测试设计方法详解
 - [SCENARIO-MODULE-ORGANIZATION.md](references/analysis/SCENARIO-MODULE-ORGANIZATION.md) - 场景模块化组织规则
+- [CASE-QUALITY-GATE.md](references/output/CASE-QUALITY-GATE.md) - 生成与质检共用门禁（G1–G10）
 - [TRACEABILITY.md](references/output/TRACEABILITY.md) - 需求追溯矩阵规范
+- [qa-case-checker/SKILL.md](../qa-case-checker/SKILL.md) - 发布后质检闭环（Phase 3.5）
 - [TEST-PRIORITY.md](references/output/TEST-PRIORITY.md) - 优先级与回归分类
 - [PARSING-RULES.md](references/analysis/PARSING-RULES.md) - 需求解析规则
 - [DOCUMENT-SOURCE-ANALYSIS.md](references/analysis/DOCUMENT-SOURCE-ANALYSIS.md) - 多来源文档解析规则
@@ -469,6 +520,7 @@ python3 "${SKILL_ROOT}/scripts/memory_manager.py" \
 - [GENERIC-FUNCTION-RULES.md](references/rules/GENERIC-FUNCTION-RULES.md) - 通用功能规则（列表、输入框、按钮等）
 - [DOMAIN-RULES-INDEX.md](references/rules/DOMAIN-RULES-INDEX.md) - 领域规则索引与触发条件
 - [OUTPUT-MODES.md](references/output/OUTPUT-MODES.md) - 输出模式与受众适配
+- [MEMORY-INTEGRATION.md](references/memory/MEMORY-INTEGRATION.md) - 记忆脚本调用时机（P0）
 - [MEMORY-SCHEMA.md](references/memory/MEMORY-SCHEMA.md) - 记忆文件结构
 - [LEARNING-RULES.md](references/memory/LEARNING-RULES.md) - 学习规则
 - [BUSINESS-RULES.md](references/rules/BUSINESS-RULES.md) - 兼容入口与规则导航
