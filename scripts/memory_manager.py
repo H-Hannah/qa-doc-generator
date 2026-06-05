@@ -2,11 +2,18 @@
 # -*- coding: utf-8 -*-
 """
 记忆管理器 - 管理 .memory 文件夹
+
+P0 集成：
+- record_from_publish：由 publish_test_artifacts 在发布后自动调用
+- load-context：Phase 2 前加载可读的上下文摘要
 """
+
+from __future__ import annotations
 
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -158,6 +165,246 @@ def add_ambiguity_decision(project_path: str, decision: dict):
     print(f"已记录歧义决策: {decision.get('context', 'unknown')}")
 
 
+def ensure_memory(project_path: str) -> Path:
+    """若 .memory 不存在则初始化。"""
+    memory_path = Path(project_path).resolve() / MEMORY_DIR
+    if not memory_path.exists():
+        init_memory(project_path)
+    return memory_path
+
+
+def _rel_path(project_path: Path, absolute: str | Path) -> str:
+    try:
+        return str(Path(absolute).resolve().relative_to(project_path.resolve()))
+    except ValueError:
+        return str(absolute)
+
+
+def analyze_cases(cases: list) -> dict:
+    """从用例 JSON 数组提取统计信息。"""
+    pri = Counter()
+    methods = Counter()
+    tags = Counter()
+    modules: set[str] = set()
+
+    for case in cases:
+        if not isinstance(case, dict):
+            continue
+        pri[case.get("优先级", "P2")] += 1
+        for m in case.get("设计方法") or []:
+            methods[m] += 1
+        tag = case.get("标签")
+        if tag:
+            tags[str(tag).strip()] += 1
+        mod = case.get("模块")
+        if isinstance(mod, list) and mod:
+            modules.add("/".join(mod[:2]))
+
+    total = len(cases) or 1
+    priority_percent = {
+        k: round(100 * pri.get(k, 0) / total, 1) for k in ("P0", "P1", "P2", "P3")
+    }
+    dominant_tag = tags.most_common(1)[0][0] if tags else None
+
+    return {
+        "case_count": len(cases),
+        "priority_distribution": dict(pri),
+        "priority_percent": priority_percent,
+        "design_methods": dict(methods),
+        "dominant_tag": dominant_tag,
+        "modules_sample": sorted(modules)[:12],
+    }
+
+
+def _mark_superseded(history: dict, requirement_id: str) -> None:
+    for gen in history.get("generations", []):
+        if gen.get("requirement_id") == requirement_id and gen.get("active", True):
+            gen["active"] = False
+            gen["superseded"] = True
+
+
+def record_from_publish(
+    project_path: str,
+    cases: list,
+    version: str,
+    requirement_id: str,
+    requirement_name: str,
+    outputs: dict,
+    *,
+    source_dir: str | None = None,
+    coverage_rate: str | None = None,
+    output_mode: str | None = None,
+    applied_function_rules: list | None = None,
+    applied_domain_rules: list | None = None,
+) -> dict:
+    """
+    发布成功后写入 generation-history（同 requirement_id 旧记录标记 superseded）。
+    返回写入的记录 dict。
+    """
+    project = Path(project_path).resolve()
+    ensure_memory(str(project))
+
+    stats = analyze_cases(cases)
+    source_dir = source_dir or f"requirements/{version}/{requirement_id}"
+    output_dir = f"test-docs/{version}/{requirement_id}"
+
+    json_path = outputs.get("json", "")
+    record = {
+        "type": "test_case",
+        "status": "published",
+        "active": True,
+        "superseded": False,
+        "source_dir": source_dir,
+        "requirement_version": version,
+        "requirement_id": requirement_id,
+        "requirement_name": requirement_name,
+        "output_dir": output_dir,
+        "output": _rel_path(project, json_path) if json_path else None,
+        "json_snapshot": _rel_path(project, json_path) if json_path else None,
+        "markdown_output": _rel_path(project, outputs["markdown"]) if outputs.get("markdown") else None,
+        "xmind_output": _rel_path(project, outputs["xmind"]) if outputs.get("xmind") else None,
+        "case_count": stats["case_count"],
+        "priority_distribution": stats["priority_distribution"],
+        "priority_percent": stats["priority_percent"],
+        "design_methods": stats["design_methods"],
+        "tag": stats["dominant_tag"],
+        "modules_sample": stats["modules_sample"],
+        "coverage_rate": coverage_rate,
+        "output_mode": output_mode,
+        "applied_function_rules": applied_function_rules or [],
+        "applied_domain_rules": applied_domain_rules or [],
+        "common_gaps": [],
+    }
+
+    history = read_memory(str(project), "generation_history")
+    if "generations" not in history:
+        history["generations"] = []
+    _mark_superseded(history, requirement_id)
+    record["date"] = datetime.now().isoformat()
+    history["generations"].append(record)
+    update_memory(str(project), "generation_history", history, merge=False)
+
+    prefs = get_preferences(str(project))
+    if stats["dominant_tag"] and not prefs.get("default_tag"):
+        set_preference(str(project), "default_tag", stats["dominant_tag"])
+    set_preference(str(project), "last_publish_at", record["date"])
+    set_preference(
+        str(project),
+        "last_active_requirement",
+        {"version": version, "requirement_id": requirement_id},
+    )
+
+    print(f"已记录发布记忆: {requirement_id} ({stats['case_count']} 条用例)")
+    return record
+
+
+def _find_active_generation(history: dict, requirement_id: str) -> dict | None:
+    generations = history.get("generations", [])
+    matched = [g for g in generations if g.get("requirement_id") == requirement_id]
+    if not matched:
+        return None
+    active = [g for g in matched if g.get("active") and not g.get("superseded")]
+    pool = active if active else matched
+    return max(pool, key=lambda g: g.get("date", ""))
+
+
+def _collect_common_gaps(history: dict, requirement_id: str, limit: int = 8) -> list[str]:
+    gaps: list[str] = []
+    seen: set[str] = set()
+    for gen in reversed(history.get("generations", [])):
+        if gen.get("requirement_id") != requirement_id:
+            continue
+        for gap in gen.get("common_gaps") or []:
+            if gap and gap not in seen:
+                seen.add(gap)
+                gaps.append(gap)
+            if len(gaps) >= limit:
+                return gaps
+    return gaps
+
+
+def load_context(project_path: str, version: str, requirement_id: str) -> str:
+    """生成 Phase 2 用的 Markdown 上下文摘要。"""
+    project = Path(project_path).resolve()
+    memory_exists = (project / MEMORY_DIR).exists()
+    if not memory_exists:
+        return (
+            "## 记忆上下文\n\n"
+            "`.memory/` 尚未初始化。请先执行：\n"
+            f"`python3 scripts/memory_manager.py --action init --project {project}`\n"
+        )
+
+    prefs = get_preferences(str(project))
+    history = read_memory(str(project), "generation_history")
+    terminology = read_memory(str(project), "terminology")
+    ambiguity = read_memory(str(project), "ambiguity_decisions")
+
+    last = _find_active_generation(history, requirement_id)
+    gaps = _collect_common_gaps(history, requirement_id)
+    term_count = len(terminology.get("domain_terms") or {})
+    recent_decisions = (ambiguity.get("decisions") or [])[-3:]
+
+    lines = [
+        "## 记忆上下文（load-context）",
+        "",
+        f"- **版本 / 需求包**：`{version}` / `{requirement_id}`",
+        "",
+        "### 用户偏好",
+        f"- 默认输出模式：`{prefs.get('default_output_mode', 'business_review')}`",
+        f"- 默认标签：`{prefs.get('default_tag', '（未设置）')}`",
+        f"- 步骤粒度：`{prefs.get('step_granularity', 'normal')}`",
+        f"- P0 占比警告：`{prefs.get('priority_distribution', {}).get('warn_on_imbalance', True)}`",
+        "",
+    ]
+
+    if last:
+        pp = last.get("priority_percent") or {}
+        lines.extend([
+            "### 本需求包上次发布",
+            f"- 时间：`{last.get('date', '未知')}`",
+            f"- 用例数：**{last.get('case_count', '?')}**",
+            f"- 优先级占比：P0 {pp.get('P0', '?')}% · P1 {pp.get('P1', '?')}% · "
+            f"P2 {pp.get('P2', '?')}% · P3 {pp.get('P3', '?')}%",
+            f"- 主标签：`{last.get('tag', '未知')}`",
+            f"- JSON：`{last.get('json_snapshot', last.get('output', '未知'))}`",
+        ])
+        if last.get("checker_verdict"):
+            lines.append(
+                f"- 上次质检：`{last.get('checker_verdict')}` "
+                f"（{last.get('checker_score', '?')} 分）"
+            )
+        lines.append("")
+    else:
+        lines.extend([
+            "### 本需求包上次发布",
+            "- 无历史记录（首次生成或尚未 publish 记账）",
+            "",
+        ])
+
+    if gaps:
+        lines.append("### 历史常见遗漏（须主动补场景）")
+        for g in gaps:
+            lines.append(f"- {g}")
+        lines.append("")
+
+    if term_count:
+        lines.append(f"### 术语库：已收录 **{term_count}** 条（见 terminology.json）")
+        lines.append("")
+
+    if recent_decisions:
+        lines.append("### 近期歧义决策（可复用）")
+        for d in recent_decisions:
+            lines.append(
+                f"- [{d.get('type', '?')}] {d.get('context', '')} → {d.get('user_decision', '')}"
+            )
+        lines.append("")
+
+    lines.append(
+        "> Phase 2 须结合以上偏好与缺口；发布后会自动 `record_from_publish`，无需手写 add-record。"
+    )
+    return "\n".join(lines)
+
+
 def find_similar_ambiguity(project_path: str, ambiguity_type: str, context: str) -> dict:
     """查找类似的历史歧义决策"""
     data = read_memory(project_path, "ambiguity_decisions")
@@ -176,9 +423,15 @@ def main():
     parser.add_argument('--action', required=True,
                        choices=['init', 'read', 'update', 'clear', 'add-record',
                                 'get-prefs', 'set-pref',
-                                'add-ambiguity', 'find-ambiguity'],
+                                'add-ambiguity', 'find-ambiguity',
+                                'load-context', 'record-from-publish'],
                        help='操作类型')
     parser.add_argument('--project', default='.', help='项目路径')
+    parser.add_argument('--version', help='版本号，如 v2.7.0（load-context / record-from-publish）')
+    parser.add_argument('--requirement-id', help='需求包 ID')
+    parser.add_argument('--requirement-name', help='需求名称（record-from-publish）')
+    parser.add_argument('--cases-json', help='用例 JSON 路径（record-from-publish）')
+    parser.add_argument('--outputs-json', help='publish 返回的 outputs JSON 字符串或文件路径')
     parser.add_argument('--type', help='记忆类型')
     parser.add_argument('--data', help='JSON 格式数据')
     parser.add_argument('--key', help='偏好设置键名')
@@ -245,6 +498,39 @@ def main():
                 print(json.dumps(result, ensure_ascii=False, indent=2))
             else:
                 print("未找到类似决策")
+
+        elif args.action == 'load-context':
+            if not args.version or not args.requirement_id:
+                print("错误：load-context 需要 --version 与 --requirement-id", file=sys.stderr)
+                sys.exit(1)
+            print(load_context(args.project, args.version, args.requirement_id))
+
+        elif args.action == 'record-from-publish':
+            if not all([args.version, args.requirement_id, args.requirement_name, args.cases_json]):
+                print(
+                    "错误：record-from-publish 需要 --version --requirement-id "
+                    "--requirement-name --cases-json",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            cases_path = Path(args.cases_json)
+            cases = json.loads(cases_path.read_text(encoding="utf-8"))
+            if args.outputs_json:
+                raw = args.outputs_json
+                if Path(raw).exists():
+                    outputs = json.loads(Path(raw).read_text(encoding="utf-8"))
+                else:
+                    outputs = json.loads(raw)
+            else:
+                outputs = {}
+            record_from_publish(
+                args.project,
+                cases,
+                args.version,
+                args.requirement_id,
+                args.requirement_name,
+                outputs,
+            )
 
     except Exception as e:
         print(f"操作失败: {e}", file=sys.stderr)

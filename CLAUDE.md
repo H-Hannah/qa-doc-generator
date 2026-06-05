@@ -10,19 +10,18 @@
 
 1. **检测 `.memory/` 是否存在**：
    - 存在 → 读取 `.memory/user-preferences.json` 恢复用户偏好（标签、步骤粒度等）
-   - 不存在 → 执行 **Phase 0 首次初始化**流程
-
-2. **Phase 0 首次初始化**：
-   - 运行 `python3 scripts/memory_manager.py --action init --project $(pwd)`
-   - 初始化用户偏好，保存到 `.memory/user-preferences.json`
-
-3. **等待用户指令**，常见触发词：
+   - 不存在 → 执行 **Phase 0 首次初始化**：`python3 scripts/memory_manager.py --action init --project $(pwd)`
+2. **生成用例前**（已确定版本与需求包后）：执行 `memory_manager.py --action load-context`，见 `.cursor/skills/qa-doc-generator/references/memory/MEMORY-INTEGRATION.md`
+3. **发布后**：`publish_test_artifacts.py` 会自动写入 `generation-history`，无需重复 `add-record`
+4. **等待用户指令**，常见触发词：
    - "生成测试用例" / "测试计划" / "测试报告"
    - "根据需求生成测试" / "分析这个PRD"
+   - 生成并发布用例后会自动进入质检闭环；也可单独说「检测用例质量」仅跑 qa-case-checker
 
 ## 项目结构
 
 - `.cursor/skills/qa-doc-generator/` - 项目级 Skill 本体目录（含 `SKILL.md` 与分层后的 `references/analysis|rules|output|memory/`）
+- `.cursor/skills/qa-case-checker/` - 用例质检 Skill；生成发布后在 Phase 3.5 默认执行，标准见 `qa-doc-generator/references/output/CASE-QUALITY-GATE.md`
 - `scripts/` - 工具脚本（publish_test_artifacts.py / generate_markdown_cases.py / generate_xmind.py / archive_cases.py / memory_manager.py）
 - `references/` - 项目共享文档目录（仅保留可被多个 skill 复用的资料）
 - `.memory/` - 持久化记忆（自动生成，勿手动修改）
