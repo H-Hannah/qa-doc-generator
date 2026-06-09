@@ -19,6 +19,7 @@
 | 解析确认 | Phase 2.5 | 摘要+问题时询问 |
 | 歧义处理 | Phase 2.6 | 仅关键歧义 |
 | 生成预览 | Phase 2.8 | 统计数据 |
+| 质检确认 | Phase 3.5 | 见下文「检查点3」；仅 fail 且自动复验耗尽时询问 |
 
 ---
 
@@ -148,6 +149,52 @@ questions:
       - label: "保持当前分布"
         description: "不做调整，继续生成"
 ```
+
+---
+
+### 4. 检查点3：质检确认
+
+**触发条件**：Phase 3.5 完成 `qa-case-checker` 审计，且满足以下任一条件：
+
+- 自动修正复验 **2 轮**后 `verdict` 仍为 `fail`
+- 用户在本轮生成流程中主动要求查看质检结论
+
+**无异常时**：`verdict` 为 `pass` 或 `pass_with_warnings` → 展示摘要后自动进入 Phase 4。
+
+**显示内容**：
+```markdown
+## 质检完成
+
+裁决：**{verdict}** | 质量分：**{score}**
+报告：`{checker_report_md}`
+
+### 门禁摘要
+- G1–G7：{g1_g7_summary}
+- G8–G10：{g8_g10_summary}
+
+{若有 must_fix}
+⚠️ 必须修正（{must_fix_count} 项）：
+- {must_fix_item_1}
+```
+
+**AskUserQuestion 配置**（仅 `fail` 且复验耗尽时）：
+```yaml
+questions:
+  - question: "质检未通过，如何继续？"
+    header: "质检裁决"
+    multiSelect: false
+    options:
+      - label: "我继续手动改用例"
+        description: "保留 fail 报告，改完后可说「重新质检」"
+      - label: "带警告交付"
+        description: "记为 pass_with_warnings，进入记忆更新"
+      - label: "终止本轮"
+        description: "不更新成功终态记忆"
+```
+
+质检标准与自动修正边界见 `CASE-QUALITY-GATE.md` 与 `../../qa-case-checker/references/REVIEW-OUTPUT.md`。
+
+---
 
 ## 说明
 

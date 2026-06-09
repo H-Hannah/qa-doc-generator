@@ -57,13 +57,10 @@
       {
         "操作": "1. 使用仅完成老版 onboarding、未完成 V2 的账号，模拟版本升级后冷启动",
         "预期": "1. 强制进入 V2 onboarding，全流程无「跳过 onboarding」入口"
-      },
-      {
-        "操作": "2. 查看埋点或调试字段 onboarding_entry_source",
-        "预期": "2. 值为 legacy_user_forced（或产品约定等价枚举）"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "已去除埋点校验步骤，保留功能可执行步骤"
   },
   {
     "模块": [
@@ -99,48 +96,6 @@
       {
         "操作": "1. 使用已完成 V2 onboarding（v2_onboarding_completed=true）的账号冷启动",
         "预期": "1. 不展示 Welcome/onboarding 各步，直接进入 App 主页"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "登录与人群"
-    ],
-    "用例标题": "老用户强制入口上报legacy_user_forced埋点",
-    "优先级": "P1",
-    "需求ID": "MOD_OB_S0_006",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 老用户强制进入 V2 onboarding 并完成至少一步",
-        "预期": "1. onboarding_entry_source=legacy_user_forced 被上报"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "登录与人群"
-    ],
-    "用例标题": "onboarding进行中杀进程后重进上报interrupted_resume相关埋点",
-    "优先级": "P2",
-    "需求ID": "MOD_OB_S0_007",
-    "设计方法": [
-      "EG"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 在 onboarding ③ 步停留时杀进程",
-        "预期": "1. onboarding_killed_step 记录为对应步骤编号（如 dynamic_2 或产品编码表）"
-      },
-      {
-        "操作": "2. 重新冷启动进入 App",
-        "预期": "2. onboarding_entry_source 含 interrupted_resume（或产品约定字段）"
       }
     ],
     "标签": "APP"
@@ -666,25 +621,6 @@
       "Onboarding",
       "③动态追问"
     ],
-    "用例标题": "动态追问每步上报dynamic_step_asked埋点",
-    "优先级": "P2",
-    "需求ID": "MOD_OB_S3_047",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 完成含 2 步 ③ 的流程",
-        "预期": "1. 每步 dynamic_step_asked（或等价事件）各上报一次，步数与 asked_steps 一致"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "③动态追问"
-    ],
     "用例标题": "各required_fields控件类型单选输入滑块待§5冻结后逐字段验收",
     "优先级": "P3",
     "需求ID": "MOD_OB_S3_048",
@@ -949,25 +885,6 @@
       {
         "操作": "2. 再次提交仍无法解析",
         "预期": "2. 兜底回退 ① 意图识别"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "⑤Goal确认"
-    ],
-    "用例标题": "Goal确认操作上报goal_confirm_action埋点",
-    "优先级": "P1",
-    "需求ID": "MOD_OB_S5_064",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 分别在 Sounds right 与不太对 路径完成操作",
-        "预期": "1. goal_confirm_action 含 ok / not_ok（或产品枚举）且带 goal_id"
       }
     ],
     "标签": "APP"
@@ -1243,25 +1160,6 @@
   {
     "模块": [
       "Onboarding",
-      "⑦诊断页"
-    ],
-    "用例标题": "诊断页展示与确认相关埋点上报",
-    "优先级": "P2",
-    "需求ID": "MOD_OB_S7_086",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 完整浏览 ⑦ 并点我知道了",
-        "预期": "1. 诊断曝光/确认类埋点（产品字典定义）各上报一次"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
       "⑧结果页"
     ],
     "用例标题": "⑧展示1个Goal与3至5个Tracker且Tracker Tab同步",
@@ -1498,45 +1396,6 @@
       }
     ],
     "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "降级"
-    ],
-    "用例标题": "§8各降级场景可触发且前端或日志可观测",
-    "优先级": "P2",
-    "需求ID": "MOD_OB_S9_100",
-    "设计方法": [
-      "EG"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 分别 Mock：AI 追问失败、Tracker AI 失败、诊断超时、报告生成失败",
-        "预期": "1. 各场景进入约定降级路径，tracker_source/文案/跳过页符合 §8"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "业务指标"
-    ],
-    "用例标题": "意图至结果页转化率埋点可统计且Kill线小于50%告警",
-    "优先级": "P3",
-    "需求ID": "MOD_OB_S9_101",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 在测试环境完成 100 次模拟 onboarding 漏斗",
-        "预期": "1. 意图→⑧ 确认转化率可出数；<50% 触发 Kill 告警（数据侧）"
-      }
-    ],
-    "标签": "APP",
-    "前置条件": "埋点字典已上线"
   },
   {
     "模块": [
@@ -2284,26 +2143,6 @@
     "模块": [
       "Onboarding",
       "技术方案",
-      "99埋点与观测"
-    ],
-    "用例标题": "goal_save_action埋点覆盖confirmed与save_failed与rejected",
-    "优先级": "P2",
-    "需求ID": "MOD_OB_TECH_100",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
-      {
-        "操作": "1. 分别执行 save_goal 确认、超限失败、不太对拒绝",
-        "预期": "1. 均上报 goal_save_action，含 action、goal_id 或 error_code、feedback_intent"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Onboarding",
-      "技术方案",
       "11Goal建模门槛"
     ],
     "用例标题": "不可量化诉求在Discovery阶段降级为tracker_or_plan而非直接建Goal",
@@ -2485,15 +2324,12 @@
     ],
     "步骤": [
       {
-        "操作": "1. 触发一次 Goal 重算",
-        "预期": "1. 可观测到 goal_id、trigger_source、trigger_payload、relevant_metric_keys、available_facts、missing_inputs"
-      },
-      {
         "操作": "2. 对比三类触发源",
         "预期": "2. 字段结构一致，仅 trigger_source/payload 随来源变化"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "已去除埋点校验步骤，保留功能可执行步骤"
   },
   {
     "模块": [

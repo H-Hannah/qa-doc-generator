@@ -69,6 +69,14 @@
 | 修改标签 | "这个应该是 APP" | 原样更新 `default_tag` |
 | 修改术语 | "这里应该叫 XXX" | 询问"是否记住？"→ 写入 `terminology.json` |
 | 调整步骤 | "步骤太细了，合并一下" | 询问"是否记住这个粒度偏好？"→ 写入 `user-preferences.json` |
+| 质检缺口 | qa-case-checker 的 `suggestions` / 重复 `common_gaps` | 写入 `generation-history.json` 的 `common_gaps`，下次 Phase 2 主动补场景 |
+
+### 质检闭环学习（Phase 3.5 → Phase 4）
+
+1. 每轮成功发布且质检结束后，将 `*-质检报告.json` 路径写入当条 `generations[].checker_report`。
+2. 将 `verdict`、`score` 写入 `checker_verdict`、`checker_score`。
+3. 从 JSON 的 `suggestions` 提取可复现缺口（去重后）追加到该条的 `common_gaps`；跨多轮生成时合并到全局 `common_gaps` 供 Phase 2 参考。
+4. 用户跳过质检时仅写 `checker_skipped: true`，不写 `common_gaps`。
 
 ### 反馈触发时机
 

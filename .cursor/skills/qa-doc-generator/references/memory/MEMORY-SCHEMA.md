@@ -78,14 +78,33 @@
       "tag": "C端",
       "output_mode": "business_review",
       "applied_function_rules": ["列表", "按钮"],
-      "applied_domain_rules": ["membership-payment"]
+      "applied_domain_rules": ["membership-payment"],
+      "checker_skipped": false,
+      "checker_verdict": "pass_with_warnings",
+      "checker_score": 86,
+      "checker_report": "test-docs/v1.2.0/login-feature/v1.2.0-用户登录-质检报告.json",
+      "common_gaps": [
+        "Android 麦克风权限永久拒绝后的设置引导"
+      ]
     }
   ]
 }
 ```
 
+**质检相关字段**（Phase 3.5 / Phase 4，可选）：
+
+| 字段 | 说明 |
+|------|------|
+| `checker_skipped` | 用户跳过 Phase 3.5 时为 `true` |
+| `checker_verdict` | `pass` / `pass_with_warnings` / `fail` |
+| `checker_score` | 0–100 |
+| `checker_report` | `*-质检报告.json` 相对项目根路径 |
+| `common_gaps` | 字符串数组，可复现遗漏场景，供下次生成参考 |
+
+**P0 写入方式**：优先由 `publish_test_artifacts.py` → `record_from_publish` 自动追加；同 `requirement_id` 的旧记录设 `active: false`、`superseded: true`。
+
 **自学习规则**：
-- 每次生成后自动写入，积累质量基线
+- 每次发布后自动写入，积累质量基线
 - 下次生成同类需求时参考历史分布（如 P0 占比偏高则自动提示）
 - 统计常见模块，优化场景覆盖模式
 - 记录本次使用的版本目录、需求包、输出目录和外部资料清单，确保输入输出都可追溯
