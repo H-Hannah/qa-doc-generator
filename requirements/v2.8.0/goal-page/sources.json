@@ -1,0 +1,31 @@
+{
+  "version": "V2.8.0",
+  "requirement_id": "goal-page",
+  "requirement_name": "Goal页面",
+  "sources": [
+    {
+      "type": "product",
+      "label": "需求包索引",
+      "path": "README.md",
+      "required": true
+    },
+    {
+      "type": "product",
+      "label": "V2.8.0 Goal 页面 PRD",
+      "path": "product/prd.md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "V2.8.0 技术设计（Goal/Plan/Onboarding）",
+      "path": "tech/design-spec.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma Goal Section",
+      "path": "design/figma-links.md",
+      "required": true
+    }
+  ]
+}
