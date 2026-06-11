@@ -1,0 +1,26 @@
+{
+  "version": "v2.8.0",
+  "requirement_id": "plan-page",
+  "requirement_name": "Plan页面",
+  "sources": [
+    {
+      "type": "product",
+      "label": "V2.8.0 Plan 页面 PRD（BDDv2）",
+      "path": "product/V2.8.0-Plan页面-BDDv2.md",
+      "required": true
+    },
+    {
+      "type": "tech",
+      "label": "Plan 后端设计方案",
+      "path": "tech/plan-backend.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Plan Tab Figma 交互链接",
+      "path": "design/figma-links.md",
+      "figma_node_id": "91737:63077",
+      "required": true
+    }
+  ]
+}

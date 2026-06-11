@@ -1,0 +1,39 @@
+{
+  "version": "v2.8.0",
+  "requirement_id": "goal-driven-onboarding",
+  "requirement_name": "Onboarding增加理财相关",
+  "sources": [
+    {
+      "type": "product",
+      "label": "V2.8.0 Onboarding 增加理财相关 PRD（BDDv2）",
+      "path": "product/V2.8.0-Onboarding增加理财相关-BDDv2.md",
+      "required": true
+    },
+    {
+      "type": "product",
+      "label": "V2.8.0 Goal 页面 V2 简化版（付费后 Goal 承接参考）",
+      "path": "product/V2.8.0-Goal页面-V2简化版.md",
+      "required": false
+    },
+    {
+      "type": "product",
+      "label": "V2.7.1 Goal 驱动 Onboarding V2（Goal 设立流程基线）",
+      "path": "../../v2.7.1/goal-driven-onboarding-v2/product/V2.7.1-Goal驱动Onboarding-V2.md",
+      "required": false
+    },
+    {
+      "type": "design",
+      "label": "Figma V2.8 Onboarding 用户故事 Section",
+      "path": "design/figma-links.md",
+      "figma_node_id": "91735:122996",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma V2.8 Onboarding 整体 Section",
+      "path": "design/figma-links.md",
+      "figma_node_id": "91215:55776",
+      "required": true
+    }
+  ]
+}
