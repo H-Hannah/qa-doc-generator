@@ -12,7 +12,7 @@ price_volume_divergence theme_change sector_rotation 13f_increase
 ta_atr_surge news_event news_ticker
 
 # 一次性刷入全部 eventType（与用户示例相同，JSON 数组多条）
-curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2025030406220192285501' \
+curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2025010706135023869500' \
 --header 'Content-Type: application/json' \
 --data '[
     {
@@ -159,7 +159,7 @@ curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/202503
 
 
 # eventType: price_change
-curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2026061402534782457007' \
+curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2025010706135023869500' \
 --header 'Content-Type: application/json' \
 --data '[
     {
@@ -173,7 +173,7 @@ curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/202606
 
 
 # eventType: price_52w_extreme
-curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2026061402534782457007' \
+curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2025010706135023869500' \
 --header 'Content-Type: application/json' \
 --data '[
     {
@@ -187,7 +187,7 @@ curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/202606
 
 
 # eventType: price_gap
-curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2026061402534782457007' \
+curl --location 'http://127.0.0.1:8080/internal/tracker/proactive/records/2025010706135023869500' \
 --header 'Content-Type: application/json' \
 --data '[
     {
