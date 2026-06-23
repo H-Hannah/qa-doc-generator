@@ -61,7 +61,7 @@
 
 当用户没有明确指定 skill 时，按触发词自动选择工作流：
 
-- 提到 `BDD` / `Gherkin` / `feature` / `.feature` / `bdd文件` / `BDD用例` 等 BDD 相关词语时，默认走 `qa-skills`：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`，产出到 `bdd-docs/`
+- 提到 `BDD` / `Gherkin` / `feature` / `.feature` / `bdd文件` / `BDD用例` 等 BDD 相关词语时，默认走 `qa-skills`：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`，产出到 `bdd-docs/<版本号>/<需求包或任务目录>/`
 - 提到 `生成测试用例` / `完整测试用例` / `测试计划` / `测试报告` / `根据需求生成测试` / `分析这个 PRD` 等完整测试设计相关词语时，默认走本仓库 `qa-doc-generator`，产出到 `test-docs/`
 - 如果用户明确指定 skill、产物格式或输出目录，以用户显式指定为准；如果一句话同时包含 BDD 和完整测试用例但目标不清，先确认再执行
 
@@ -94,7 +94,7 @@ test-bdd-prd -> test-bdd-case -> test-bdd-bdd
 默认工作目录：
 
 ```text
-bdd-docs/
+bdd-docs/<版本号>/<需求包或任务目录>/
 ```
 
 ---
@@ -376,7 +376,9 @@ generate-test-cases/
 ├── test-docs/             ← 📦 结构化测试用例产物
 │   └── v1.0.0/
 │       └── login-feature/
-├── bdd-docs/              ← 🥒 BDD / Gherkin 工作目录
+├── bdd-docs/              ← 🥒 BDD / Gherkin 工作目录（按版本归档）
+│   └── v1.0.0/
+│       └── login-feature/
 ├── test_ui_autotest/      ← Playwright 自动化预留目录
 ├── tmp/                   ← 🗂  历史草稿 / 中间版本（可选保留）
 │   └── v1.0.0/

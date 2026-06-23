@@ -50,7 +50,7 @@ git push
 | `.qa/qa-skills.lock` | 团队锁定的 commit |
 | `.qa/env.sh` | `BDD_WORK_ROOT=bdd-docs` |
 | `requirements/` | PRD 输入 |
-| `bdd-docs/` | BDD 产出（01/02/BDD） |
+| `bdd-docs/` | BDD 产出根目录；实际按 `bdd-docs/<版本号>/<需求包或任务目录>/` 归档（01/02/BDD） |
 | `test-docs/` | qa-doc-generator 产出 |
 
 **BDD 全流程示例：**
@@ -58,7 +58,7 @@ git push
 ```
 按 test-bdd-prd → test-bdd-case → test-bdd-bdd：
 - PRD：requirements/...
-- 工作目录：bdd-docs/...
+- 工作目录：bdd-docs/<版本号>/<需求包或任务目录>/...
 每步等我确认。
 ```
 

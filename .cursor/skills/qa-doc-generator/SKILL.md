@@ -12,7 +12,7 @@ compatibility: Requires Python 3
 
 当用户没有明确指定 skill 时，先判断触发词再进入生成流程：
 
-- 提到 `BDD` / `Gherkin` / `feature` / `.feature` / `bdd文件` / `BDD用例` 等 BDD 相关词语时，默认不要使用本 skill，改走 `qa-skills` 链路：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`，产出到 `bdd-docs/`
+- 提到 `BDD` / `Gherkin` / `feature` / `.feature` / `bdd文件` / `BDD用例` 等 BDD 相关词语时，默认不要使用本 skill，改走 `qa-skills` 链路：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`，产出到 `bdd-docs/<版本号>/<需求包或任务目录>/`
 - 提到 `生成测试用例` / `完整测试用例` / `测试计划` / `测试报告` / `根据需求生成测试` / `分析这个 PRD` 等完整测试设计相关词语时，默认使用本 skill，产出到 `test-docs/`
 - 用户明确指定 skill、产物格式或输出目录时，以用户显式指定为准；若同一句同时包含 BDD 与完整测试用例但目标不清，先澄清再执行
 

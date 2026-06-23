@@ -10,5 +10,5 @@
 
 ## Output
 
-- BDD 工作目录: `bdd-docs/V2.8.1_Plan_Moves_Desk_Adjustment_2026_06_23/`
+- BDD 工作目录: `bdd-docs/v2.8.1/V2.8.1_Plan_Moves_Desk_Adjustment_2026_06_23/`
 - 本次重点补充: Figma demo / upgrade 锁定态、Desk 列表字段、Plan Activity 卡片交互细节与 PRD/Figma 差异
