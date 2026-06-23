@@ -95,6 +95,11 @@ UI 元素清单仅在 Step 2 的 `02.*_UI元素清单.md`；Step 3 **不再**另
 - **Node ID** 只能来自**本场景 Frame** 在 `02` 中对应小节（禁止跨 Frame 借 Node）
 - 步骤表建议增加 **Frame Node** 列（审查用）；细则见 `../figma/FIGMA_PIPELINE.md` §6.1
 - 用例顺序：按 **Story** 业务流程（`01` §零-B 顺序）；同 Story 内按 AC；同页按视觉顺序（上→下、左→右）
+- 若步骤是点击操作（`当 用户点击...`），对应 `TEST_ID` 建议使用「**大分类-变量**」格式：
+  - 例：`onboarding-goal-intent-option-profit`
+  - 例：`chat-upload-camera-option`
+  - 动态列表示例：`trackers-found-item-${item.id}`
+  - 原则：大分类稳定，变量可随场景扩展
 
 ### 4. 测试用例规范
 
@@ -110,9 +115,9 @@ UI 元素清单仅在 Step 2 的 `02.*_UI元素清单.md`；Step 3 **不再**另
 1. [精准条件 1]
 2. [精准条件 2]
 
-| 步骤 | 操作 | 预期结果 | UI 元素引用 | Node ID | Frame Node |
-|------|------|----------|-------------|---------|------------|
-| 1 | [通过 INVENTORY_ID 描述操作] | [预期结果] | [INVENTORY_ID] | [Node ID] | [Frame 根，如 32401-9281] |
+| 步骤 | 操作 | 预期结果 | UI 元素引用 | Node ID | Frame Node | SCENE_ID | SCENE_DATA_TESTID |
+|------|------|----------|-------------|---------|------------|----------|-------------------|
+| 1 | [通过 INVENTORY_ID 描述操作] | [预期结果] | [INVENTORY_ID] | [Node ID] | [Frame 根，如 32401-9281] | [如 ONB-001] | [页面路径-模块-scene-场景编号] |
 
 **预期结果：**
 1. [验证点 1]
@@ -139,7 +144,7 @@ UI 元素清单仅在 Step 2 的 `02.*_UI元素清单.md`；Step 3 **不再**另
 
 1. **PRD 业务规则提取清单**（`01` §四；「用例」列填 **Story/AC** 或 TC）
 2. **[模块名称] 业务流程梳理**（含 **模块级 Background 前置**：产品名、登录态、默认入口，供 Step 4 抄写）
-3. **测试场景清单**（含 **Story ID | AC | 关联 Frame**；规划层，与附录 A 行一一对应）
+3. **测试场景清单**（含 **Story ID | AC | 关联 Frame | SCENE_ID | SCENE_DATA_TESTID | SCENE_NODE_SET**；规划层，与附录 A 行一一对应）
 4. **详细测试用例**（**仅**按 `## {Story ID}` + `### AC-xxx` 分章；引用 `02`）
 5. **附录 A：AC 追溯总表（Step 3 Gate，强制）** — 见 §5.1
 6. **覆盖率统计**（Story 级汇总数字；**AC 明细以附录 A 为准**）
@@ -171,6 +176,8 @@ Step 3 标记完成前，须输出并自检：
 - [ ] 01 §四 业务规则表「用例」列均已映射 Story/AC
 - [ ] 无「类文案」、无裸 WR-xxx / NR-xxx 作唯一预期
 - [ ] 已含模块级 Background 前置（产品名 + 入口）
+- [ ] 每条 `### AC-xxx` 用例均绑定 `SCENE_ID` 与唯一 `SCENE_DATA_TESTID`
+- [ ] `SCENE_NODE_SET` 中 node 均可在 `02` 中定位到叶子 Node
 ```
 
 **任一项未通过 → 禁止 Step 4。**

@@ -36,6 +36,14 @@ git push
 
 ## 目录与用法（摘要）
 
+### 默认路由
+
+当用户没有明确指定 skill 时：
+
+- 说到 `BDD` / `Gherkin` / `feature` / `.feature` / `bdd文件` / `BDD用例` 等 BDD 相关词语，默认使用 `qa-skills` 的三步链路：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`
+- 说到 `生成测试用例` / `完整测试用例` / `测试计划` / `测试报告` / `根据需求生成测试` / `分析这个 PRD` 等完整测试设计相关词语，默认使用本仓库 `qa-doc-generator`
+- 用户明确指定 skill、产物格式或输出目录时，以用户显式指定为准
+
 | 路径 | 作用 |
 |------|------|
 | `qa-skills/` | submodule（勿直接改，走 GitLab MR） |

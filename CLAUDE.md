@@ -13,10 +13,10 @@
    - 不存在 → 执行 **Phase 0 首次初始化**：`python3 scripts/memory_manager.py --action init --project $(pwd)`
 2. **生成用例前**（已确定版本与需求包后）：执行 `memory_manager.py --action load-context`，见 `.cursor/skills/qa-doc-generator/references/memory/MEMORY-INTEGRATION.md`
 3. **发布后**：`publish_test_artifacts.py` 会自动写入 `generation-history`，无需重复 `add-record`
-4. **等待用户指令**，常见触发词：
-   - "生成测试用例" / "测试计划" / "测试报告"
-   - "根据需求生成测试" / "分析这个PRD"
-   - 生成并发布用例后会自动进入质检闭环；也可单独说「检测用例质量」仅跑 qa-case-checker
+4. **等待用户指令**，先按以下默认路由判断工作流：
+   - 用户提到 **BDD / Gherkin / feature / `.feature` / bdd文件 / BDD用例** 等相关词，且未明确指定 skill 时，默认走 `qa-skills` 链路：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`，产出到 `bdd-docs/`
+   - 用户提到 **生成测试用例 / 完整测试用例 / 测试计划 / 测试报告 / 根据需求生成测试 / 分析这个PRD** 等完整测试设计相关词，且未明确指定 skill 时，默认走本仓库 `qa-doc-generator`，产出到 `test-docs/`，并在发布后进入 `qa-case-checker` 质检闭环
+   - 若用户明确指定 skill、产物格式或输出目录，则以用户显式指定为准；若同一句同时出现 BDD 与完整测试用例且目标不清，先澄清再执行
 
 ## 项目结构
 
