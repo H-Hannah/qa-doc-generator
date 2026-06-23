@@ -1,0 +1,7 @@
+{
+  "requirement_id": "plaid-integration",
+  "name": "Financial Planner Plaid Integration",
+  "version": "V2.8.0",
+  "status": "draft",
+  "tags": ["后端", "API", "Plaid", "Sync"]
+}

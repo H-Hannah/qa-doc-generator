@@ -1,7 +1,16 @@
-# Tracker TAB 与全屏汇报
+# Brief 页面
+
+> 主 PRD：`V2.7.2-Brief页面.md` · 技术方案：`V2.7.2-Brief.md`  
+> 测试产物：`test-docs/v2.7.2/brief/`
 
 ## 需求背景
-新增 Tracker TAB，增加全屏汇报，以及 Push 能力。
+Brief Tab 替代 News Tab，承载 proactive 卡片流、池子、Track 与 Paywall（详见 Brief 页面 PRD）。
+
+---
+
+## 附录：早期 Figma 提取（Tracker TAB，非本期 Brief 主路径）
+
+以下为早期从 Figma 提取的 Tracker TAB 要点，**与 Brief 页面 PRD 为不同功能**；Tracker 详细用例见 v2.7.1。
 
 ## 需求内容
 从 Figma 提取的内容：

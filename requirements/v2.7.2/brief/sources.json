@@ -5,6 +5,14 @@
       "type": "product_requirement"
     },
     {
+      "path": "V2.7.2-Brief页面.md",
+      "type": "product_requirement"
+    },
+    {
+      "path": "V2.7.2-Brief.md",
+      "type": "technical_spec"
+    },
+    {
       "path": "design/figma-links.md",
       "type": "ui_design"
     }

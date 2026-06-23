@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "path": "README.md",
+      "type": "summary",
+      "description": "需求入口描述"
+    },
+    {
+      "path": "tech/design.md",
+      "type": "tech_design",
+      "description": "后端技术设计文档"
+    }
+  ]
+}
