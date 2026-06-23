@@ -1,0 +1,10 @@
+{
+  "cucumberautocomplete.syncfeatures": "bdd-docs/**/*.feature",
+  "cucumberautocomplete.steps": [
+    "bdd-docs/**/*.steps.js",
+    "bdd-docs/**/step_definitions/*.js",
+    "bdd-docs/**/step_definitions/**/*.js"
+  ],
+  "cucumberautocomplete.strictGherkinCompletion": true,
+  "cucumberautocomplete.smartSnippets": true
+}

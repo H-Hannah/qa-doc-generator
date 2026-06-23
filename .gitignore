@@ -13,3 +13,7 @@ tmp/
 scripts/__pycache__/
 **/__pycache__/
 *.pyc
+# --- qa-skills glue ---
+test_ui_autotest/**/report/
+test_ui_autotest/**/screenshot/
+qa-skills/**/node_modules/
