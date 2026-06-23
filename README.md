@@ -28,6 +28,69 @@
 
 ---
 
+## 新人初始化
+
+首次 clone 后，在仓库根目录只需执行一条命令：
+
+```bash
+./setup-qa-skills.sh
+```
+
+脚本会自动完成：
+
+1. 拉取并初始化 `qa-skills/` submodule
+2. 按 `.qa/qa-skills.lock` 检出团队锁定版本
+3. 注册 `.cursor/skills/` 下的 BDD、Playwright、Figma、审计等技能入口
+4. 创建 `bdd-docs/`、`test_ui_autotest/edgen/` 等必要目录并校验
+
+执行成功后，重开 Cursor 并打开本仓库根目录，即可使用本仓库内置技能。
+
+维护者升级 `qa-skills` 时使用：
+
+```bash
+./setup-qa-skills.sh --bump
+```
+
+更多说明见 `references/QA-SKILLS-INTEGRATION.md`。
+
+---
+
+## 两条常用工作流
+
+### 结构化测试用例
+
+适合从 PRD、技术方案、UI 资料生成测试分析、测试用例、追溯矩阵与 XMind 产物。
+
+在 Cursor Chat 中输入：
+
+```text
+生成测试用例
+```
+
+默认产出目录：
+
+```text
+test-docs/<版本号>/<requirement_id>/
+```
+
+### BDD / Gherkin 用例
+
+适合先做 PRD 规范分析，再生成 02 功能测试用例，最后转为 `.feature` 场景。
+
+在 Cursor Chat 中按顺序使用：
+
+```text
+test-bdd-prd -> test-bdd-case -> test-bdd-bdd
+```
+
+默认工作目录：
+
+```text
+bdd-docs/
+```
+
+---
+
 ## 快速开始
 
 ### 第一步：写入需求
@@ -280,14 +343,21 @@ python3 scripts/publish_test_artifacts.py \
 
 ```
 generate-test-cases/
+├── setup-qa-skills.sh      ← 新人一键初始化 / 同步 qa-skills
+├── .qa/
+│   ├── env.sh              ← 本仓 QA 环境变量
+│   ├── qa-skills.lock      ← 团队锁定的 qa-skills commit
+│   └── playwright.config.json
+├── qa-skills/              ← 外部 QA 技能 submodule（勿直接改）
 ├── .cursor/
 │   └── skills/
 │       ├── qa-doc-generator/    ← 生成用例（Phase 1–3）
 │       │   ├── SKILL.md
 │       │   └── references/      ← analysis / rules / output / memory
-│       └── qa-case-checker/     ← 发布后质检（Phase 3.5，默认自动）
-│           ├── SKILL.md
-│           └── references/      ← CHECK-WORKFLOW / REVIEW-OUTPUT
+│       ├── qa-case-checker/     ← 发布后质检（Phase 3.5，默认自动）
+│       │   ├── SKILL.md
+│       │   └── references/      ← CHECK-WORKFLOW / REVIEW-OUTPUT
+│       └── test-bdd-*           ← qa-skills 注册的 BDD 技能 symlink
 ├── requirements/          ← 📝 将需求文档放在这里
 │   └── v1.0.0/
 │       └── login-feature/
@@ -295,9 +365,11 @@ generate-test-cases/
 │           ├── product/
 │           ├── design/
 │           └── tech/
-├── test-docs/             ← 📦 生成产物按版本与需求包输出到这里
+├── test-docs/             ← 📦 结构化测试用例产物
 │   └── v1.0.0/
 │       └── login-feature/
+├── bdd-docs/              ← 🥒 BDD / Gherkin 工作目录
+├── test_ui_autotest/      ← Playwright 自动化预留目录
 ├── tmp/                   ← 🗂  历史草稿 / 中间版本（可选保留）
 │   └── v1.0.0/
 │       └── login-feature/
@@ -320,6 +392,7 @@ generate-test-cases/
 说明：
 
 - `.cursor/skills/qa-doc-generator/references/` 是测试生成 skill 的权威规则目录，并已按 `analysis/`、`rules/`、`output/`、`memory/` 分层
+- `qa-skills/` 通过 submodule 引入；日常同步执行 `./setup-qa-skills.sh`，不要手动维护 `.cursor/skills/` 下的 symlink
 - 生成并发布用例后，默认执行 `qa-case-checker` 质检闭环，门禁标准见 `qa-doc-generator/references/output/CASE-QUALITY-GATE.md`；产物含 `*-质检报告.md/json`
 - 根目录 `references/` 只保留多个 skill 可能共用的项目级共享文档
 

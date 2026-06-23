@@ -1,0 +1,57 @@
+# qa-skills 接入说明（方案 B）
+
+## 新人 / 日常同步：一条命令
+
+```bash
+./setup-qa-skills.sh
+```
+
+自动完成：
+
+1. `git submodule update --init --recursive`（拉取 `qa-skills`）
+2. 按 `.qa/qa-skills.lock` 检出固定版本
+3. 注册 `.cursor/skills/` 下 8 个技能 symlink
+4. 校验 `test-bdd-prd/SKILL.md` 可读
+
+然后 **重开 Cursor**（打开本仓库根目录）。
+
+---
+
+## 维护者升级 qa-skills 版本
+
+```bash
+./setup-qa-skills.sh --bump
+git add .qa/qa-skills.lock qa-skills
+git commit -m "chore: bump qa-skills"
+git push
+```
+
+团队其他人 `git pull` 后同样只跑：
+
+```bash
+./setup-qa-skills.sh
+```
+
+---
+
+## 目录与用法（摘要）
+
+| 路径 | 作用 |
+|------|------|
+| `qa-skills/` | submodule（勿直接改，走 GitLab MR） |
+| `.qa/qa-skills.lock` | 团队锁定的 commit |
+| `.qa/env.sh` | `BDD_WORK_ROOT=bdd-docs` |
+| `requirements/` | PRD 输入 |
+| `bdd-docs/` | BDD 产出（01/02/BDD） |
+| `test-docs/` | qa-doc-generator 产出 |
+
+**BDD 全流程示例：**
+
+```
+按 test-bdd-prd → test-bdd-case → test-bdd-bdd：
+- PRD：requirements/...
+- 工作目录：bdd-docs/...
+每步等我确认。
+```
+
+遗留 `.cursor/skills/qa_bdd_generation/` 勿用于新任务。

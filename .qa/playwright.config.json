@@ -1,0 +1,30 @@
+{
+  "_comment": "Playwright 暂未启用；启用前请确认 baseUrl 并执行: source .qa/env.sh && cd $PLAYWRIGHT_SKILL_DIR && npm run setup",
+  "workspaceRoot": "/Users/nancy/local_project/generate-test-cases",
+  "outputSubdir": "test_ui_autotest/edgen",
+  "generatedDir": "test_ui_autotest/edgen/generated",
+  "generated": { "persist": "on" },
+  "baseUrl": "https://edgen.beta.edgen.tech",
+  "pages": {
+    "desk": "/desk",
+    "chat": "/chat",
+    "plan": "/plan"
+  },
+  "featureDir": "test_ui_autotest/edgen/features",
+  "featureSuites": {},
+  "auth": {
+    "storageState": {
+      "path": "/tmp/playwright-auth-storage-edgen",
+      "ttl": 43200
+    }
+  },
+  "browser": {
+    "launch": { "headless": false, "channel": "chrome" },
+    "persistentContext": {
+      "tempDirBase": "/tmp/playwright-profiles",
+      "profileName": "bdd-edgen"
+    }
+  },
+  "screenshot": { "enabled": true },
+  "report": { "enabled": true, "autoOpen": false }
+}
