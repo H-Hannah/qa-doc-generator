@@ -36,13 +36,21 @@ git push
 
 ## 目录与用法（摘要）
 
+### 默认路由
+
+当用户没有明确指定 skill 时：
+
+- 说到 `BDD` / `Gherkin` / `feature` / `.feature` / `bdd文件` / `BDD用例` 等 BDD 相关词语，默认使用 `qa-skills` 的三步链路：`test-bdd-prd` → `test-bdd-case` → `test-bdd-bdd`
+- 说到 `生成测试用例` / `完整测试用例` / `测试计划` / `测试报告` / `根据需求生成测试` / `分析这个 PRD` 等完整测试设计相关词语，默认使用本仓库 `qa-doc-generator`
+- 用户明确指定 skill、产物格式或输出目录时，以用户显式指定为准
+
 | 路径 | 作用 |
 |------|------|
 | `qa-skills/` | submodule（勿直接改，走 GitLab MR） |
 | `.qa/qa-skills.lock` | 团队锁定的 commit |
 | `.qa/env.sh` | `BDD_WORK_ROOT=bdd-docs` |
 | `requirements/` | PRD 输入 |
-| `bdd-docs/` | BDD 产出（01/02/BDD） |
+| `bdd-docs/` | BDD 产出根目录；实际按 `bdd-docs/<版本号>/<需求包或任务目录>/` 归档（01/02/BDD） |
 | `test-docs/` | qa-doc-generator 产出 |
 
 **BDD 全流程示例：**
@@ -50,7 +58,7 @@ git push
 ```
 按 test-bdd-prd → test-bdd-case → test-bdd-bdd：
 - PRD：requirements/...
-- 工作目录：bdd-docs/...
+- 工作目录：bdd-docs/<版本号>/<需求包或任务目录>/...
 每步等我确认。
 ```
 

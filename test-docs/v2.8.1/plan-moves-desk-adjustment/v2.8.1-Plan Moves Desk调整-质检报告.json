@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-06-23T17:08:00+08:00",
+  "version": "v2.8.1",
+  "requirement_id": "plan-moves-desk-adjustment",
+  "requirement_name": "Plan Moves Desk调整",
+  "cases_json": "test-docs/v2.8.1/plan-moves-desk-adjustment/v2.8.1-Plan Moves Desk调整-测试用例.json",
+  "verdict": "pass_with_warnings",
+  "score": 88,
+  "round": 1,
+  "gates": {
+    "G1": {
+      "status": "pass",
+      "detail": "PRD/Figma 中可测验收点已覆盖，覆盖 Desk 入口与列表、Plan Activity Banner、Calendar、反馈弹窗、改名、Demo/锁定态、异常降级与埋点"
+    },
+    "G2": {
+      "status": "pass",
+      "detail": "覆盖 ST/EG/BVA/EP；高风险链路使用 ST + BVA 或 ST + EG 组合"
+    },
+    "G3": {
+      "status": "pass",
+      "detail": "P0 6 条(16.7%)略高于 10-15%但符合核心链路较多的发布风险；P1 16 条，P2 11 条，P3 3 条"
+    },
+    "G4": {
+      "status": "pass",
+      "detail": "步骤与预期成对，动作明确，可手工执行并可映射自动化断言"
+    },
+    "G5": {
+      "status": "pass",
+      "detail": "用例均追溯到 PRD、重新拉取的 Figma 交互，或通用列表/异常/埋点规则补充"
+    },
+    "G6": {
+      "status": "pass",
+      "detail": "统一使用 Desk、trackers、Plan Activity、Check-ups、Banner、Calendar、Dismiss、Got it 等需求术语"
+    },
+    "G7": {
+      "status": "pass",
+      "detail": "已合并仅数据状态不同的重复场景，保留验证目标不同的交互、边界和异常用例"
+    },
+    "G8": {
+      "status": "warn",
+      "detail": "Figma 与 PRD 存在 Desk 图标、反馈弹窗文案、Monthly review pill、Demo/锁定态范围差异；已在用例备注中标记"
+    },
+    "G9": {
+      "status": "warn",
+      "detail": "未提供技术方案/API 字段定义；后端一致性仅按 PRD 行为补充 unread、dismiss_streak、跨端同步等黑盒用例"
+    },
+    "G10": {
+      "status": "pass",
+      "detail": "覆盖 Desk、Banner、Calendar 加载失败与重试，以及空态、无数据、跨端状态一致性"
+    }
+  },
+  "must_fix": [],
+  "suggestions": [
+    {
+      "dimension": "Interaction",
+      "requirement_ref": "DESK_ENTRY_001",
+      "gap": "PRD W5 提到 Desk icon 待确认是否为 bell，Figma 当前为日历样式",
+      "draft_title": "确认 Desk 入口最终图标后补充 icon 视觉验收"
+    },
+    {
+      "dimension": "Interaction",
+      "requirement_ref": "ACTIVITY_FEEDBACK_002",
+      "gap": "PRD 目标文案为 Want to take another look with Ed?，Figma 当前仍为 Not landing for you? / Tune my preferences with Ed",
+      "draft_title": "确认反馈弹窗终稿文案后更新 UI 精准断言"
+    },
+    {
+      "dimension": "Interaction",
+      "requirement_ref": "ACTIVITY_CALENDAR_004",
+      "gap": "PRD 要求不展示 Monthly review pill，Figma 当前仍展示该 pill",
+      "draft_title": "Figma 修正后复验 D 类 goal review 卡片不展示 Monthly review pill"
+    },
+    {
+      "dimension": "Scope",
+      "requirement_ref": "ACTIVITY_DEMO_001/002",
+      "gap": "Demo/锁定态为 Figma 补充帧，PRD W3 仍待确认是否纳入正式 2.8.1 范围",
+      "draft_title": "确认 Demo/锁定态范围后决定是否保留为正式发版用例"
+    }
+  ],
+  "stats": {
+    "case_count": 36,
+    "priority_distribution": {
+      "P0": 6,
+      "P1": 16,
+      "P2": 11,
+      "P3": 3
+    },
+    "method_distribution": {
+      "ST": 24,
+      "EP": 1,
+      "BVA": 4,
+      "EG": 9
+    },
+    "coverage_rate": "100%",
+    "uncovered_requirements": []
+  },
+  "sources_checked": [
+    "requirements/v2.8.1/plan-moves-desk-adjustment/sources.json",
+    "requirements/v2.8.1/plan-moves-desk-adjustment/design/figma-links.md",
+    "/Users/nancy/Downloads/V2.8.1-Plan Moves+Desk调整.md"
+  ]
+}

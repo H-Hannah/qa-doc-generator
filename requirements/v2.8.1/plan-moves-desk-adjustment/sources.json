@@ -1,0 +1,19 @@
+{
+  "version": "v2.8.1",
+  "requirement_id": "plan-moves-desk-adjustment",
+  "requirement_name": "Plan Moves + Desk 调整",
+  "sources": [
+    {
+      "type": "product",
+      "label": "PRD",
+      "path": "/Users/nancy/Downloads/V2.8.1-Plan Moves+Desk调整.md",
+      "required": true
+    },
+    {
+      "type": "design",
+      "label": "Figma interaction notes",
+      "path": "design/figma-links.md",
+      "required": true
+    }
+  ]
+}
