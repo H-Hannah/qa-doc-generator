@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-06-23T17:08:00+08:00",
+  "checked_at": "2026-06-24T16:45:00+08:00",
   "version": "v2.8.1",
   "requirement_id": "plan-moves-desk-adjustment",
   "requirement_name": "Plan Moves Desk调整",
   "cases_json": "test-docs/v2.8.1/plan-moves-desk-adjustment/v2.8.1-Plan Moves Desk调整-测试用例.json",
   "verdict": "pass_with_warnings",
-  "score": 88,
-  "round": 1,
+  "score": 91,
+  "round": 2,
   "gates": {
     "G1": {
       "status": "pass",
-      "detail": "PRD/Figma 中可测验收点已覆盖，覆盖 Desk 入口与列表、Plan Activity Banner、Calendar、反馈弹窗、改名、Demo/锁定态、异常降级与埋点"
+      "detail": "PRD/Figma/技术方案中可测验收点已覆盖，覆盖 Desk、Plan Activity UI、completed 动作、tracker_record 查询、domain 过滤、notify 更新、异常降级与埋点"
     },
     "G2": {
       "status": "pass",
-      "detail": "覆盖 ST/EG/BVA/EP；高风险链路使用 ST + BVA 或 ST + EG 组合"
+      "detail": "覆盖 ST/EG/BVA/EP；接口幂等、权限、domain 过滤等高风险链路使用 ST + BVA 或 ST + EG 组合"
     },
     "G3": {
       "status": "pass",
-      "detail": "P0 6 条(16.7%)略高于 10-15%但符合核心链路较多的发布风险；P1 16 条，P2 11 条，P3 3 条"
+      "detail": "P0 8 条，P1 25 条，P2 13 条，P3 3 条；P0/P1 偏高但符合后端 P0 能力补充后的联调风险"
     },
     "G4": {
       "status": "pass",
@@ -27,11 +27,11 @@
     },
     "G5": {
       "status": "pass",
-      "detail": "用例均追溯到 PRD、重新拉取的 Figma 交互，或通用列表/异常/埋点规则补充"
+      "detail": "用例均追溯到当前有效 PRD、Figma 交互、技术方案，或通用列表/异常/埋点规则补充"
     },
     "G6": {
       "status": "pass",
-      "detail": "统一使用 Desk、trackers、Plan Activity、Check-ups、Banner、Calendar、Dismiss、Got it 等需求术语"
+      "detail": "统一使用 Desk、trackers、Plan Activity、Check-ups、Banner、Calendar、Dismiss、Got it、USER_ACTION、domain、tracker_record 等术语"
     },
     "G7": {
       "status": "pass",
@@ -42,12 +42,12 @@
       "detail": "Figma 与 PRD 存在 Desk 图标、反馈弹窗文案、Monthly review pill、Demo/锁定态范围差异；已在用例备注中标记"
     },
     "G9": {
-      "status": "warn",
-      "detail": "未提供技术方案/API 字段定义；后端一致性仅按 PRD 行为补充 unread、dismiss_streak、跨端同步等黑盒用例"
+      "status": "pass",
+      "detail": "已按技术方案补充 POST/GET /v2/tracker/records、domain 字段、USER_ACTION 幂等、MQ 投递、notify 更新、鉴权与参数异常"
     },
     "G10": {
       "status": "pass",
-      "detail": "覆盖 Desk、Banner、Calendar 加载失败与重试，以及空态、无数据、跨端状态一致性"
+      "detail": "覆盖 Desk、Banner、Calendar 加载失败与重试，以及接口鉴权、参数错误、owner 越权、非 USER_ACTION 更新拒绝"
     }
   },
   "must_fix": [],
@@ -75,21 +75,27 @@
       "requirement_ref": "ACTIVITY_DEMO_001/002",
       "gap": "Demo/锁定态为 Figma 补充帧，PRD W3 仍待确认是否纳入正式 2.8.1 范围",
       "draft_title": "确认 Demo/锁定态范围后决定是否保留为正式发版用例"
+    },
+    {
+      "dimension": "Source",
+      "requirement_ref": "PRD",
+      "gap": "用户提供的 /Users/nancy/Downloads/V2.8.1-Plan Moves+Desk调整 (1).md 实际为 GitHub 404/HTML 页面，无法作为有效 PRD 源替换当前需求包 PRD",
+      "draft_title": "重新提供可读的最新版 PRD Markdown 后再次对比 PRD 差异"
     }
   ],
   "stats": {
-    "case_count": 36,
+    "case_count": 49,
     "priority_distribution": {
-      "P0": 6,
-      "P1": 16,
-      "P2": 11,
+      "P0": 8,
+      "P1": 25,
+      "P2": 13,
       "P3": 3
     },
     "method_distribution": {
-      "ST": 24,
-      "EP": 1,
-      "BVA": 4,
-      "EG": 9
+      "ST": 31,
+      "EP": 2,
+      "BVA": 7,
+      "EG": 15
     },
     "coverage_rate": "100%",
     "uncovered_requirements": []
@@ -97,6 +103,7 @@
   "sources_checked": [
     "requirements/v2.8.1/plan-moves-desk-adjustment/sources.json",
     "requirements/v2.8.1/plan-moves-desk-adjustment/design/figma-links.md",
-    "/Users/nancy/Downloads/V2.8.1-Plan Moves+Desk调整.md"
+    "/Users/nancy/Downloads/V2.8.1-Plan Moves+Desk调整.md",
+    "/Users/nancy/Downloads/design (19).md"
   ]
 }

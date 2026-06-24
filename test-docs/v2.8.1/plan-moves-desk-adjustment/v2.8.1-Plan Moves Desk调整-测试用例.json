@@ -1,10 +1,15 @@
 [
   {
-    "模块": ["Desk", "顶部入口"],
+    "模块": [
+      "Desk",
+      "顶部入口"
+    ],
     "用例标题": "从任一一级 tab 点击 Desk 入口进入 trackers 列表",
     "优先级": "P0",
     "需求ID": "DESK_ENTRY_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 分别进入 Brief、Invest、Plan、Chat 任一一级 tab",
@@ -19,11 +24,16 @@
     "备注": "Figma 当前为日历样式入口图标；PRD W5 待确认是否改 bell"
   },
   {
-    "模块": ["Desk", "顶部入口"],
+    "模块": [
+      "Desk",
+      "顶部入口"
+    ],
     "用例标题": "Desk 入口按 unread 计数展示红点且不展示数字",
     "优先级": "P1",
     "需求ID": "DESK_ENTRY_002",
-    "设计方法": ["EP"],
+    "设计方法": [
+      "EP"
+    ],
     "步骤": [
       {
         "操作": "1. 构造 unread 信号计数大于 0 的账号并进入任一一级 tab",
@@ -37,11 +47,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Desk", "trackers列表"],
+    "模块": [
+      "Desk",
+      "trackers列表"
+    ],
     "用例标题": "展示 trackers 列表字段与 Active Paused 排序",
     "优先级": "P0",
     "需求ID": "DESK_LIST_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 使用同时存在 Active 与 Paused trackers 的账号进入 Desk",
@@ -56,11 +71,16 @@
     "备注": "Figma 示例包含 Rank Movement、Earnings Call、Alpha Picks、News、Technical Signals"
   },
   {
-    "模块": ["Desk", "trackers列表"],
+    "模块": [
+      "Desk",
+      "trackers列表"
+    ],
     "用例标题": "有新 signal 的 tracker 行展示未读 dot 并在进入详情后消失",
     "优先级": "P1",
     "需求ID": "DESK_LIST_002",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 进入存在 has_new=true tracker 的 Desk 列表",
@@ -78,11 +98,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Desk", "空态"],
+    "模块": [
+      "Desk",
+      "空态"
+    ],
     "用例标题": "从未创建 tracker 时展示 Desk 空态和推荐入口",
     "优先级": "P1",
     "需求ID": "DESK_EMPTY_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "用户从未创建过 tracker",
     "步骤": [
       {
@@ -97,11 +122,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Desk", "创建tracker入口"],
+    "模块": [
+      "Desk",
+      "创建tracker入口"
+    ],
     "用例标题": "非空态列表底部 Tell Ed to watch something 拉起 chat 创建链路",
     "优先级": "P1",
     "需求ID": "DESK_CREATE_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "用户至少创建过 1 个 tracker 并进入 Desk 非空态列表",
     "步骤": [
       {
@@ -116,11 +146,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Desk", "异常态"],
+    "模块": [
+      "Desk",
+      "异常态"
+    ],
     "用例标题": "trackers 列表加载失败展示可重试错误卡",
     "优先级": "P2",
     "需求ID": "DESK_ERROR_001",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 模拟 trackers 列表接口超时 3s 或返回错误后进入 Desk",
@@ -134,11 +169,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "子tab命名"],
+    "模块": [
+      "Plan Activity",
+      "子tab命名"
+    ],
     "用例标题": "Plan 子 tab 展示 Activity 与 Check-ups 并移除旧名",
     "优先级": "P0",
     "需求ID": "PLAN_RENAME_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 进入 Plan tab",
@@ -152,11 +192,17 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "Banner 固定最多展示 5 张且 A 类优先 B 类倒序补位",
     "优先级": "P0",
     "需求ID": "ACTIVITY_BANNER_001",
-    "设计方法": ["ST", "BVA"],
+    "设计方法": [
+      "ST",
+      "BVA"
+    ],
     "步骤": [
       {
         "操作": "1. 准备超过 5 张 Banner 候选卡，包含 A 类未激活 goal todo 与 B 类过去 7 天 event tracker 信号",
@@ -170,11 +216,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "Banner 少于 5 张候选卡时按实际数量展示",
     "优先级": "P2",
     "需求ID": "ACTIVITY_BANNER_002",
-    "设计方法": ["BVA"],
+    "设计方法": [
+      "BVA"
+    ],
     "步骤": [
       {
         "操作": "1. 准备 1 至 4 张可展示 Banner 候选卡并进入 Activity",
@@ -184,11 +235,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "A 类未激活 goal todo 展示 Set goal 和 Dismiss 语义次动作",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_003",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "Banner 中存在 A 类未激活 goal todo",
     "步骤": [
       {
@@ -199,11 +255,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "点击 A 类 Set goal 成功后移除卡片并补位",
     "优先级": "P0",
     "需求ID": "ACTIVITY_BANNER_004",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "Banner 中存在 A 类未激活 goal todo",
     "步骤": [
       {
@@ -218,11 +279,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "B 类 event tracker 信号展示 Got it 与 tracker subtitle",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_005",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "Banner 中存在 B 类 event tracker 信号",
     "步骤": [
       {
@@ -233,11 +299,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "点击 B 类 Got it 后卡片转已完成态并保留",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_006",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "Banner 中存在 B 类 event tracker 信号",
     "步骤": [
       {
@@ -248,11 +319,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Banner"],
+    "模块": [
+      "Plan Activity",
+      "Banner"
+    ],
     "用例标题": "点击 Banner Dismiss 或 Not now 后永久移除并计入连续 Dismiss",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_007",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 对 A 类或 B 类 Banner 卡点击 Dismiss 或 Not now",
@@ -263,11 +339,16 @@
     "备注": "Figma 中存在 Not now 和 Dismiss 文案差异，行为统一按 Dismiss"
   },
   {
-    "模块": ["Plan Activity", "Banner空态"],
+    "模块": [
+      "Plan Activity",
+      "Banner空态"
+    ],
     "用例标题": "Banner 无候选内容时展示 More ways to plan 承接区",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_EMPTY_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "无 A 类未激活 goal todo，且无过去 7 天 B 类 event tracker 信号",
     "步骤": [
       {
@@ -286,11 +367,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Calendar"],
+    "模块": [
+      "Plan Activity",
+      "Calendar"
+    ],
     "用例标题": "日历默认展示今天所在自然周和事件列表",
     "优先级": "P0",
     "需求ID": "ACTIVITY_CALENDAR_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 以有 schedule 与 chat_trigger 事件的账号进入 Activity",
@@ -304,11 +390,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Calendar"],
+    "模块": [
+      "Plan Activity",
+      "Calendar"
+    ],
     "用例标题": "C 类 schedule 点击 I've completed 后转已完成态保留",
     "优先级": "P1",
     "需求ID": "ACTIVITY_CALENDAR_002",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "日历区存在 C 类 schedule 事件",
     "步骤": [
       {
@@ -319,11 +410,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Calendar"],
+    "模块": [
+      "Plan Activity",
+      "Calendar"
+    ],
     "用例标题": "C 类 schedule 点击 Dismiss 或 Not now 后移除",
     "优先级": "P1",
     "需求ID": "ACTIVITY_CALENDAR_003",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "日历区存在 C 类 schedule 事件",
     "步骤": [
       {
@@ -334,11 +430,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Calendar"],
+    "模块": [
+      "Plan Activity",
+      "Calendar"
+    ],
     "用例标题": "D 类 goal review 仅展示 Review 且不展示 Monthly review pill",
     "优先级": "P1",
     "需求ID": "ACTIVITY_CALENDAR_004",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "日历区存在 D 类 chat_trigger goal review 事件",
     "步骤": [
       {
@@ -354,11 +455,16 @@
     "备注": "Figma 当前仍出现 Monthly review pill，按 PRD 标记为需修正差异"
   },
   {
-    "模块": ["Plan Activity", "Calendar"],
+    "模块": [
+      "Plan Activity",
+      "Calendar"
+    ],
     "用例标题": "日历自然周最多向前向后各切 4 周并在边界禁用按钮",
     "优先级": "P1",
     "需求ID": "ACTIVITY_CALENDAR_005",
-    "设计方法": ["BVA"],
+    "设计方法": [
+      "BVA"
+    ],
     "步骤": [
       {
         "操作": "1. 在日历区连续点击下一周按钮",
@@ -372,11 +478,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Calendar"],
+    "模块": [
+      "Plan Activity",
+      "Calendar"
+    ],
     "用例标题": "点击日期条某日只滑动定位不筛选列表",
     "优先级": "P2",
     "需求ID": "ACTIVITY_CALENDAR_006",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "当前自然周多日均有事件",
     "步骤": [
       {
@@ -387,11 +498,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Calendar空态"],
+    "模块": [
+      "Plan Activity",
+      "Calendar空态"
+    ],
     "用例标题": "当前自然周无事件时展示日历空态且保留切换能力",
     "优先级": "P2",
     "需求ID": "ACTIVITY_CALENDAR_EMPTY_001",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "前置条件": "当前自然周无任何 schedule 或 chat_trigger 事件",
     "步骤": [
       {
@@ -402,11 +518,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "异常态"],
+    "模块": [
+      "Plan Activity",
+      "异常态"
+    ],
     "用例标题": "Banner 接口失败时仅 Banner 区展示错误且日历不受影响",
     "优先级": "P2",
     "需求ID": "ACTIVITY_ERROR_001",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 模拟 Banner 接口超时 3s 或返回错误，日历接口正常",
@@ -416,11 +537,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "异常态"],
+    "模块": [
+      "Plan Activity",
+      "异常态"
+    ],
     "用例标题": "日历接口失败时仅日历区展示错误且 Banner 不受影响",
     "优先级": "P2",
     "需求ID": "ACTIVITY_ERROR_002",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 模拟日历接口超时 3s 或返回错误，Banner 接口正常",
@@ -430,11 +556,17 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "反馈弹窗"],
+    "模块": [
+      "Plan Activity",
+      "反馈弹窗"
+    ],
     "用例标题": "连续 Dismiss 三次触发 ov-pm-feedback 并重置计数",
     "优先级": "P1",
     "需求ID": "ACTIVITY_FEEDBACK_001",
-    "设计方法": ["ST", "BVA"],
+    "设计方法": [
+      "ST",
+      "BVA"
+    ],
     "步骤": [
       {
         "操作": "1. 在 Activity 中连续对 A/B/C 类卡片执行 Dismiss，使 dismiss_streak 达到 3",
@@ -448,11 +580,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "反馈弹窗"],
+    "模块": [
+      "Plan Activity",
+      "反馈弹窗"
+    ],
     "用例标题": "反馈弹窗按 PRD 目标文案引导用户复盘 goal 和 todo",
     "优先级": "P1",
     "需求ID": "ACTIVITY_FEEDBACK_002",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "步骤": [
       {
         "操作": "1. 触发 ov-pm-feedback 弹窗",
@@ -463,11 +600,16 @@
     "备注": "Figma 当前仍为旧偏好调优文案"
   },
   {
-    "模块": ["Plan Activity", "反馈弹窗"],
+    "模块": [
+      "Plan Activity",
+      "反馈弹窗"
+    ],
     "用例标题": "点击反馈弹窗 CTA 跳转 Chat 并生成预填对话",
     "优先级": "P1",
     "需求ID": "ACTIVITY_FEEDBACK_003",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "已展示 ov-pm-feedback 弹窗",
     "步骤": [
       {
@@ -478,11 +620,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "反馈弹窗"],
+    "模块": [
+      "Plan Activity",
+      "反馈弹窗"
+    ],
     "用例标题": "关闭反馈弹窗不进入 Chat 且不提交反馈",
     "优先级": "P2",
     "需求ID": "ACTIVITY_FEEDBACK_004",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "前置条件": "已展示 ov-pm-feedback 弹窗",
     "步骤": [
       {
@@ -493,11 +640,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "Demo/锁定态"],
+    "模块": [
+      "Plan Activity",
+      "Demo/锁定态"
+    ],
     "用例标题": "未完成 check-up 时展示 Activity demo 引导开始体检",
     "优先级": "P2",
     "需求ID": "ACTIVITY_DEMO_001",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "用户未完成 check-up",
     "步骤": [
       {
@@ -509,11 +661,16 @@
     "备注": "PRD W3 待确认是否纳入正式范围，Figma 已画"
   },
   {
-    "模块": ["Plan Activity", "Demo/锁定态"],
+    "模块": [
+      "Plan Activity",
+      "Demo/锁定态"
+    ],
     "用例标题": "未付费时展示 Activity upgrade 锁定引导",
     "优先级": "P2",
     "需求ID": "ACTIVITY_DEMO_002",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "用户未付费",
     "步骤": [
       {
@@ -525,11 +682,16 @@
     "备注": "PRD W3 待确认是否纳入正式范围，Figma 已画"
   },
   {
-    "模块": ["Plan Activity", "Demo/锁定态"],
+    "模块": [
+      "Plan Activity",
+      "Demo/锁定态"
+    ],
     "用例标题": "关闭 Activity demo 或 locked demo 返回上一级入口",
     "优先级": "P3",
     "需求ID": "ACTIVITY_DEMO_003",
-    "设计方法": ["ST"],
+    "设计方法": [
+      "ST"
+    ],
     "前置条件": "用户位于 Activity demo 或 locked demo 态",
     "步骤": [
       {
@@ -540,11 +702,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "跨端同步"],
+    "模块": [
+      "Plan Activity",
+      "跨端同步"
+    ],
     "用例标题": "完成或移除卡片后多端状态保持一致",
     "优先级": "P2",
     "需求ID": "ACTIVITY_SYNC_001",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 在设备 A 对 Banner 或日历事件执行 Got it、I've completed、Dismiss、Set goal 或 Review",
@@ -558,11 +725,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["Plan Activity", "改名引用"],
+    "模块": [
+      "Plan Activity",
+      "改名引用"
+    ],
     "用例标题": "上游引用旧子 tab 名称时统一替换为 Activity 与 Check-ups",
     "优先级": "P2",
     "需求ID": "PLAN_RENAME_002",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 查看 onboarding 文案、空态文案、报告页跳转引导、push 文案模板等可能引用 Plan 子 tab 的入口",
@@ -572,11 +744,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["埋点", "Desk"],
+    "模块": [
+      "埋点",
+      "Desk"
+    ],
     "用例标题": "Desk 入口与列表关键行为触发埋点",
     "优先级": "P3",
     "需求ID": "DESK_EVENT_001",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 依次触发 Desk 入口点击、Desk 曝光、tracker 行点击、未读 dot 曝光、底部 Tell Ed CTA 点击、加载失败",
@@ -586,11 +763,16 @@
     "标签": "APP"
   },
   {
-    "模块": ["埋点", "Plan Activity"],
+    "模块": [
+      "埋点",
+      "Plan Activity"
+    ],
     "用例标题": "Plan Activity Banner 与 Calendar 关键行为触发埋点",
     "优先级": "P3",
     "需求ID": "ACTIVITY_EVENT_001",
-    "设计方法": ["EG"],
+    "设计方法": [
+      "EG"
+    ],
     "步骤": [
       {
         "操作": "1. 依次触发 Activity 曝光、Banner 卡曝光、Set goal、Got it、Dismiss、Calendar 曝光、I've completed、Review、周切换、日期点击、反馈弹窗展示与提交",
@@ -598,5 +780,345 @@
       }
     ],
     "标签": "APP"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-domain"
+    ],
+    "用例标题": "创建 goal 和 tracker 时写入 domain 并同步到 tracker_record",
+    "优先级": "P1",
+    "需求ID": "TECH_DOMAIN_001",
+    "设计方法": [
+      "ST"
+    ],
+    "前置条件": "技术方案已新增 tracker_goal.domain 与 tracker_record.domain 字段，枚举为 FINANCE / INVEST / OTHER",
+    "步骤": [
+      {
+        "操作": "1. 分别创建 FINANCE、INVEST、OTHER 三类 goal 和对应 tracker",
+        "预期": "1. tracker_goal.domain 按业务领域写入 FINANCE / INVEST / OTHER；tracker 与 goal 的领域关系一致"
+      },
+      {
+        "操作": "2. 通过 createTrackerRecord 为对应 tracker 写入 record",
+        "预期": "2. tracker_record.domain 自动补全为所属 tracker_goal.domain；不依赖 GoalDimension 推导"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 F-0 / §4.2 / §4.4.1 / §4.4.4"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-Ive completed"
+    ],
+    "用例标题": "I've completed 调用 POST /v2/tracker/records 成功写入 USER_ACTION record",
+    "优先级": "P0",
+    "需求ID": "TECH_COMPLETED_001",
+    "设计方法": [
+      "ST"
+    ],
+    "前置条件": "用户已登录，Calendar 中存在 C 类 schedule 事件，前端持有 tracker_id 与 schedule_at",
+    "步骤": [
+      {
+        "操作": "1. 点击 C 类事件 I've completed，并调用 POST /v2/tracker/records，传入 tracker_id、schedule_at、title",
+        "预期": "1. OpenSocial 从 JWT 解析 ownerId，内部生成 recordId=trackerId_scheduleAt，设置 eventType=USER_ACTION"
+      },
+      {
+        "操作": "2. 查询该 recordId 对应 tracker_record",
+        "预期": "2. tracker_record 存在，event_type=USER_ACTION，domain 与 tracker_goal.domain 一致；接口返回 201 与 record_id"
+      },
+      {
+        "操作": "3. 重新查询 Calendar 数据",
+        "预期": "3. 对应 schedule 事件展示为已完成态并保留在当周列表"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 F-1 / §3.2.2 / §4.1.4 / 验收标准 1"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-Ive completed"
+    ],
+    "用例标题": "I've completed 重复提交保持幂等并返回同一 record_id",
+    "优先级": "P1",
+    "需求ID": "TECH_COMPLETED_002",
+    "设计方法": [
+      "BVA",
+      "EG"
+    ],
+    "前置条件": "同一用户同一 tracker_id + schedule_at 已成功提交过一次 USER_ACTION record",
+    "步骤": [
+      {
+        "操作": "1. 对同一 C 类 schedule 事件重复点击 I've completed 或因弱网重试重复调用 POST /v2/tracker/records",
+        "预期": "1. 服务端返回同一 record_id，不新增重复 tracker_record"
+      },
+      {
+        "操作": "2. 检查消息与 tracker 状态副作用",
+        "预期": "2. 不因重复提交造成重复完成态、重复计数或重复污染 tracker latest 字段；接口整体表现为幂等成功"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §1.4 US-1 边界条件 / §4.4.2"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-Ive completed"
+    ],
+    "用例标题": "I've completed 写入时校验 tracker owner 权限",
+    "优先级": "P1",
+    "需求ID": "TECH_COMPLETED_003",
+    "设计方法": [
+      "EG"
+    ],
+    "前置条件": "用户已登录，测试环境可构造不存在 tracker 或不属于当前 owner 的 tracker_id",
+    "步骤": [
+      {
+        "操作": "1. 使用不存在的 tracker_id 调用 POST /v2/tracker/records",
+        "预期": "1. 接口返回 404，不写入 tracker_record，不发送 MQ"
+      },
+      {
+        "操作": "2. 使用属于其他 owner 的 tracker_id 调用 POST /v2/tracker/records",
+        "预期": "2. 接口返回 403，不写入 tracker_record，不泄露其他用户 tracker 信息"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §1.4 US-1 异常路径 / §5 安全"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-Ive completed"
+    ],
+    "用例标题": "USER_ACTION record 创建后更新 tracker latest 字段并触发 ED_AI 投递链路",
+    "优先级": "P1",
+    "需求ID": "TECH_COMPLETED_004",
+    "设计方法": [
+      "ST",
+      "EG"
+    ],
+    "前置条件": "ONS、LiteFlow proactiveEventChain、delivery-strategies 中 USER_ACTION 策略、Perplexica 投递配置均已启用",
+    "步骤": [
+      {
+        "操作": "1. 点击 I've completed 并成功创建 USER_ACTION record",
+        "预期": "1. edgen-tracker 调用 applyLatestRecordToTracker，更新 tracker.last_triggered、next_triggered、triggers_count"
+      },
+      {
+        "操作": "2. 检查 TrackerEvent MQ 与 pipeline 消费",
+        "预期": "2. 发送 eventType=USER_ACTION、eventCategory=user_action、eventId=recordId 且携带 owner_id 的事件；消费幂等后进入 DeliveryHandler 并投递 ED_AI"
+      },
+      {
+        "操作": "3. 缺失 USER_ACTION delivery-strategies 或 owner_id 时复测",
+        "预期": "3. pipeline 不应静默误投给其他用户；应可通过日志/监控定位策略缺失或 owner_direct 召回失败"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §4.4.3 / §4.4.5 / §5 可观测性"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-Got it"
+    ],
+    "用例标题": "B 类 Got it 仅前端本地 completed 态处理且不落 USER_ACTION record",
+    "优先级": "P1",
+    "需求ID": "TECH_GOTIT_001",
+    "设计方法": [
+      "ST"
+    ],
+    "前置条件": "Banner 中存在 B 类 tracker_event 信号卡",
+    "步骤": [
+      {
+        "操作": "1. 点击 B 类卡片 Got it",
+        "预期": "1. 卡片在前端转为已完成态并保留展示"
+      },
+      {
+        "操作": "2. 监听网络请求与后端 tracker_record",
+        "预期": "2. 不调用 POST /v2/tracker/records，不新增 event_type=USER_ACTION 的 tracker_record；不触发 USER_ACTION MQ 投递"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §3.2.1"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-records查询"
+    ],
+    "用例标题": "Plan Banner 通过 GET /v2/tracker/records 拉取 FINANCE 域过去 7 天信号并过滤 USER_ACTION",
+    "优先级": "P0",
+    "需求ID": "TECH_RECORDS_LIST_001",
+    "设计方法": [
+      "ST",
+      "BVA"
+    ],
+    "前置条件": "同一 owner 下存在 FINANCE、INVEST、OTHER 多域 tracker_record，且包含 event_type=USER_ACTION 与非 USER_ACTION 记录",
+    "步骤": [
+      {
+        "操作": "1. 调用 GET /v2/tracker/records?domain=FINANCE&start_time=now-7d&limit=5",
+        "预期": "1. 仅返回 FINANCE 域、created>=now-7d 的非 USER_ACTION records"
+      },
+      {
+        "操作": "2. 查看返回顺序和数量",
+        "预期": "2. records 按 created 倒序返回；最多返回 limit 条，可用于 Banner 固定最多 5 张的 B 类补位"
+      },
+      {
+        "操作": "3. 构造 FINANCE 域 USER_ACTION record 后再次查询",
+        "预期": "3. USER_ACTION record 不出现在 Plan Banner 信号列表中"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 F-2 / §3.2.3 / §4.1.1 / 验收标准 2"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-records查询"
+    ],
+    "用例标题": "owner 聚合 records 查询按 INVEST 和 OTHER domain 隔离返回",
+    "优先级": "P1",
+    "需求ID": "TECH_RECORDS_LIST_002",
+    "设计方法": [
+      "EP"
+    ],
+    "前置条件": "同一 owner 下同时存在 FINANCE、INVEST、OTHER 三类 tracker_record",
+    "步骤": [
+      {
+        "操作": "1. 调用 GET /v2/tracker/records?domain=INVEST",
+        "预期": "1. 仅返回 INVEST 域 records，不返回 FINANCE 或 OTHER records"
+      },
+      {
+        "操作": "2. 调用 GET /v2/tracker/records?domain=OTHER",
+        "预期": "2. 仅返回 OTHER 域 records，不返回 FINANCE 或 INVEST records"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §4.4.1 / 验收标准 3、4"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-records查询"
+    ],
+    "用例标题": "GET /v2/tracker/records enrich_tracker 返回当前页 tracker 与 goal 映射",
+    "优先级": "P1",
+    "需求ID": "TECH_RECORDS_LIST_003",
+    "设计方法": [
+      "ST"
+    ],
+    "前置条件": "owner 聚合 records 查询结果当前页涉及多个 tracker_id 与 goal_id",
+    "步骤": [
+      {
+        "操作": "1. 调用 GET /v2/tracker/records?domain=FINANCE&enrich_tracker=true",
+        "预期": "1. 响应包含当前页 rows，以及 goals map 和 trackers map"
+      },
+      {
+        "操作": "2. 对照 rows 中的 tracker_id 与 goal_id",
+        "预期": "2. goals / trackers 仅包含当前页涉及的精简对象；前端可用其渲染 tracker subtitle 和关联上下文"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §4.1.2 / §4.1.3"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-records查询"
+    ],
+    "用例标题": "GET /v2/tracker/records 仅使用 JWT owner 且拒绝未登录访问",
+    "优先级": "P1",
+    "需求ID": "TECH_RECORDS_LIST_004",
+    "设计方法": [
+      "EG"
+    ],
+    "前置条件": "测试环境存在 ownerA 与 ownerB 的 tracker_record",
+    "步骤": [
+      {
+        "操作": "1. 未登录调用 GET /v2/tracker/records",
+        "预期": "1. 接口返回 401，不返回任何 records"
+      },
+      {
+        "操作": "2. 以 ownerA 登录并尝试通过 query 传 owner_id=ownerB 调用 GET /v2/tracker/records",
+        "预期": "2. 服务端忽略或拒绝 query owner_id 覆写，仅按 JWT ownerA 查询；不返回 ownerB 数据"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 R-1 / §5 安全"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-records查询"
+    ],
+    "用例标题": "GET /v2/tracker/records 非法 query 参数返回 400 且不查询数据",
+    "优先级": "P2",
+    "需求ID": "TECH_RECORDS_LIST_005",
+    "设计方法": [
+      "EG",
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别使用非法 domain、非法 start_time、超出上限的 limit 调用 GET /v2/tracker/records",
+        "预期": "1. 接口返回 400 或约定参数错误，不执行 owner 聚合查询"
+      },
+      {
+        "操作": "2. 使用 limit 边界值和空 domain 调用接口",
+        "预期": "2. 合法边界按分页返回；空 domain 按技术方案约定处理，不发生服务端异常"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §1.4 US-2 异常路径 / §4.1.1"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-notify"
+    ],
+    "用例标题": "notify msg push 支持按 USER_ACTION tracker_record_id 更新消息体",
+    "优先级": "P1",
+    "需求ID": "TECH_NOTIFY_001",
+    "设计方法": [
+      "ST"
+    ],
+    "前置条件": "存在 event_type=USER_ACTION 的 tracker_record，且 ED_AI 需要补充消息数据",
+    "步骤": [
+      {
+        "操作": "1. 调用 PATCH 或 POST /v2/notify/msg/push，传 tracker_record_id 与 event_type=USER_ACTION",
+        "预期": "1. 接口更新指定 tracker_record 对应消息体并返回成功"
+      },
+      {
+        "操作": "2. 再次查询消息或相关 record 展示数据",
+        "预期": "2. 前端可获取更新后的消息数据；只影响指定 tracker_record，不影响其他 record"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 F-3 / §4.1.6 / 验收标准 5"
+  },
+  {
+    "模块": [
+      "Plan Activity",
+      "技术联调-notify"
+    ],
+    "用例标题": "notify msg push 拒绝非 USER_ACTION record 更新",
+    "优先级": "P2",
+    "需求ID": "TECH_NOTIFY_002",
+    "设计方法": [
+      "EG"
+    ],
+    "前置条件": "存在非 USER_ACTION 的 tracker_record，或请求中 event_type 不是 USER_ACTION",
+    "步骤": [
+      {
+        "操作": "1. 使用非 USER_ACTION record 调用 PATCH 或 POST /v2/notify/msg/push",
+        "预期": "1. 接口返回 400 或 403，不更新消息体"
+      },
+      {
+        "操作": "2. 使用不存在的 tracker_record_id 调用接口",
+        "预期": "2. 接口返回 404 或约定错误，不产生新消息或脏数据"
+      }
+    ],
+    "标签": "APP",
+    "备注": "来源: 技术方案 §4.1.6 / 验收标准 5"
   }
 ]
