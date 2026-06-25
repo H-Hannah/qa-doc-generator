@@ -1,0 +1,2222 @@
+[
+  {
+    "模块": [
+      "Invest投资Tab",
+      "入口与导航"
+    ],
+    "用例标题": "点击底部Invest Tab默认进入Activity子Tab",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 点击底部 Tab \"Invest\"",
+        "预期": "1. 进入 Invest 页面"
+      },
+      {
+        "操作": "2. 查看顶部子 Tab 默认选中态",
+        "预期": "2. 默认选中 \"Activity\" 子 Tab(Moves),带下划线高亮"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "MOD-路由",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "入口与导航"
+    ],
+    "用例标题": "Invest三子Tab可切换且互斥展示",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 在 Invest 页面依次点击 Activity / Opportunity / Portfolio",
+        "预期": "1. 每次切换后仅对应子 Tab 内容区刷新,其他子 Tab 内容不残留"
+      },
+      {
+        "操作": "2. 观察当前选中 Tab",
+        "预期": "2. 被点击 Tab 显示下划线选中态"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "MOD-路由",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "入口与导航"
+    ],
+    "用例标题": "顶部栏展示汉堡菜单日历与用户头像入口",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 进入 Invest 任意子 Tab",
+        "预期": "1. 顶部左侧展示汉堡菜单图标"
+      },
+      {
+        "操作": "2. 查看顶部右侧",
+        "预期": "2. 展示日历图标与用户头像/个人中心入口"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "UI-顶部栏",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "入口与导航"
+    ],
+    "用例标题": "PRD称Moves设计稿称Activity文案映射一致",
+    "优先级": "P3",
+    "步骤": [
+      {
+        "操作": "1. 查看子 Tab 文案",
+        "预期": "1. UI 展示 \"Activity\",需求文档称 Moves,测试追溯以 US1 为准"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "术语-Activity",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "无tracker推荐栏"
+    ],
+    "用例标题": "无tracker时Activity仅展示Put Ed to work推荐区",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 使用无任何 tracker 的账号进入 Activity 子 Tab",
+        "预期": "1. 展示 \"Put Ed to work\" 标题与推荐卡片区"
+      },
+      {
+        "操作": "2. 检查页面主体",
+        "预期": "2. 不展示 Scheduled 模块与 Next moves 信号卡片流"
+      },
+      {
+        "操作": "3. 检查是否展示连接外部资产卡",
+        "预期": "3. 不展示连接外部资产卡"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户没有任何 tracker",
+    "需求ID": "US1-S1.1",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "无tracker推荐栏"
+    ],
+    "用例标题": "无tracker推荐栏展示四张行动卡片",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 进入无 tracker 的 Activity 页",
+        "预期": "1. 推荐区展示 4 张行动卡,含 Set Goal / Invest 体检 / Track big moves / Second opinion 等入口(文案以设计稿为准)"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户没有任何 tracker",
+    "需求ID": "US1-S1.1",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "无tracker推荐栏"
+    ],
+    "用例标题": "点击Second opinion卡片跳转Chat并开启Second opinion模式",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 在无 tracker Activity 页点击 \"Second opinion\" 推荐卡",
+        "预期": "1. 跳转 Chat 页面"
+      },
+      {
+        "操作": "2. 查看 Chat 输入区上方模式标签",
+        "预期": "2. 展示 \"Second opinion\" 模式 pill,可关闭"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户没有任何 tracker",
+    "需求ID": "US1-S1.5",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "无tracker推荐栏"
+    ],
+    "用例标题": "点击Invest体检推荐卡跳转Chat带体检预填意图",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 点击 Invest 体检推荐卡",
+        "预期": "1. 跳转 Chat,Ed 抛出投资体检方向引导"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户没有任何 tracker",
+    "需求ID": "US1-S1.5",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "无tracker推荐栏"
+    ],
+    "用例标题": "点击创建tracker推荐卡跳转Chat展示No Trackers推荐",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 点击 Track big moves / 创建 tracker 类推荐卡",
+        "预期": "1. 跳转 Chat"
+      },
+      {
+        "操作": "2. 查看 Chat 推荐内容",
+        "预期": "2. 展示 1-3 条推荐 tracker 及 \"Tell Ed what to watch\""
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户没有任何 tracker",
+    "需求ID": "US1-S1.5",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Scheduled今日待汇报"
+    ],
+    "用例标题": "有tracker且当天有待汇报项时展示Scheduled模块",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 使用有 tracker 且当天存在汇报时点到期 signal 的账号进入 Activity",
+        "预期": "1. 顶部展示 \"Scheduled\" 模块(深青色卡片)"
+      },
+      {
+        "操作": "2. 查看 Scheduled 标题区",
+        "预期": "2. 展示日历图标,\"Scheduled\" 标题及日期角标(如 \"18 Jun\")"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户已有 tracker,当天有待汇报 signal",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Scheduled今日待汇报"
+    ],
+    "用例标题": "Scheduled精简卡仅展示tracker名与signal标题",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 查看 Scheduled 模块内待汇报卡",
+        "预期": "1. 每条卡仅展示来自的 tracker 名与 signal 标题"
+      },
+      {
+        "操作": "2. 检查精简卡内容",
+        "预期": "2. 不含 viz 图,Ed 解读,Toward 行及 \"Talk to Ed about this\" 按钮"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Scheduled 模块有内容",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Scheduled今日待汇报"
+    ],
+    "用例标题": "当天无待汇报项时Scheduled模块整块不渲染",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 使用有 tracker 但当天无待汇报 signal 的账号进入 Activity",
+        "预期": "1. \"Scheduled\" 模块不渲染,无标题无占位无空态文案"
+      },
+      {
+        "操作": "2. 查看页面顶部",
+        "预期": "2. 页面直接从 Next moves 信号卡片流开始"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户已有 tracker,当天无待汇报 signal",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Scheduled今日待汇报"
+    ],
+    "用例标题": "点击Scheduled精简卡进入tracker详情页",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 点击 Scheduled 模块内某条精简卡卡体",
+        "预期": "1. 进入该 signal 关联的 tracker 详情页"
+      },
+      {
+        "操作": "2. 查看详情页信号列表",
+        "预期": "2. 被点击 signal 以展开态置顶"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Scheduled 模块有内容",
+    "需求ID": "US1-S1.3",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Scheduled今日待汇报"
+    ],
+    "用例标题": "Scheduled模块底部View More可展开更多待汇报项",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 当待汇报项超过首屏展示数量时查看 Scheduled 底部",
+        "预期": "1. 展示 \"View More\" 链接与下拉箭头"
+      },
+      {
+        "操作": "2. 点击 \"View More\"",
+        "预期": "2. 展开或加载更多待汇报精简卡"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "待汇报项数量超过首屏",
+    "需求ID": "UI-Scheduled",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Scheduled今日待汇报"
+    ],
+    "用例标题": "Scheduled默认展示三条最新内容，文案结构正确",
+    "优先级": "P3",
+    "步骤": [
+      {
+        "操作": "1. 查看 Scheduled 内卡片",
+        "预期": "1. 支持 Daily portfolio report / Weekly cash sweep / Tax check 等类型,每条为一句摘要文案"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Scheduled 展示多条汇报",
+    "需求ID": "",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "有tracker时展示Next moves信号卡片流",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 使用有 tracker 账号进入 Activity",
+        "预期": "1. Scheduled 下方(或无 Scheduled 时顶部)展示 \"Next moves\" 标题与信号卡片流"
+      },
+      {
+        "操作": "2. 检查无 tracker 推荐栏",
+        "预期": "2. 不展示 Put Ed to work 推荐栏"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "用户已有 tracker",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "信号卡统一结构含头部标题viz解读与Talk to Ed按钮",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 查看任意完整信号卡",
+        "预期": "1. 自上而下含:头部(ticker+tag) / 标题 / viz 图区 / Ed 解读文案 / Toward 行(如有) / 单按钮 \"Talk to Ed about this\""
+      },
+      {
+        "操作": "2. 检查 CTA 按钮数量",
+        "预期": "2. 仅 1 个 \"Talk to Ed about this\" 全宽按钮,无 \"Not now\" 按钮"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号卡片流有数据",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "信号卡片流仅展示近3天内产生的signal",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 构造存在超过 3 天前 signal 的测试数据后进入 Activity",
+        "预期": "1. 信号卡片流不展示超过 3 天的 signal"
+      },
+      {
+        "操作": "2. 进入对应 tracker 详情页 pull 历史",
+        "预期": "2. 超过 3 天的 signal 仍可在详情页回看"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "存在 3 天内外混合 signal",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "BVA"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "已在Scheduled出现的signal不在Next moves重复",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 对比 Scheduled 与 Next moves 列表",
+        "预期": "1. 同一 signal 不在两处同时出现"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Scheduled 与信号流均有数据",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "有tracker但当下无够格signal时展示空态文案",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 使用有 tracker 但当前无够格 signal 的账号进入 Activity",
+        "预期": "1. 信号流区展示兜底文案 \"Nothing needs you right now — Ed's still watching.\""
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "有 tracker 无够格 signal",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "点击信号卡卡体进入tracker详情并置顶展开",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 在 Next moves 点击某信号卡卡体(非按钮区域)",
+        "预期": "1. 进入关联 tracker 详情页"
+      },
+      {
+        "操作": "2. 查看详情页信号排序",
+        "预期": "2. 被点 signal 展开态置于所有信号卡最顶部"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Next moves 有信号卡",
+    "需求ID": "US1-S1.3",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "点击Talk to Ed about this跳转Chat带信号上下文",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 点击信号卡 \"Talk to Ed about this\" 按钮",
+        "预期": "1. 跳转 Chat,携带该 signal 上下文"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Next moves 有信号卡",
+    "需求ID": "US1-S1.4",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "信号卡Ed解读不复述Toward行文案",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看含 Toward 行的信号卡",
+        "预期": "1. Ed 解读只讲发生了什么与对你的影响,不复述 Toward 已写的 goal/tracker 文本"
+      },
+      {
+        "操作": "2. 全文检索解读文案",
+        "预期": "2. 不出现 \"Buy/Sell now\" 等指令性买卖话术"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号卡含 Toward 与 Ed 解读",
+    "需求ID": "US1-S1.2",
+    "设计方法": [
+      "EG"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "Next moves信号卡"
+    ],
+    "用例标题": "信号卡时间戳展示相对时间如7 Days ago",
+    "优先级": "P3",
+    "步骤": [
+      {
+        "操作": "1. 查看信号卡右下角时间戳",
+        "预期": "1. 展示相对时间文案如 \"7 Days ago\""
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "UI-信号卡",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "成交量放量卡展示volbars与{n}x average volume",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 volume_surge 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-volume_surge",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "价格趋势卡展示现价涨跌与迷你走势图",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 price_52w_extreme 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-price_52w_extreme",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "RSI极端卡展示gauge指针与overbought标签",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 ta_rsi_extreme 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-ta_rsi_extreme",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "KDJ极端卡展示gauge与overbought红色区",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 ta_kdj_extreme 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-ta_kdj_extreme",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "MACD交叉卡展示红绿柱与DIF DEA MACD数值",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 ta_macd_cross 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-ta_macd_cross",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "EMA交叉卡展示蜡烛图与EMA7 EMA14双线",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 ta_ema_cross 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-ta_ema_cross",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "看涨看跌meter卡展示Bullish Bearish计数与分段条",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 ta_outlook_bullish 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-ta_outlook_bullish",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "财报卡展示EPS Revenue实际预期与Beat Miss徽章",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 earnings_flash 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-earnings_flash",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "板块轮动卡展示流出流入板块与百分比",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 sector_rotation 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-sector_rotation",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡viz类型"
+    ],
+    "用例标题": "无图event卡仅展示头部标题解读无图表区",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 查看 event 类型为 theme_change 的信号卡",
+        "预期": "1. viz 区域展示设计稿对应图表类型与核心 metric"
+      },
+      {
+        "操作": "2. 检查无图兜底 event",
+        "预期": "2. 无图 event 不展示图表区,仅头部+标题+解读"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "信号流包含该 event 类型",
+    "需求ID": "US1-S1.2-theme_change",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "货架首页"
+    ],
+    "用例标题": "Opportunity首页展示四个官方策略模块",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 切换到 Opportunity 子 Tab",
+        "预期": "1. 进入 Opportunity 货架页"
+      },
+      {
+        "操作": "2. 查看四个策略模块卡",
+        "预期": "2. 依次展示 \"Ed's Alpha Picks\" / \"HK IPO Strategies\" / \"Follow the Legends\" / \"Earnings Plays\""
+      },
+      {
+        "操作": "3. 查看各模块指标区",
+        "预期": "3. Alpha/IPO/Earnings 展示环形 \"88%\" 或 \"+63% avg · YTD\" 等指标;模块底部均有 \"See all ->\" 入口"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "货架首页"
+    ],
+    "用例标题": "同页四模块并存且可区分不串型",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 在同一页依次查看四个模块卡",
+        "预期": "1. 四模块 hero 与 tease 内容各自独立,互不串型"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Ed's Alpha Picks"
+    ],
+    "用例标题": "点击Alpha Pick进入列表页仅浏览无Track无问Ed",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 点击 Alpha Pick 模块",
+        "预期": "1. 进入对应列表页"
+      },
+      {
+        "操作": "2. 查看列表页操作入口",
+        "预期": "2. 可浏览列表,不提供 Track,不提供问 Ed"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "点击IPO模块进入列表页仅浏览",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 点击 IPO 模块进入列表页",
+        "预期": "1. 可浏览,无 Track 与问 Ed 入口"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "点击Earnings Play进入列表页仅浏览",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 点击 Earnings Play 模块进入列表页",
+        "预期": "1. 可浏览,无 Track 与问 Ed 入口"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "大佬持仓列表页可Track大佬",
+    "优先级": "P1",
+    "步骤": [
+      {
+        "操作": "1. 点击大佬持仓模块进入列表页",
+        "预期": "1. 展示可跟投大佬列表"
+      },
+      {
+        "操作": "2. 对某大佬点击 Track",
+        "预期": "2. 按 Brief tracker 大佬逻辑创建追踪,按商业化规则判定是否触发付费墙"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.3",
+    "设计方法": [
+      "ST"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "异常与降级"
+    ],
+    "用例标题": "Opportunity模块或列表加载失败展示错误卡",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 模拟 Opportunity 数据拉取失败",
+        "预期": "1. 展示 inline 错误卡与 \"Retry\",文案如 \"Couldn't load opportunities.\""
+      },
+      {
+        "操作": "2. 点击 Retry",
+        "预期": "2. 重新拉取数据"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.4",
+    "设计方法": [
+      "EG"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "货架首页"
+    ],
+    "用例标题": "Opportunity模块文案不出现下一个10倍等tipster红线用语",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 检查四模块卡与列表页文案",
+        "预期": "1. 落点为贴合目标表述,不出现 \"下一个 10 倍\" / 明确入场点等 advisor 红线用语"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EG"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "货架首页"
+    ],
+    "用例标题": "未付费用户模块tease展示锁与See all N names",
+    "优先级": "P3",
+    "步骤": [
+      {
+        "操作": "1. 使用非会员账号查看 Opportunity 货架",
+        "预期": "1. tease 横滑区展示首个标的如 \"AVGO\" 与 \"40.15% Potential\""
+      },
+      {
+        "操作": "2. 查看后续 tease 卡",
+        "预期": "2. 未解锁标的展示锁图标与 \"Unlock\" 文案"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "合规红线"
+    ],
+    "用例标题": "Activity信号卡全程不出现Buy this now等指令性CTA",
+    "优先级": "P0",
+    "步骤": [
+      {
+        "操作": "1. 遍历 Activity 信号卡 CTA 与解读文案",
+        "预期": "1. 不出现 \"Buy this now\" / 喊入场价 / 预测涨跌等指令性话术"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "PRD-红线",
+    "设计方法": [
+      "EG"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "合规红线"
+    ],
+    "用例标题": "本期Moves不包含Bring Ed in决策工具区",
+    "优先级": "P2",
+    "步骤": [
+      {
+        "操作": "1. 检查 Activity 页面",
+        "预期": "1. 不展示 Compare A vs B / Second opinion 工具区(Second opinion 仅作为无 tracker 推荐卡进 Chat,非 Moves 内嵌工具区)"
+      }
+    ],
+    "标签": "iOS, Android",
+    "需求ID": "PRD-范围",
+    "设计方法": [
+      "EP"
+    ]
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Ed's Alpha Picks"
+    ],
+    "用例标题": "Ed's Alpha Picks模块卡展示副标题与跑赢S&P文案",
+    "优先级": "P1",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 Ed's Alpha Picks 模块卡",
+        "预期": "1. 展示标题 \"Ed's Alpha Picks\" 与副标题 \"Two short-term picks a week — built to catch the swing, not marry the stock.\""
+      },
+      {
+        "操作": "2. 查看绩效区",
+        "预期": "2. 展示折线图与文案 \"Beats S&P 500 by +35.12% over the last 6 months\""
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Ed's Alpha Picks"
+    ],
+    "用例标题": "点击See all进入Ed's Alpha Picks列表页含Active与Track Record Tab",
+    "优先级": "P0",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在货架页点击 Ed's Alpha Picks 模块 \"See all ->\"",
+        "预期": "1. 进入 \"Ed's Alpha Picks\" 列表页"
+      },
+      {
+        "操作": "2. 查看顶部 Tab",
+        "预期": "2. 展示 \"Active\" 与 \"Track Record\" 两个 Tab,默认选中 Active"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Ed's Alpha Picks"
+    ],
+    "用例标题": "Active Tab展示标的卡片含Potential与Entry Stop Loss Current",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Active Tab 查看 pick 卡片",
+        "预期": "1. 展示 ticker(如 AVGO)、公司名、主题 tag(如 \"Brain-Computer Interface (BCI)\")"
+      },
+      {
+        "操作": "2. 查看左侧 Potential 区",
+        "预期": "2. 展示绿色 \"+40.15%\" 与 \"Potential\" 标签"
+      },
+      {
+        "操作": "3. 查看右侧价格网格",
+        "预期": "3. 展示 Entry ~$156 / Stop Loss $153 / Current +19.42%"
+      },
+      {
+        "操作": "4. 查看卡片底部描述",
+        "预期": "4. 展示一句策略描述文案(如 \"Core beneficiary of AI arms race.\")"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Ed's Alpha Picks"
+    ],
+    "用例标题": "Track Record Tab展示Edgen Return与历史表格",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 切换到 Track Record Tab",
+        "预期": "1. 顶部展示 \"Edgen Return\"(如 +265.85%) 与 \"S&P 500\"(如 +80.85%) 及走势折线"
+      },
+      {
+        "操作": "2. 查看汇总文案",
+        "预期": "2. 展示如 \"Followers beat S&P 500 by 127% (180d)\""
+      },
+      {
+        "操作": "3. 查看历史表格",
+        "预期": "3. 表头为 Asset / Entry / AI Potential / Current,行内展示标的与历史收益"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Ed's Alpha Picks"
+    ],
+    "用例标题": "Alpha列表页不提供Track与问Ed入口",
+    "优先级": "P0",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Ed's Alpha Picks 列表页查找操作入口",
+        "预期": "1. 不提供 Track 按钮,不提供问 Ed 入口"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "HK IPO Strategies模块卡展示三态Tab与成功率",
+    "优先级": "P1",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 HK IPO Strategies 模块卡",
+        "预期": "1. 展示标题与副标题 \"Ed reads every HK listing — subscribe the winners, skip the traps.\""
+      },
+      {
+        "操作": "2. 查看成功率指标",
+        "预期": "2. 右上角展示 \"88% Success rate\" 环形指标"
+      },
+      {
+        "操作": "3. 查看筛选 Tab",
+        "预期": "3. 展示 \"IPO Open\" / \"To be listed\" / \"Listed\" 三个 pill Tab"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "IPO Open Tab下tease卡展示Unlock Potential",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在货架页选中 IPO 模块 \"IPO Open\" Tab",
+        "预期": "1. tease 卡展示 \"AVGO Broadcom Inc.\" 与锁图标 \"Unlock\" / \"Potential\""
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Opportunity 货架 IPO 模块"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "Listed Tab下tease卡展示Day 1 Surge涨幅",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在货架页切换 IPO 模块至 \"Listed\" Tab",
+        "预期": "1. tease 卡展示 \"40.15%\" 绿色涨幅与 \"Day 1 Surge\" 标签"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "Opportunity 货架 IPO 模块"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "点击See all进入HK IPO Strategies列表页含三Tab",
+    "优先级": "P0",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 点击 HK IPO Strategies \"See all ->\"",
+        "预期": "1. 进入 \"HK IPO Strategies\" 列表页,含 IPO Open / To be listed / Listed Tab"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "IPO Open列表页展示Strongly Subscribe与倒计时",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在列表页 IPO Open Tab 查看策略卡",
+        "预期": "1. 展示 \"Strongly Subscribe Strategy\" 绿色标签"
+      },
+      {
+        "操作": "2. 查看指标行",
+        "预期": "2. 展示 \"80% Potential\" / \"2.00x Over-sub\" / \"90% Sponsor Win Rate\""
+      },
+      {
+        "操作": "3. 查看倒计时",
+        "预期": "3. 展示 \"Closes In 16h 23m\" 格式倒计时"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "HK IPO Strategies"
+    ],
+    "用例标题": "IPO列表页不提供Track与问Ed",
+    "优先级": "P0",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 HK IPO Strategies 列表页查找操作入口",
+        "预期": "1. 不提供 Track,不提供问 Ed"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "Earnings Plays模块卡展示周日历与T+5 Probability",
+    "优先级": "P1",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 Earnings Plays 模块卡",
+        "预期": "1. 展示副标题 \"Big numbers landing this week. Ed positions you before the print, not after.\""
+      },
+      {
+        "操作": "2. 查看周日历",
+        "预期": "2. 展示 Sun-Sat 日期条,有财报日的日期带圆点标记"
+      },
+      {
+        "操作": "3. 查看 tease 卡",
+        "预期": "3. 展示 \"AVGO\" 与 \"40.15%Up\" 及 \"T+5 Probability\""
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "点击See all进入Earnings Plays列表含Upcoming Released History",
+    "优先级": "P0",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 点击 Earnings Plays \"See all ->\"",
+        "预期": "1. 进入列表页,顶部 Tab 为 Upcoming / Released / History"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "Upcoming Tab按日期分组展示EPS与Revenue Strong Beat",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Upcoming Tab 查看分组卡片",
+        "预期": "1. 日期条展示如 \"Jan 12 (EST) Earnings Release\""
+      },
+      {
+        "操作": "2. 查看标的卡指标",
+        "预期": "2. 展示 \"80% Up\" 标签为 \"T+5 Probability\",EPS Est. 与 Rev. Est. 均为 \"Strong Beat\""
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "Released Tab百分比标签显示为Current",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 切换到 Released Tab 查看同结构卡片",
+        "预期": "1. 百分比区标签为 \"Current\" 而非 \"T+5 Probability\""
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "History Tab展示Asset Release Price Return四列表格",
+    "优先级": "P1",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 切换到 History Tab",
+        "预期": "1. 展示表头 Asset / Earnings Release / Price (T+5) / Return (T+...)"
+      },
+      {
+        "操作": "2. 查看数据行",
+        "预期": "2. 每行展示 logo+ticker、发布日期、T+5 价格与绿色收益率"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Earnings Plays"
+    ],
+    "用例标题": "Earnings列表页不提供Track与问Ed",
+    "优先级": "P0",
+    "需求ID": "US2-S2.2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Earnings Plays 列表页查找操作入口",
+        "预期": "1. 不提供 Track,不提供问 Ed"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "Follow the Legends模块卡展示大佬头像与See all",
+    "优先级": "P1",
+    "需求ID": "US2-S2.1",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 Follow the Legends 模块卡",
+        "预期": "1. 展示标题与副标题 \"Ed tracks the best investors' 13F filings — follow the names worth watching.\""
+      },
+      {
+        "操作": "2. 查看 tease 横滑区",
+        "预期": "2. 展示大佬头像(如 Warren Buffett)及关联公司 logo"
+      },
+      {
+        "操作": "3. 查看底部入口",
+        "预期": "3. 展示 \"See all ->\""
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "点击See all进入Follow the Legends列表页",
+    "优先级": "P0",
+    "需求ID": "US2-S2.3",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 点击 Follow the Legends \"See all ->\"",
+        "预期": "1. 进入 \"Follow the Legends\" 列表页"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "大佬列表卡展示30日升幅与AAPL增持减持建仓标签",
+    "优先级": "P1",
+    "需求ID": "US2-S2.3",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看列表页大佬卡",
+        "预期": "1. 展示名称(如 \"巴菲特持仓\")与 \"+99.03% 30日升幅\" 绿色指标"
+      },
+      {
+        "操作": "2. 查看持仓动作标签",
+        "预期": "2. 展示 \"AAPL 增持\" / \"AAPL 减持\" / \"AAPL 建仓\" 等标签"
+      },
+      {
+        "操作": "3. 查看底部按钮",
+        "预期": "3. 展示 \"+ Track\" 按钮"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "点击Track弹出Building a Note确认弹层",
+    "优先级": "P0",
+    "需求ID": "US2-S2.3",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在列表页点击某大佬 \"+ Track\"",
+        "预期": "1. 弹出 \"Building a Note\" 弹层"
+      },
+      {
+        "操作": "2. 查看弹层内容",
+        "预期": "2. 展示 \"Tracking {ticker}\" 标题与 Ed 说明文案"
+      },
+      {
+        "操作": "3. 查看底部按钮",
+        "预期": "3. 展示 \"Start tracking\" 主按钮与 \"Adjust\" 次按钮"
+      }
+    ],
+    "标签": "iOS, Android"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "Building a Note弹层点击Start tracking完成大佬追踪",
+    "优先级": "P1",
+    "需求ID": "US2-S2.3",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 在 Building a Note 弹层点击 \"Start tracking\"",
+        "预期": "1. 按 Brief tracker 大佬逻辑创建追踪,按商业化规则判定是否触发付费墙"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "已打开 Building a Note 弹层"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Opportunity",
+      "Follow the Legends"
+    ],
+    "用例标题": "Building a Note弹层点击X关闭不创建追踪",
+    "优先级": "P2",
+    "需求ID": "US2-S2.3",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 点击弹层右上角 X",
+        "预期": "1. 弹层关闭,未创建追踪"
+      }
+    ],
+    "标签": "iOS, Android",
+    "前置条件": "已打开 Building a Note 弹层"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "命中Tracker投递后信号卡content.props.metrics含标量",
+    "优先级": "P0",
+    "需求ID": "TECH-4.1",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造 trackerRecall 命中真实 trackerId 的 proactive 投递并完成 createTrackerRecord 回调",
+        "预期": "1. tracker_record.content 中 NotificationCardContainer.props.metrics 含对应 event 标量字段"
+      },
+      {
+        "操作": "2. App 调用 listTrackerRecords 拉取该信号卡",
+        "预期": "2. 返回 content.props.metrics 与 OTS 持久化一致"
+      }
+    ],
+    "标签": "Backend",
+    "前置条件": "trackerId≠\"0\"，event 已走完 delivery 链路"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "opendata扩散MQ出站metrics不含图表序列键",
+    "优先级": "P0",
+    "需求ID": "TECH-约束",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 抓取 opendata 扩散至 proactive 链路的 MQ 载荷 metrics",
+        "预期": "1. 不含 sparkline / ohlcv / ema / macd_series 键"
+      },
+      {
+        "操作": "2. 对比同 event 命中 Tracker 回调入 OTS 后的 props.metrics",
+        "预期": "2. 序列键仅存在于 tracker_record.content"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "Brief入池trackerId为0的卡片不含图表序列",
+    "优先级": "P1",
+    "需求ID": "TECH-4.1",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造 trackerId=\"0\" 的 Brief 入池投递并完成 createTrackerRecord",
+        "预期": "1. content.props.metrics 不含 sparkline / ohlcv / ema / macd_series"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ta_macd_cross命中Tracker回调后metrics含ohlcv与macd_series",
+    "优先级": "P0",
+    "需求ID": "AC-1",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 触发 ta_macd_cross 且 trackerId≠\"0\" 的 createTrackerRecord 回调",
+        "预期": "1. props.metrics 含标量 macd / macd_signal / macd_histogram / macd_cross_type"
+      },
+      {
+        "操作": "2. 检查序列键",
+        "预期": "2. 含 ohlcv 数组与 macd_series{macd,signal,histogram}，且与 ohlcv 等长"
+      },
+      {
+        "操作": "3. 检查时刻约束",
+        "预期": "3. 最后一根 ohlcv.time ≤ content.generatedAtMs"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ta_macd_cross的ohlcv每根K线含volume字段",
+    "优先级": "P1",
+    "需求ID": "TECH-4.3",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 读取 ta_macd_cross 卡片 props.metrics.ohlcv",
+        "预期": "1. 每根元素含 time/open/high/low/close/volume，volume 为 number"
+      }
+    ],
+    "标签": "Backend",
+    "前置条件": "命中 Tracker 投递且含 ohlcv 序列"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "earnings_flash出站eps与revenue surprise_pct非空",
+    "优先级": "P0",
+    "需求ID": "AC-2",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 触发 earnings_flash 扩散并查看出站 metrics",
+        "预期": "1. eps_surprise_pct 与 revenue_surprise_pct 均为非 null number"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "earnings_flash出站含EPS与Revenue四元组",
+    "优先级": "P1",
+    "需求ID": "F-5",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 earnings_flash 扩散 metrics",
+        "预期": "1. 含 eps_actual / eps_estimate / revenue_actual / revenue_estimate"
+      },
+      {
+        "操作": "2. 对比财报原始数据",
+        "预期": "2. 四元组数值与 EarningsService 计算结果一致"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "price_52w_extreme含sparkline且不超过30点",
+    "优先级": "P0",
+    "需求ID": "AC-2b",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 Tracker 投递的 price_52w_extreme 回调入 OTS 后读取 props.metrics",
+        "预期": "1. 含 sparkline 数组"
+      },
+      {
+        "操作": "2. 统计 sparkline 长度",
+        "预期": "2. ≤30 点；每点含 timestamp 与 price"
+      },
+      {
+        "操作": "3. 检查最后一点时刻",
+        "预期": "3. 最后一点 timestamp ≤ generatedAtMs"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "price_52w_extreme标量含现价涨跌与52周高低",
+    "优先级": "P1",
+    "需求ID": "F-2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 price_52w_extreme 出站/卡片 metrics 标量",
+        "预期": "1. 含 price / change_pct_1d / high_52w / low_52w"
+      },
+      {
+        "操作": "2. 52w 新高场景",
+        "预期": "2. 含 price_52w_high；52w 新低场景含 price_52w_low"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "volume_surge出站含volume_ratio与绝对量字段",
+    "优先级": "P1",
+    "需求ID": "AC-2c",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 volume_surge 卡片 props.metrics",
+        "预期": "1. 含 volume_ratio_vs_avg / volume / avg_volume"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "volume_anomaly与volume_shrink出站含volume与avg_volume",
+    "优先级": "P1",
+    "需求ID": "AC-2c",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 分别触发 volume_anomaly 与 volume_shrink",
+        "预期": "1. metrics 均含 volume 与 avg_volume"
+      },
+      {
+        "操作": "2. volume_anomaly 额外字段",
+        "预期": "2. 含 volume_ratio_vs_20d 与 volume_zscore"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "raw纪要落库后不立即扩散earnings_call_ready",
+    "优先级": "P0",
+    "需求ID": "AC-2d",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 执行 saveTranscriptRaw 仅落 raw 并发送 AI 总结任务",
+        "预期": "1. 此步不发布 earnings_call_ready 事件"
+      },
+      {
+        "操作": "2. AI 总结尚未落库时检索 proactive 事件",
+        "预期": "2. 无 earnings_call_ready 扩散记录"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "AI总结完成后earnings_call_ready扩散含en-US标题与正文",
+    "优先级": "P0",
+    "需求ID": "AC-2d",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ai-agent 完成 EARNINGS_CALL_SUMMARY 并落库后触发扩散",
+        "预期": "1. metrics.title 为非空 en-US 短标题 string"
+      },
+      {
+        "操作": "2. 检查 metrics.transcripts",
+        "预期": "2. 为非空 en-US Markdown bullet 总结正文"
+      }
+    ],
+    "标签": "Backend",
+    "前置条件": "business.type=OPPORTUNITY，business.id=opportunityId"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "earnings_call_ready回调按用户语言覆盖title与transcripts",
+    "优先级": "P1",
+    "需求ID": "AC-2d",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 非 en-US 用户命中 Tracker 投递 earnings_call_ready 并完成回调 enrich",
+        "预期": "1. props.metrics.title / transcripts 与用户 language 一致"
+      },
+      {
+        "操作": "2. 检查 business.id",
+        "预期": "2. 未被 enrich 覆盖改动"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ta_ema_cross标量含ema_7 ema_14与ema_cross_type",
+    "优先级": "P0",
+    "需求ID": "AC-3",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 proactive 产出的 ta_ema_cross metrics",
+        "预期": "1. 含 ema_7 / ema_14 / ema_cross_type(golden_cross|death_cross)"
+      },
+      {
+        "操作": "2. 确认生产来源",
+        "预期": "2. 由 ProactiveEmaCrossUtil 产出，非 TaSignalMapper.mapMaCross SMA 映射"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ta_ema_cross命中Tracker后含ohlcv与ema7和14序列",
+    "优先级": "P0",
+    "需求ID": "AC-3",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 Tracker 的 ta_ema_cross 回调后读取 props.metrics",
+        "预期": "1. 含 ohlcv 与 ema 数组"
+      },
+      {
+        "操作": "2. 检查 ema 结构",
+        "预期": "2. 含 timePeriod=7 与 timePeriod=14 两组 values，与 ohlcv 同序等长"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "SMA均线交叉不映射为ta_ema_cross事件",
+    "优先级": "P1",
+    "需求ID": "F-6",
+    "设计方法": [
+      "EG"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 构造 TaSignalExpansionHandler SMA 交叉信号",
+        "预期": "1. 扩散 event_type 不为 ta_ema_cross"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "历史信号卡打开时图表仍为投递时刻快照",
+    "优先级": "P1",
+    "需求ID": "AC-4",
+    "设计方法": [
+      "ST"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 记录 7 天前 Tracker 投递信号卡的 sparkline/ohlcv 最后一点价格",
+        "预期": "1. 记为快照价 P0"
+      },
+      {
+        "操作": "2. 今日同一 tracker_record 再次 listTrackerRecords 打开",
+        "预期": "2. 图表最后一点价格仍为 P0，不随现价漂移"
+      }
+    ],
+    "标签": "Backend",
+    "前置条件": "命中 Tracker 投递且含图表序列的 event(#1/#7/#8)"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "单ticker event出站含metrics.ticker_icon",
+    "优先级": "P1",
+    "需求ID": "AC-5",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看含 source.ticker 的 Moves event 出站 metrics",
+        "预期": "1. 含 ticker_icon URL"
+      },
+      {
+        "操作": "2. 查不到 logo 的场景",
+        "预期": "2. 不写 ticker_icon 键，前端走无图占位"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "sector_rotation使用media_url而非ticker_icon",
+    "优先级": "P2",
+    "需求ID": "AC-5",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 sector_rotation 卡片 metrics",
+        "预期": "1. 不含 ticker_icon"
+      },
+      {
+        "操作": "2. 检查页眉装饰图",
+        "预期": "2. 使用 metrics.media_url(theme 装饰图)"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "sector_rotation扩散含双theme_id与涨跌幅不含旧成分量键",
+    "优先级": "P0",
+    "需求ID": "AC-6",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. ThemeMarketPreheatJob 后 SectorRotationPairingService 发布 sector_rotation",
+        "预期": "1. metrics 含 from_theme / to_theme(id) / outflow_volume_pct_1d / inflow_volume_pct_1d"
+      },
+      {
+        "操作": "2. 检查 source.theme",
+        "预期": "2. 含 2 个 theme_id，与 from_theme/to_theme 一致"
+      },
+      {
+        "操作": "3. 检查禁止字段",
+        "预期": "3. 不含 constituent_volume_inflow_ratio / outflow_ratio / delta 等旧键"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "sector_rotation回调写入本地化板块展示名",
+    "优先级": "P1",
+    "需求ID": "AC-6",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 命中 Tracker 的 sector_rotation 完成 TrackerRecordContentEnricher 回调",
+        "预期": "1. props.metrics 含 from_theme_name / to_theme_name，语言与用户 language 一致"
+      },
+      {
+        "操作": "2. 检查 id 保留",
+        "预期": "2. from_theme / to_theme 仍为 theme_id，未被 name 覆盖"
+      },
+      {
+        "操作": "3. 检查 dimensions.theme",
+        "预期": "3. 为对应展示名列表，顺序与 id 一致"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ai_pick_published出站含entry_price与expected_return_pct",
+    "优先级": "P1",
+    "需求ID": "F-5",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. mixture 发布 ai_pick_published proactive 事件",
+        "预期": "1. metrics 含 entry_price 与 expected_return_pct"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ai_pick_published未配置止损时不写stop_loss_price键",
+    "优先级": "P2",
+    "需求ID": "F-5",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. OpportunityDO 无 stopLossPrice 时发布 ai_pick_published",
+        "预期": "1. metrics 不含 stop_loss_price 键"
+      },
+      {
+        "操作": "2. 配置 stopLossPrice 时发布",
+        "预期": "2. metrics 含 stop_loss_price"
+      }
+    ],
+    "标签": "Backend"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ChartMetricsSnapshotNormalizer将ohlcv截断至30根",
+    "优先级": "P1",
+    "需求ID": "TECH-5",
+    "设计方法": [
+      "BVA"
+    ],
+    "步骤": [
+      {
+        "操作": "1. opendata 返回 31 根 ohlcv 时触发带图 event 回调 normalize",
+        "预期": "1. 写入 props.metrics.ohlcv 长度为 30，取最后 30 根"
+      },
+      {
+        "操作": "2. macd_series 与 ema",
+        "预期": "2. 与截断后 ohlcv 等长对齐"
+      }
+    ],
+    "标签": "Backend",
+    "前置条件": "trackerId≠\"0\"，event_type 为 ta_macd_cross 或 ta_ema_cross"
+  },
+  {
+    "模块": [
+      "Invest投资Tab",
+      "Activity",
+      "信号卡metrics后端"
+    ],
+    "用例标题": "ta_macd_cross标量补全macd_signal与macd_histogram",
+    "优先级": "P1",
+    "需求ID": "F-2",
+    "设计方法": [
+      "EP"
+    ],
+    "步骤": [
+      {
+        "操作": "1. 查看 ta_macd_cross 出站/卡片标量 metrics",
+        "预期": "1. 除 macd(DIF) 外含 macd_signal(DEA) 与 macd_histogram"
+      }
+    ],
+    "标签": "Backend"
+  }
+]
