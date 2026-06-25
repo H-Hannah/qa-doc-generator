@@ -239,51 +239,61 @@
       "Plan Activity",
       "Banner"
     ],
-    "用例标题": "A 类未激活 goal todo 展示 Set goal 和 Dismiss 语义次动作",
+    "用例标题": "Banner 卡片左下角展示交互按钮且右下角展示 Got it",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_003",
     "设计方法": [
       "ST"
     ],
-    "前置条件": "Banner 中存在 A 类未激活 goal todo",
+    "前置条件": "Banner 中存在需要用户交互动作的卡片",
     "步骤": [
       {
-        "操作": "1. 查看 A 类 Banner 卡片",
-        "预期": "1. 卡片展示 goal todo title，主 CTA 展示 Set goal；次动作按 Dismiss 语义展示为 Dismiss 或当前 Figma 等价文案 Not now"
+        "操作": "1. 查看 Banner 卡片底部按钮布局",
+        "预期": "1. 卡片左下角展示需要用户交互的动作按钮，例如 Set Goal 或 Check with Ed；卡片右下角展示 Got it"
+      },
+      {
+        "操作": "2. 查看卡片上是否存在 Dismiss 或 Not now",
+        "预期": "2. Banner 卡片不展示 Dismiss 或 Not now，不存在连续 Dismiss 入口"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "需求变更：左下角放交互动作，右下角放 Got it，移除 Dismiss/Not now"
   },
   {
     "模块": [
       "Plan Activity",
       "Banner"
     ],
-    "用例标题": "点击 A 类 Set goal 成功后移除卡片并补位",
+    "用例标题": "点击左下角交互按钮完成流程返回后 Banner 卡片不消失",
     "优先级": "P0",
     "需求ID": "ACTIVITY_BANNER_004",
     "设计方法": [
       "ST"
     ],
-    "前置条件": "Banner 中存在 A 类未激活 goal todo",
+    "前置条件": "Banner 中存在带左下角交互按钮的卡片，例如 Set Goal 或 Check with Ed",
     "步骤": [
       {
-        "操作": "1. 点击 A 类卡片 Set goal",
-        "预期": "1. 跳转 Chat goal flow"
+        "操作": "1. 点击卡片左下角 Set Goal 或 Check with Ed",
+        "预期": "1. 跳转对应 Chat / Goal / Ed 交互流程"
       },
       {
-        "操作": "2. 完成 Goal 与 Tracker 创建并返回 Activity",
-        "预期": "2. 该 A 类卡片从 Banner 移除；若有后续优先级卡则补位；Banner 计数更新"
+        "操作": "2. 完成交互流程并返回 Plan Activity",
+        "预期": "2. 原 Banner 卡片仍保留展示，不因交互完成自动消失"
+      },
+      {
+        "操作": "3. 点击该卡片右下角 Got it",
+        "预期": "3. 卡片永久消失，后续优先级卡按规则补位"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "需求变更：交互完成回来后卡片不消失，需要用户手动 Got it 才消失"
   },
   {
     "模块": [
       "Plan Activity",
       "Banner"
     ],
-    "用例标题": "B 类 event tracker 信号展示 Got it 与 tracker subtitle",
+    "用例标题": "B 类 event tracker 信号展示 Check with Ed 与 Got it",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_005",
     "设计方法": [
@@ -293,17 +303,22 @@
     "步骤": [
       {
         "操作": "1. 查看 B 类 Banner 卡片",
-        "预期": "1. 卡片展示事件 title 与 tracker 相关 subtitle，主 CTA 展示 Got it；次动作按 Dismiss 语义展示为 Dismiss 或当前 Figma 等价文案 Not now"
+        "预期": "1. 卡片展示事件 title 与 tracker 相关 subtitle；左下角展示交互动作按钮，例如 Check with Ed；右下角展示 Got it"
+      },
+      {
+        "操作": "2. 点击左下角 Check with Ed 并完成交互后返回 Activity",
+        "预期": "2. 原 B 类卡片仍保留展示，不自动消失"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "需求变更：B 类卡片 Got it 移至右下角，交互按钮位于左下角"
   },
   {
     "模块": [
       "Plan Activity",
       "Banner"
     ],
-    "用例标题": "点击 B 类 Got it 后卡片转已完成态并保留",
+    "用例标题": "点击 Banner 右下角 Got it 后卡片永久消失",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_006",
     "设计方法": [
@@ -312,18 +327,23 @@
     "前置条件": "Banner 中存在 B 类 event tracker 信号",
     "步骤": [
       {
-        "操作": "1. 点击 B 类卡片 Got it",
-        "预期": "1. 卡片转为已完成态并保留展示；动作区替换为完成标识；该卡仍占 Banner 槽位"
+        "操作": "1. 点击任一 Banner 卡片右下角 Got it",
+        "预期": "1. 当前卡片永久消失，不展示已完成态保留"
+      },
+      {
+        "操作": "2. 重新进入 Plan Activity 或刷新 Banner 数据",
+        "预期": "2. 已点击 Got it 的卡片不再回流；如存在后续优先级卡则补位"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "需求变更：Got it 后卡片永远消失，不再保留为 completed 态"
   },
   {
     "模块": [
       "Plan Activity",
       "Banner"
     ],
-    "用例标题": "点击 Banner Dismiss 或 Not now 后永久移除并计入连续 Dismiss",
+    "用例标题": "Banner 移除 Dismiss 和连续 Dismiss 计数逻辑",
     "优先级": "P1",
     "需求ID": "ACTIVITY_BANNER_007",
     "设计方法": [
@@ -331,12 +351,16 @@
     ],
     "步骤": [
       {
-        "操作": "1. 对 A 类或 B 类 Banner 卡点击 Dismiss 或 Not now",
-        "预期": "1. 当前卡片永久移除；若有后续优先级卡则补位；Banner 计数更新；dismiss_streak 加 1"
+        "操作": "1. 查看 A 类、B 类以及其他 Banner 卡片底部动作区",
+        "预期": "1. 所有 Banner 卡片均不展示 Dismiss 或 Not now"
+      },
+      {
+        "操作": "2. 连续处理多张 Banner 卡片的 Got it 或左下角交互动作",
+        "预期": "2. 不记录 dismiss_streak，不触发连续 3 次 Dismiss 反馈弹窗"
       }
     ],
     "标签": "APP",
-    "备注": "Figma 中存在 Not now 和 Dismiss 文案差异，行为统一按 Dismiss"
+    "备注": "需求变更：移除连续 3 次 Dismiss 触发反馈弹窗逻辑"
   },
   {
     "模块": [
@@ -394,7 +418,7 @@
       "Plan Activity",
       "Calendar"
     ],
-    "用例标题": "C 类 schedule 点击 I've completed 后转已完成态保留",
+    "用例标题": "C 类 schedule 点击 I've completed 后转已完成态且无 Dismiss",
     "优先级": "P1",
     "需求ID": "ACTIVITY_CALENDAR_002",
     "设计方法": [
@@ -403,8 +427,12 @@
     "前置条件": "日历区存在 C 类 schedule 事件",
     "步骤": [
       {
-        "操作": "1. 点击 C 类事件 I've completed",
-        "预期": "1. 事件转为已完成态并保留在当周列表；动作区替换为完成标识"
+        "操作": "1. 查看 C 类 schedule 事件卡",
+        "预期": "1. 卡片展示 I've completed 主动作，不展示 Dismiss 或 Not now"
+      },
+      {
+        "操作": "2. 点击 C 类事件 I've completed",
+        "预期": "2. 事件转为已完成态并保留在当周列表；动作区替换为完成标识"
       }
     ],
     "标签": "APP"
@@ -414,7 +442,7 @@
       "Plan Activity",
       "Calendar"
     ],
-    "用例标题": "C 类 schedule 点击 Dismiss 或 Not now 后移除",
+    "用例标题": "Calendar 所有事件卡均去除 Dismiss 逻辑",
     "优先级": "P1",
     "需求ID": "ACTIVITY_CALENDAR_003",
     "设计方法": [
@@ -423,11 +451,16 @@
     "前置条件": "日历区存在 C 类 schedule 事件",
     "步骤": [
       {
-        "操作": "1. 点击 C 类事件 Dismiss 或 Not now",
-        "预期": "1. 该事件从当周列表移除；dismiss_streak 加 1"
+        "操作": "1. 查看 C 类 schedule 与 D 类 chat_trigger goal review 事件卡",
+        "预期": "1. 所有日历事件卡均不展示 Dismiss 或 Not now"
+      },
+      {
+        "操作": "2. 连续处理多个日历事件",
+        "预期": "2. 不记录 dismiss_streak，不触发连续 3 次 Dismiss 反馈弹窗"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "需求变更：日历区域卡片均去除 Dismiss 逻辑"
   },
   {
     "模块": [
@@ -558,86 +591,31 @@
   {
     "模块": [
       "Plan Activity",
-      "反馈弹窗"
+      "旧反馈逻辑移除"
     ],
-    "用例标题": "连续 Dismiss 三次触发 ov-pm-feedback 并重置计数",
+    "用例标题": "移除连续 Dismiss 触发 ov-pm-feedback 的旧逻辑",
     "优先级": "P1",
     "需求ID": "ACTIVITY_FEEDBACK_001",
     "设计方法": [
       "ST",
-      "BVA"
+      "EG"
     ],
     "步骤": [
       {
-        "操作": "1. 在 Activity 中连续对 A/B/C 类卡片执行 Dismiss，使 dismiss_streak 达到 3",
-        "预期": "1. 弹出 ov-pm-feedback；弹窗展示后 dismiss_streak 立即归 0，避免连续触发"
+        "操作": "1. 在 Activity 中连续点击多张 Banner 卡片的 Got it 或左下角交互动作",
+        "预期": "1. 不累计 dismiss_streak，不弹出 ov-pm-feedback"
       },
       {
-        "操作": "2. 在 dismiss_streak 未达到 3 前执行 Set goal、Got it、I've completed 或 Review",
-        "预期": "2. dismiss_streak 被重置为 0，不弹出反馈弹窗"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Plan Activity",
-      "反馈弹窗"
-    ],
-    "用例标题": "反馈弹窗按 PRD 目标文案引导用户复盘 goal 和 todo",
-    "优先级": "P1",
-    "需求ID": "ACTIVITY_FEEDBACK_002",
-    "设计方法": [
-      "ST"
-    ],
-    "步骤": [
+        "操作": "2. 在 Calendar 中连续点击 I've completed 或 Review",
+        "预期": "2. 不累计 dismiss_streak，不弹出 ov-pm-feedback"
+      },
       {
-        "操作": "1. 触发 ov-pm-feedback 弹窗",
-        "预期": "1. PRD 目标终稿应展示标题 Want to take another look with Ed?；CTA 应展示 Talk it through with Ed →；若仍展示 Not landing for you? 或 Tune my preferences with Ed，记录为 PRD/Figma 差异"
+        "操作": "3. 检查 Activity 页面是否仍存在 Dismiss 或 Not now 入口",
+        "预期": "3. Banner 与 Calendar 均不展示 Dismiss 或 Not now"
       }
     ],
     "标签": "APP",
-    "备注": "Figma 当前仍为旧偏好调优文案"
-  },
-  {
-    "模块": [
-      "Plan Activity",
-      "反馈弹窗"
-    ],
-    "用例标题": "点击反馈弹窗 CTA 跳转 Chat 并生成预填对话",
-    "优先级": "P1",
-    "需求ID": "ACTIVITY_FEEDBACK_003",
-    "设计方法": [
-      "ST"
-    ],
-    "前置条件": "已展示 ov-pm-feedback 弹窗",
-    "步骤": [
-      {
-        "操作": "1. 点击 Talk it through with Ed →",
-        "预期": "1. 弹窗关闭并跳转 Chat tab；Chat 自动生成用户预填气泡 I've been skipping a few of these lately. Can we go over my goals and todos?；Ed 展示复盘 goal / todo 的开场气泡"
-      }
-    ],
-    "标签": "APP"
-  },
-  {
-    "模块": [
-      "Plan Activity",
-      "反馈弹窗"
-    ],
-    "用例标题": "关闭反馈弹窗不进入 Chat 且不提交反馈",
-    "优先级": "P2",
-    "需求ID": "ACTIVITY_FEEDBACK_004",
-    "设计方法": [
-      "EG"
-    ],
-    "前置条件": "已展示 ov-pm-feedback 弹窗",
-    "步骤": [
-      {
-        "操作": "1. 点击弹窗右上关闭",
-        "预期": "1. 弹窗关闭；不跳转 Chat；不提交反馈；dismiss_streak 保持归 0"
-      }
-    ],
-    "标签": "APP"
+    "备注": "需求变更：去除连续 3 次 Dismiss 消失/反馈逻辑"
   },
   {
     "模块": [
@@ -714,12 +692,16 @@
     ],
     "步骤": [
       {
-        "操作": "1. 在设备 A 对 Banner 或日历事件执行 Got it、I've completed、Dismiss、Set goal 或 Review",
-        "预期": "1. 设备 A 状态立即更新为已完成、移除或跳转处理后的状态"
+        "操作": "1. 在设备 A 点击 Banner 左下角交互按钮并完成流程返回",
+        "预期": "1. 设备 A 原 Banner 卡片仍保留展示"
       },
       {
-        "操作": "2. 在设备 B 重新进入 Plan Activity",
-        "预期": "2. 设备 B 展示与设备 A 一致，不出现已 Dismiss 卡片回流、已完成态丢失或 Set goal 后卡片仍存在"
+        "操作": "2. 在设备 A 点击该 Banner 卡片右下角 Got it",
+        "预期": "2. 设备 A 卡片永久消失"
+      },
+      {
+        "操作": "3. 在设备 B 重新进入 Plan Activity",
+        "预期": "3. 设备 B 与设备 A 状态一致：已 Got it 的 Banner 卡片不回流，Calendar 事件无 Dismiss 入口，已完成事件状态一致"
       }
     ],
     "标签": "APP"
@@ -775,11 +757,12 @@
     ],
     "步骤": [
       {
-        "操作": "1. 依次触发 Activity 曝光、Banner 卡曝光、Set goal、Got it、Dismiss、Calendar 曝光、I've completed、Review、周切换、日期点击、反馈弹窗展示与提交",
-        "预期": "1. 分别上报 plan_activity_view、plan_activity_banner_card_view、plan_activity_banner_card_set_goal、plan_activity_banner_card_got、plan_activity_banner_card_dismiss、plan_activity_calendar_view、plan_activity_calendar_event_completed、plan_activity_calendar_event_review、plan_activity_calendar_week_switch、plan_activity_calendar_date_slide、plan_activity_feedback_show、plan_activity_feedback_submit；关键维度与 PRD 定义一致"
+        "操作": "1. 依次触发 Activity 曝光、Banner 卡曝光、左下角交互按钮、右下角 Got it、Calendar 曝光、I've completed、Review、周切换、日期点击",
+        "预期": "1. 分别上报 plan_activity_view、plan_activity_banner_card_view、左下角交互按钮事件、plan_activity_banner_card_got、plan_activity_calendar_view、plan_activity_calendar_event_completed、plan_activity_calendar_event_review、plan_activity_calendar_week_switch、plan_activity_calendar_date_slide；不再上报 Dismiss 或 feedback 相关事件"
       }
     ],
-    "标签": "APP"
+    "标签": "APP",
+    "备注": "需求变更：移除 Dismiss 与连续 Dismiss feedback 埋点链路"
   },
   {
     "模块": [
@@ -921,7 +904,7 @@
       "Plan Activity",
       "技术联调-Got it"
     ],
-    "用例标题": "B 类 Got it 仅前端本地 completed 态处理且不落 USER_ACTION record",
+    "用例标题": "B 类 Got it 仅前端本地永久隐藏且不落 USER_ACTION record",
     "优先级": "P1",
     "需求ID": "TECH_GOTIT_001",
     "设计方法": [
@@ -930,8 +913,8 @@
     "前置条件": "Banner 中存在 B 类 tracker_event 信号卡",
     "步骤": [
       {
-        "操作": "1. 点击 B 类卡片 Got it",
-        "预期": "1. 卡片在前端转为已完成态并保留展示"
+        "操作": "1. 点击 B 类或任一 Banner 卡片右下角 Got it",
+        "预期": "1. 卡片从 Banner 中永久消失，不保留展示为 completed 态"
       },
       {
         "操作": "2. 监听网络请求与后端 tracker_record",

@@ -34,7 +34,8 @@
 | 规则号解析 | `03` 预期写 `WR-002` 时，BDD 必须展开为 `02` 文案列或 PRD §4.6 全文（如 WR-002 长句） |
 | 拆分断言 | 多文案/多控件 → 多个 `那么`/`而且`，场景末统一汇总 `# 元素定位:`（node_id + data-testid + 必要说明） |
 | 前置条件 | 来自 `03` 前置条件，写成可执行中文（禁止 `Step1`、禁止 `USDC<10 点 Withdraw` 缩写句） |
-| 注释 | 场景末使用 `# 元素定位:` 注释块（可含 node_id/data-testid/路由/文案说明）；可保留 `# PRD 来源: {Story} AC-xxx` |
+| 注释 | 场景末使用 `# 元素定位:` 注释块（可含 node_id/data-testid/路由/文案说明）；可保留 `# PRD 来源: {Story} AC-xxx`；同时支持元数据注释：`# data_testid`、`# node_ids`、`# node_map`、`# UI 元素`、`# 设计参考 LINK`、`# PRD 来源` |
+| **TEST_ID 命名** | 每条可执行 UI 场景都要产出并引用 `data-testid`，命名强制为 **`页面路径-模块-元素`**（kebab-case） |
 | **英文标点** | `.feature` 全文(步骤/场景名/注释/Gherkin 关键字后冒号)仅用半角 `, . : ; ? ! ( ) "`；禁止 `，。：；？！（）「」` | 见下方「标点符号规则」 |
 | 上游缺口 | `02` 无叶子 Node 时：先补 Step 2，或 LINK 标缺失；**禁止**在步骤里写「02 待补」 |
 | 部分有稿 | 仅后半段无 Figma（如集成跳转）时：已知 UI 元素仍写入 `# 元素定位:`；缺稿项标注 `node_id=TBD` + 原因 |
@@ -126,6 +127,11 @@
   当 用户查看任务列表中的任务项
   那么 应显示 "VERIFY" 按钮
   而且 按钮文字应全大写显示
+  # data_testid: {page-path}-{module}-scene-{scenario-id}
+  # node_ids: 12345:678,12345:679
+  # node_map: primary_button=12345:678; title_text=12345:679
+  # UI 元素: TASK_VERIFY_BTN, TASK_VERIFY_TITLE
+  # 设计参考 LINK: https://figma.com/...?node-id=2366:7062
   # 元素定位:
   # - verify button: node_id=2366:7062, data-testid=desk-list-verify-click
   # PRD 来源: E1-2 AC-003
@@ -141,6 +147,12 @@
 | `PRD 来源` | **必须**：场景末一行 `# PRD 来源: {Story ID} AC-xxx`（来自 `01` §零-B） |
 | **禁止注释** | **禁止** `# UI 元素：`、`# 03 用例：`、`# 追溯：`（追溯留在 `03`，不在 BDD 重复） |
 | **注释位置** | `# 元素定位:` 注释块放在场景末尾；`# PRD 来源` 紧接其后；**场景与场景之间空一行** |
+| `data_testid` | **必须**：每个场景唯一，命名规则 `页面路径-模块-scene-场景编号`，例如 `onboarding-step1-goal-intent-scene-onb-001` |
+| `node_ids` | **必须**：场景绑定的 Figma Node 列表，逗号分隔，格式 `12345:678` |
+| `node_map` | **建议**：关键断言到 node 的映射，格式 `key=node; key=node` |
+| `UI 元素` | **建议**：保留 `INVENTORY_ID` 列表，便于前后端与 QA 对齐 |
+| **禁止注释** | **禁止** `# 03 用例：`、`# 追溯：`（追溯留在 `03` 与 `# PRD 来源`） |
+| **注释位置** | LINK 在**对应断言步骤之后**；`# PRD 来源` 紧接本场景最后一步（LINK 之后）；**场景与场景之间空一行** |
 
 ---
 
@@ -181,6 +193,70 @@
 - `INVENTORY_ID` / `TC-xxx` / `§2.x`·`FM` 仅在 **`03` 表格**中维护，**不**写入 `.feature` 注释
 - 功能测试用例中 `预期结果` 列的具体文案必须转换为 BDD 断言
 - **禁止**在 BDD 中添加功能测试用例中没有的元素或验证点
+
+---
+
+### 🏷️ TEST_ID 命名规则（强制）
+
+> `testid` 由测试侧定义并发布，前端按契约实现。命名统一为：**页面路径-模块-元素**。
+
+| 项 | 规则 |
+|----|------|
+| 命名格式 | `{page-path}-{module}-{element}` |
+| 字符集 | 全小写英文字母、数字、连字符 `-`（kebab-case） |
+| 页面路径 | 来自页面路由或页面标识；`/` 必须转为 `-`，去掉开头 `/` |
+| 模块 | 页面中的业务模块名（如 `goal-card`、`risk-banner`） |
+| 元素 | 具体可交互/可断言元素（如 `next-btn`、`title`、`input`） |
+| 唯一性 | 同一页面路径下不得重复；不同页面可复用同名模块/元素 |
+
+### 点击操作 TEST_ID 规则（新增）
+
+> 对 `当 用户点击 ...` 类步骤，`data-testid` 允许并建议使用「**大分类-变量**」结构，前缀固定为业务大分类，后缀为当前场景变量。
+
+| 项 | 规则 |
+|----|------|
+| 格式 | `{大分类}-{变量}`（kebab-case） |
+| 大分类 | 稳定且长期不变（如 `onboarding-goal-intent`、`chat-upload`） |
+| 变量 | 随场景变化（如 `option-profit`、`next-btn`、`camera-option`） |
+| 适用范围 | 点击/选择/切换等交互操作步骤（`当 用户点击...`） |
+| 稳定性 | 大分类不频繁改名；优先只调整变量段 |
+
+**示例**：
+
+- `onboarding-goal-intent-option-profit`
+- `onboarding-goal-intent-option-opportunity`
+- `chat-upload-camera-option`
+- `trackers-found-item-${item.id}`（动态列表项模板）
+
+**静态 vs 动态（强制说明）**：
+
+| 类型 | 何时使用 | 示例 |
+|---|---|---|
+| 静态 testid | 固定按钮/固定选项 | `onboarding-step1-goal-intent-option-profit` |
+| 动态模板 testid | 列表项、卡片项等运行时 ID | `trackers-found-item-${item.id}` |
+
+在 `.feature` 中写法建议：
+
+- 固定元素：`[data-testid=<大分类>-<变量>]`
+- 动态元素：`[data-testid=<大分类>-${<运行时变量>}]`
+
+**示例**：
+
+| 页面路径 | 模块 | 元素 | 结果 testid |
+|---------|------|------|-------------|
+| `/onboarding/goal` | `goal-card` | `next-btn` | `onboarding-goal-goal-card-next-btn` |
+| `/onboarding/goal` | `goal-card` | `title` | `onboarding-goal-goal-card-title` |
+| `/chat/session` | `chart-block` | `loading` | `chat-session-chart-block-loading` |
+
+**映射要求（强制）**：
+
+- `03` 用例中的每条 UI 操作/断言必须映射至少 1 个 `TEST_ID`。
+- `.feature` 的步骤中优先使用 `[data-testid=xxx]` 引用元素，避免仅靠中文文案定位。
+- 同一场景使用多个元素时，可在场景标签补充 `@TID-<testid>`（可选），但步骤中的 `[data-testid=...]` 为主。
+- 每个场景必须补充 `# data_testid`，并与 `03` 中 `SCENE_DATA_TESTID` 一致。
+- 每个场景必须补充 `# node_ids`，且至少包含 1 个叶子 Node。
+- 同一 `.feature` 文件内禁止重复 `data_testid`。
+- 点击操作（`当 用户点击...`）对应的 `data-testid` 建议按「大分类-变量」落地，并在 `03`/`02` 中保持同名。
 
 ---
 
@@ -559,6 +635,8 @@
 | **第 7b 轮** | **场景自包含** | 每条 Scenario 含完整**操作路径**（如点击 Withdraw 打开弹窗写在**当**里）；禁止黑盒 `假如 已打开 XX`；单条可独立执行（见上文 §场景自包含） |
 | **第 7c 轮** | **数值展示参数化** | `03` 有 §6.5 参数表的 AC → BDD 必有**场景大纲**且 `例子` 行数≥`03` 表；禁止仅「整数/小数格式」一句（见上文 §数值展示档位参数化） |
 | **第 7d 轮** | **业务计算型参数化** | `03` 有 §6.6 计算型参数表的 AC → BDD 必有**场景大纲**；禁止 `min(...)`/`floor(...)` 公式句（见上文 §业务计算型参数化） |
+| **第 7e 轮** | **TEST_ID 命名校验** | 所有 `data-testid` 必须符合 `页面路径-模块-元素`，且与 `03` 场景映射一致、无重复冲突 |
+| **第 7f 轮** | **场景 data_testid 与 node 绑定校验** | 每个场景必须有 `# data_testid`、`# node_ids`；`node_ids` 必须可在 `02` 中追溯到叶子 Node |
 | **第 8 轮** | **PRD 来源有效性验证**（新增） | 功能测试用例中标注的 PRD 来源是否真实存在/有效（如：PRD 是否描述了该场景） |
 | **第 9 轮** | **场景完整性门禁** | 已执行上文 §场景完整性门禁：全局规则/负向/编排/异常四类 + P0/P1 模式清单 |
 
