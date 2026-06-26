@@ -7,13 +7,15 @@
     而且 用户进入 Plan Activity
 
   @ui @function
-  场景: AC-020 - Calendar 默认展示今天所在自然周和事件列表
-    假如 当前自然周存在 schedule 或 chat_trigger 事件
+  场景: AC-020 - Calendar 默认展示 schedule 与 tracker 事件且排除 chat_trigger
+    假如 当前自然周存在 schedule 或 tracker 事件
+    而且 同期存在 chat_trigger 数据
     当 用户进入 Plan Activity 并查看 Calendar
     那么 默认应展示今天所在自然周 Sun-Sat
     而且 今天应高亮选中
-    而且 有事件日期应展示 dot
+    而且 有 schedule 或 tracker 事件日期应展示 dot
     而且 事件应按 event_date 正序展示
+    而且 chat_trigger 类数据不应出现在 Calendar 列表中
     # PRD 来源: Story 2 AC-020
 
   @ui @function
@@ -26,7 +28,7 @@
 
   @ui @function
   场景: AC-022 - Calendar 所有事件卡均去除 Dismiss 逻辑
-    假如 Calendar 中存在 C 类 schedule 或 D 类 chat_trigger 事件
+    假如 Calendar 中存在 schedule 事件或 tracker 卡片
     当 用户查看 Calendar 事件卡并连续处理多个事件
     那么 所有日历事件卡均不应展示 Dismiss 或 Not now
     而且 处理事件不应记录 dismiss_streak
@@ -34,20 +36,19 @@
     # PRD 来源: Story 2 AC-022
 
   @ui @function
-  场景: AC-023 - D 类 goal review 仅展示 Review 且无 Monthly review pill
-    假如 Calendar 中存在 D 类 chat_trigger goal review
-    当 用户查看 D 类事件卡
-    那么 仅应展示 "Review" 动作
-    而且 不应展示 Dismiss
-    而且 不应展示 "Monthly review" pill
+  场景: AC-023 - 未关联 goal 的 tracker 卡片不展示 CTA 操作按钮
+    假如 Calendar 中存在未关联 goal 的 tracker 卡片
+    当 用户查看该 tracker 卡片
+    那么 卡片应展示 tracker 基础信息与状态内容
+    而且 不应展示 Review,Check with Ed,Set Goal,I've completed 等 CTA 操作按钮
     # PRD 来源: Story 2 AC-023
 
   @ui @function
-  场景: AC-024 - 点击 D 类 Review 后进入 Chat goal review
-    假如 Calendar 中存在 D 类 chat_trigger goal review
-    当 用户点击 "Review"
-    那么 应跳转 Chat
-    而且 应进入 goal review 收集链路
+  场景: AC-024 - 未关联 goal 的 tracker 卡片不触发 goal 操作流
+    假如 Calendar 中存在未关联 goal 的 tracker 卡片
+    当 用户点击卡片非按钮区域
+    那么 不应触发 CTA 流程
+    而且 不应进入 goal 相关操作流
     # PRD 来源: Story 2 AC-024
 
   @ui @function
@@ -85,18 +86,19 @@
     # PRD 来源: Story 2 AC-028
 
   @ui @function @frontend
-  场景: AC-032 - Calendar 不同类型卡片均不展示 Dismiss
-    假如 Calendar 同时存在 schedule 与 goal review 卡片
+  场景: AC-032 - Calendar schedule 与 tracker 卡片动作区展示规则
+    假如 Calendar 同时存在 schedule 与 tracker 卡片
     当 用户查看每张 Calendar 卡片动作区
     那么 schedule 卡片应仅展示 I've completed 相关动作
-    而且 goal review 卡片应仅展示 "Review"
+    而且 未关联 goal 的 tracker 卡片不应展示 CTA 操作按钮
     而且 任一卡片均不应展示 Dismiss 或 Not now
     # PRD 来源: Story 2 AC-032
 
   @ui @function @frontend
-  场景: AC-033 - 连续处理 Activity 卡片不弹反馈弹窗
+  场景: AC-033 - 连续处理 Activity 卡片不弹反馈弹窗且无 goal tracker 无 CTA
     假如 Activity 中存在多张 Banner 与 Calendar 卡片
-    当 用户连续执行左下角交互,右下角 Got it,I've completed 或 Review
+    当 用户连续执行左下角交互,右下角 Got it 或 I've completed
+    而且 用户查看无关联 goal 的 tracker 卡片
     那么 页面不应弹出 ov-pm-feedback
-    而且 页面不应出现反馈弹窗入口
+    而且 无关联 goal 的 tracker 卡片不应出现 CTA 入口
     # PRD 来源: Story 2 AC-033

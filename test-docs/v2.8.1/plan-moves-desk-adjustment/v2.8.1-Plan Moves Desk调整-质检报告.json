@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-06-25T16:51:00+08:00",
+  "checked_at": "2026-06-26T15:58:00+08:00",
   "version": "v2.8.1",
   "requirement_id": "plan-moves-desk-adjustment",
   "requirement_name": "Plan Moves Desk调整",
   "cases_json": "test-docs/v2.8.1/plan-moves-desk-adjustment/v2.8.1-Plan Moves Desk调整-测试用例.json",
   "verdict": "pass_with_warnings",
   "score": 91,
-  "round": 3,
+  "round": 4,
   "gates": {
     "G1": {
       "status": "pass",
-      "detail": "PRD/Figma/技术方案与本轮需求变更中可测验收点已覆盖，覆盖 Desk、Plan Activity Banner 新按钮布局、Calendar 去 Dismiss、completed 动作、tracker_record 查询、domain 过滤、notify 更新、异常降级与埋点"
+      "detail": "PRD/Figma/技术方案及本轮 Calendar 变更中可测验收点已覆盖，覆盖 Desk、Plan Activity Banner 新按钮布局、Calendar 去 Dismiss、Calendar 数据源去除 chat_trigger、无关联 goal 的 tracker 卡片不展示 CTA、completed 动作、tracker_record 查询、domain 过滤、notify 更新、异常降级与埋点"
     },
     "G2": {
       "status": "pass",
@@ -31,7 +31,7 @@
     },
     "G6": {
       "status": "pass",
-      "detail": "统一使用 Desk、trackers、Plan Activity、Check-ups、Banner、Calendar、Got it、Check with Ed、USER_ACTION、domain、tracker_record 等术语；Dismiss 仅作为旧逻辑移除断言出现"
+      "detail": "统一使用 Desk、trackers、Plan Activity、Check-ups、Banner、Calendar、Got it、Check with Ed、USER_ACTION、domain、tracker_record、chat_trigger 等术语；chat_trigger 与 Dismiss 仅作为排除/旧逻辑移除断言出现"
     },
     "G7": {
       "status": "pass",
@@ -39,7 +39,7 @@
     },
     "G8": {
       "status": "warn",
-      "detail": "Figma 与 PRD 仍存在 Desk 图标、Monthly review pill、Demo/锁定态范围差异；本轮需求已明确移除反馈弹窗旧逻辑"
+      "detail": "Figma 与 PRD 仍存在 Desk 图标、Demo/锁定态范围差异；本轮需求已明确移除反馈弹窗旧逻辑，并明确 Calendar 去除 chat_trigger 数据源"
     },
     "G9": {
       "status": "pass",
@@ -57,12 +57,6 @@
       "requirement_ref": "DESK_ENTRY_001",
       "gap": "PRD W5 提到 Desk icon 待确认是否为 bell，Figma 当前为日历样式",
       "draft_title": "确认 Desk 入口最终图标后补充 icon 视觉验收"
-    },
-    {
-      "dimension": "Interaction",
-      "requirement_ref": "ACTIVITY_CALENDAR_004",
-      "gap": "PRD 要求不展示 Monthly review pill，Figma 当前仍展示该 pill",
-      "draft_title": "Figma 修正后复验 D 类 goal review 卡片不展示 Monthly review pill"
     },
     {
       "dimension": "Scope",
@@ -100,5 +94,5 @@
     "/Users/nancy/Downloads/V2.8.1-Plan Moves+Desk调整.md",
     "/Users/nancy/Downloads/design (19).md"
   ],
-  "change_note": "按需求变更同步 Banner 左下角交互动作、右下角 Got it 永久消失、Calendar 去 Dismiss，并移除连续 3 次 Dismiss 触发 ov-pm-feedback 旧逻辑。"
+  "change_note": "按需求变更同步 Calendar 数据源去除 chat_trigger，以及 Calendar 下未关联 goal 的 tracker 卡片不展示 CTA 操作按钮；保留原用例总数 46。"
 }
